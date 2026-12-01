@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#7d0a0e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no">
 <title>Tra cứu học phí · CLB Taekwondo</title>
 <link rel="icon" href="icon-192.png">
@@ -141,7 +142,7 @@
         return '<div><b>' + esc(b.cap_moi) + '</b> <span class="num" style="color:var(--ink3)">từ ' + esc(b.cap_cu) + '</span><small class="num">' + dmy(b.ngay) + (b.thi ? ' · qua kỳ thi' : ' · cập nhật hồ sơ') + '</small></div>';
       }).join('') + '</div></section>';
     }
-    if (d.zalo) h += '<a class="zl" href="' + esc(d.zalo) + '" target="_blank" rel="noopener">Vào nhóm Zalo cơ sở ' + esc(d.base) + '</a>';
+    if (d.zalo && /^https:\/\/zalo\.me\/[\w\/+\-]+$/.test(d.zalo)) h += '<a class="zl" href="' + esc(d.zalo) + '" target="_blank" rel="noopener">Vào nhóm Zalo cơ sở ' + esc(d.base) + '</a>';
     h += '<p class="note">Thông tin lấy trực tiếp từ sổ học phí của câu lạc bộ, cập nhật mỗi lần mở trang.<br>Có sai sót, anh/chị vui lòng báo câu lạc bộ. Không chia sẻ link này cho người lạ.</p>';
     document.getElementById('main').innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll('button.cp'), function (bt) { bt.addEventListener('click', function () { copy(bt.getAttribute('data-c')); }); });

@@ -2,6 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1468,7 +1471,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1485,7 +1488,8 @@ const LS = {
 };
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const rid = () => Math.random().toString(36).slice(2, 10);
+/* Mã ngẫu nhiên an toàn (dùng bộ sinh số ngẫu nhiên của máy, không đoán được) */
+const rid = () => { try { const a = crypto.getRandomValues(new Uint8Array(8)); return Array.from(a, v => '0123456789abcdefghijklmnopqrstuvwxyz'[v % 36]).join(''); } catch (e) { return (Math.random().toString(36) + '00000000').slice(2, 10); } };
 const nowTs = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 
 /* ---------- Trạng thái ứng dụng ---------- */
@@ -1851,8 +1855,10 @@ function applyBrand(){
   const s = $('#splashLogo'); if (s) s.innerHTML = logoHtml('splash-logo');
   const l = $('#loginLogo'); if (l) l.innerHTML = S.brand.logo ? `<img src="${S.brand.logo}" alt="Logo CLB">` : '<svg class="emb" viewBox="0 0 64 64"><use href="#kpEmblem"/></svg>';
 }
+/* Chỉ nhận ảnh dạng data:image (PNG/JPG/WebP/GIF) để không ai chèn được mã lạ qua ảnh logo */
+const imgUri = v => /^data:image[/](png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(String(v || '')) ? String(v) : '';
 function setBrand(b){
-  S.brand = {logo:b.logo || '', chibi:b.chibi || '', sign:b.sign || (S.brand && S.brand.sign) || '', at:Date.now()};
+  S.brand = {logo:imgUri(b.logo), chibi:imgUri(b.chibi), sign:imgUri(b.sign) || (S.brand && S.brand.sign) || '', at:Date.now()};
   if (S.brand.logo) LS.set('kp_brand3', JSON.stringify(S.brand)); else LS.del('kp_brand3');
   if (S.brand.logo) toTop({type:'brand', logo:S.brand.logo});
   applyBrand();
@@ -1860,7 +1866,7 @@ function setBrand(b){
 async function loadBrand(){
   /* 1) máy chủ gửi kèm trong trang, 2) bộ nhớ máy, 3) hỏi máy chủ. Không bao giờ nhớ kết quả rỗng. */
   try { const t = $('#brandData'), v = t && t.value.trim(); if (v && v[0] === '{') { const b = JSON.parse(v); if (b.logo) { setBrand(b); return; } } } catch(e){}
-  try { const c = JSON.parse(LS.get('kp_brand3') || 'null'); if (c && c.logo) { S.brand = c; applyBrand(); if (Date.now() - (c.at || 0) < 86400000) return; } } catch(e){}
+  try { const c = JSON.parse(LS.get('kp_brand3') || 'null'); if (c && imgUri(c.logo)) { S.brand = {logo:imgUri(c.logo), chibi:imgUri(c.chibi), sign:imgUri(c.sign), at:c.at}; applyBrand(); if (Date.now() - (c.at || 0) < 86400000) return; } } catch(e){}
   try { const d = await call('brand', {}, true, {tries:2}); if (d.logo || !S.brand.logo) setBrand(d); } catch(e){}
 }
 
@@ -2836,7 +2842,7 @@ async function exportGrid(btn){
     const a = document.createElement('a'); a.href = url; a.download = d.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
     await b.done('Đã tải'); b.fail();
-    if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => window.open(d.url, '_blank'));
+    if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => { if (/^https:[/][/](drive|docs)[.]google[.]com[/]/.test(String(d.url))) window.open(d.url, '_blank', 'noopener'); });
     else toast(`Đã tải file ${d.name}.`);
   } catch(e){ b.fail(); toast(e.message, null, null, true); }
 }
@@ -3394,7 +3400,7 @@ async function openParentLink(ma, renew){
       <div class="plink num">${esc(url)}</div>
       <div class="grid2"><button class="btn primary" data-act="copy" data-text="${esc(url)}">${I.copy} Chép link</button><button class="btn" data-act="copy" data-text="${esc(msg)}">${I.chat} Chép tin nhắn</button></div>
       ${x.sdt ? `<a class="btn block" href="${ZALO}/${esc(x.sdt)}" target="_blank" rel="noopener">${I.chat} Mở Zalo phụ huynh</a>` : ''}
-      <button class="btn danger block" data-act="plrenew" data-ma="${esc(ma)}">${I.refresh} Đổi link (link cũ hết dùng được)</button>`
+      ${perms().admin ? `<button class="btn danger block" data-act="plrenew" data-ma="${esc(ma)}">${I.refresh} Đổi link (link cũ hết dùng được)</button>` : `<div class="small muted">Link cố định, gửi một lần là phụ huynh dùng mãi. Cần đổi link (lỡ gửi nhầm người): liên hệ với quản trị viên.</div>`}`
       : `<div class="note warn">${I.warn}<div>Chưa biết địa chỉ trang GitHub. Quản trị viên dán link trang (ví dụ https:\/\/tenanh.github.io/Taekwondo/) vào dòng LINK_TRANG_CHINH trong tab CAU_HINH. Mã tra cứu của bé: <b class="num">${esc(d.token)}</b></div></div>`;
     if (renew) toast('Đã đổi link tra cứu. Link cũ không mở được nữa.');
   } catch(e){ closeSheet(); toast(e.message, null, null, true); }
@@ -3835,7 +3841,7 @@ function exportB64(d){
   const url = URL.createObjectURL(new Blob([arr], {type:d.mime}));
   const a = document.createElement('a'); a.href = url; a.download = d.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => window.open(d.url, '_blank'));
+  if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => { if (/^https:[/][/](drive|docs)[.]google[.]com[/]/.test(String(d.url))) window.open(d.url, '_blank', 'noopener'); });
   else toast(`Đã tải file ${d.name}.`);
 }
 
@@ -4011,7 +4017,7 @@ function openAccount(){
   <div class="sh-body">
     <div class="field"><span class="flabel">GIAO DIỆN</span><div class="seg light">${[['auto','Tự động'],['light','Sáng'],['dark','Tối']].map(([k,l]) => `<button data-act="setTheme" data-k="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div></div>
     <div class="field"><span class="flabel">ĐĂNG NHẬP NHANH</span>
-      ${S.cfg && S.cfg.oneDevice ? `<div class="note info">${I.shield}<div>Mỗi tài khoản chỉ dùng trên <b>1 máy</b>. Đăng nhập trên máy khác thì máy đang dùng tự đăng xuất.</div></div>` : ''}
+      ${S.cfg && S.cfg.oneDevice ? `<div class="note info">${I.shield}<div>Mỗi tài khoản dùng cùng lúc <b>1 điện thoại + 1 máy tính</b>. Đăng nhập trên máy khác cùng loại thì máy cũ tự đăng xuất.</div></div>` : ''}
       <div class="note ${S.dev ? 'ok' : 'warn'}">${S.dev ? I.check : I.info}<div>${S.dev ? `Máy này đã được ghi nhớ (${esc(S.dev.name || devName())}). Mở từ biểu tượng trên màn hình chính là vào thẳng, không cần mật khẩu.` : 'Máy này chưa được ghi nhớ. Đăng xuất rồi đăng nhập lại, nhớ tích ô "Ghi nhớ trên máy này".'}</div></div>
       <button class="btn block" data-act="install">${I.home} Hướng dẫn thêm app ra màn hình chính</button>
       <div id="devBox" class="devs"><div class="small muted row" style="gap:8px">${tgMini(14)} Đang tải danh sách thiết bị…</div></div></div>
@@ -4032,8 +4038,8 @@ async function loadDevices(){
   const box = $('#devBox'); if (box) box.innerHTML = devicesHtml();
 }
 function devicesHtml(){
-  if (!S.devices) return '<div class="small muted">Chưa tải được danh sách thiết bị.</div>';
-  if (!S.devices.length) return '<div class="small muted">Chưa có thiết bị nào được ghi nhớ.</div>';
+  if (!S.devices) return '<div class="small muted">Chưa tải được danh sách thiết bị.</div>' + backupLine();
+  if (!S.devices.length) return '<div class="small muted">Chưa có thiết bị nào được ghi nhớ.</div>' + backupLine();
   const kindIc = k => k === 'd' ? svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>') : I.phone;
   const accs = perms().admin ? (S.accounts || []).filter(a => a.trang_thai === 'HOAT_DONG') : [];
   return `<span class="flabel" style="margin-top:4px">MÁY ĐANG ĐĂNG NHẬP CÓ GHI NHỚ (${S.devices.length})</span><div class="list card">${S.devices.map(d => `<div class="item">
@@ -4043,7 +4049,15 @@ function devicesHtml(){
     <button class="btn sm danger" data-act="devrevoke" data-id="${esc(d.id)}">${S.dev && S.dev.id === d.id ? 'Gỡ' : 'Đăng xuất'}</button></div>`).join('')}</div>
     <div class="small muted">Mỗi tài khoản dùng cùng lúc <b>1 điện thoại + 1 máy tính</b> (máy tính bảng tính là máy tính). Đăng nhập điện thoại khác thì điện thoại cũ tự đăng xuất, máy tính cũng vậy. Mất máy: bấm Đăng xuất, máy đó phải nhập lại mật khẩu.</div>
     ${accs.length ? `<span class="flabel" style="margin-top:8px">ĐĂNG XUẤT TỪ XA THEO TÀI KHOẢN</span><div class="list card">${accs.map(a => `<div class="item"><div class="grow"><div class="nm">${esc(a.ho_ten)}</div><div class="sub"><span>${esc(a.ten_dang_nhap)}</span>${a.dang_nhap_cuoi ? `<span>đăng nhập ${tsShort(a.dang_nhap_cuoi)}</span>` : ''}</div></div>
-      <button class="btn sm" data-act="kickacc" data-u="${esc(a.ten_dang_nhap)}">Đăng xuất mọi máy</button></div>`).join('')}</div>` : ''}`;
+      <button class="btn sm" data-act="kickacc" data-u="${esc(a.ten_dang_nhap)}">Đăng xuất mọi máy</button></div>`).join('')}</div>` : ''}${backupLine()}`;
+}
+/* Sao lưu hằng đêm (chỉ Quản trị thấy): bản gần nhất, có lỗi không */
+function backupLine(){
+  if (!perms().admin) return '';
+  const k = S.jobs && S.jobs.backup;
+  const txt = !S.jobs ? 'Bấm làm mới để xem tình trạng sao lưu.' : !k ? 'Chưa có bản sao lưu nào. Hệ thống tự sao lưu lúc 23h mỗi đêm khi đã bật chạy tự động (hoặc vào file Sheets → menu 🥋Taekwondo → Sao lưu dữ liệu ngay).'
+    : k.ok ? `Bản gần nhất ${tsShort(k.at)} · giữ ${k.count || ''} bản, trong thư mục Drive "Taekwondo - Sao lưu dữ liệu" (chỉ anh xem được).` : `Lần sao lưu ${tsShort(k.at)} bị lỗi: ${esc(k.err || '')}`;
+  return `<span class="flabel" style="margin-top:8px">SAO LƯU DỮ LIỆU</span><div class="jobline ${k && !k.ok ? 'bad' : ''}">${k && k.ok ? I.check : I.info}<div>${txt}</div><button class="ibtn" data-act="jobcheck" aria-label="Làm mới">${I.refresh}</button></div>`;
 }
 /* Hướng dẫn cài app: link của biểu tượng màn hình chính chứa chìa khóa ghi nhớ đăng nhập */
 function installLink(){ const base = WEB ? location.origin + location.pathname : S.appUrl; return base && S.dev && S.dev.key ? base + '?k=' + S.dev.key : ''; }
@@ -4357,7 +4371,7 @@ document.addEventListener('click', async e => {
     case 'znsoff': { if (!el.dataset.ask) { el.dataset.ask = '1'; el.textContent = 'Bấm lần nữa để ngắt kết nối'; break; } const b = busyBtn(el, 'Đang ngắt…'); try { const d = await call('znsSetup', {disconnect:true}); merge(d); saveCache(); render(true); openZns(); toast('Đã ngắt kết nối Zalo ZNS.'); } catch(er){ b.fail(); toast(er.message, null, null, true); } break; }
     case 'mailall': sendMails(el, {resend:true}, '(gửi lại)'); break;
     case 'mailone': { const x = stu(ma); sendMails(el, {only:[ma]}, x ? 'cho phụ huynh bé ' + x.ho_ten : ''); break; }
-    case 'jobcheck': { const b = busyBtn(el, ''); try { S.jobs = await call('jobStatus', {}); saveCache(); render(true); } catch(er){ b.fail(); toast(er.message, null, null, true); } break; }
+    case 'jobcheck': { const b = busyBtn(el, ''); try { S.jobs = await call('jobStatus', {}); saveCache(); render(true); { const box = $('#devBox'); if (box && S.devices) box.innerHTML = devicesHtml(); } } catch(er){ b.fail(); toast(er.message, null, null, true); } break; }
     case 'notice': openNotice(); break;
     case 'ntbase': if (NT && k !== NT.base) openNotice(k, NT.y, NT.m); break;
     case 'exgall': { const keys = [...document.querySelectorAll('#sheet .exgrp')].map(g => g.dataset.g), on = el.dataset.v === 'open'; keys.forEach(kk => on ? EX.open.add(kk) : EX.open.delete(kk)); refreshExam(); break; }
@@ -4374,7 +4388,11 @@ document.addEventListener('click', async e => {
     case 'logload': logFilter(''); break;
     case 'logclear': S.logQ = null; render(true); break;
     case 'plink': openParentLink(ma); break;
-    case 'plrenew': openParentLink(ma, true); break;
+    case 'plrenew': {
+      /* Bấm 2 lần mới đổi: tránh lỡ tay làm link phụ huynh đang giữ hết dùng được */
+      if (!perms().admin) break;
+      if (el.dataset.sure !== '1') { el.dataset.sure = '1'; const old = el.innerHTML; el.innerHTML = `${I.warn} Bấm lần nữa để đổi link`; setTimeout(() => { if (el.isConnected) { el.dataset.sure = ''; el.innerHTML = old; } }, 4000); break; }
+      openParentLink(ma, true); break; }
     case 'bfbelt': BF.belt = el.dataset.v; $$('#bfPick .bopt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === BF.belt))); { const h = $('#bfHint'); if (h) h.innerHTML = bfHint(); } break;
     case 'bfsave': saveBeltFix(el); break;
     case 'bfback': if (BF && BF.back) openExam(BF.back.id, BF.back.tab); else closeSheet(); break;
@@ -4558,7 +4576,14 @@ document.addEventListener('submit', async e => {
 
 const Demo = null; /* bản demo chỉ có trong trang chạy thử */
 
-boot();
+/* Chống nhúng lén: trang lạ lồng app vào khung để lừa bấm hoặc lừa nhập mật khẩu → không chạy app trong khung, chỉ hiện nút mở trang thật */
+function framedByOther(){
+  if (!WEB) return false;
+  try { if (window.top === window.self) return false; } catch (e) { /* khác tên miền */ }
+  document.body.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;background:#7d0a0e;color:#fff;font:16px system-ui,Arial;text-align:center;padding:24px"><div><b>CLB VÕ THUẬT TAEKWONDO</b><p>Vì an toàn, app không mở bên trong trang khác.</p><a target="_top" rel="noopener" style="display:inline-block;margin-top:8px;padding:12px 18px;border-radius:12px;background:#fff;color:#7d0a0e;font-weight:700;text-decoration:none" href="' + location.origin + location.pathname + '">Mở app</a></div></div>';
+  return true;
+}
+if (!framedByOther()) boot();
 </script>
 </body>
 </html>
