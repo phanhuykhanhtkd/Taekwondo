@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#7d0a0e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="format-detection" content="telephone=no">
 <title>Tra cứu học phí · CLB Taekwondo</title>
 <link rel="icon" href="icon-192.png">
@@ -71,7 +71,41 @@
   .skel{height:120px;border-radius:20px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sk 1.2s infinite}
   @keyframes sk{to{background-position:-200% 0}}
   .zl{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#0068ff;color:#fff;text-decoration:none;font-weight:700;padding:12px;min-height:46px}
-  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:#1f1416;color:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .paynow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;min-height:54px;margin-top:8px;padding:12px 16px;cursor:pointer;
+    background:linear-gradient(135deg,#c8161f,#7d0a0e);color:#fff;font:800 16px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 24px rgba(160,15,22,.35);transition:transform .15s}
+  .paynow:active{transform:scale(.97)} .paynow svg{width:22px;height:22px;flex:none}
+  .paynow small{font-weight:600;opacity:.85;font-size:13px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .btn2{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;min-height:46px;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;padding:8px 10px;text-decoration:none}
+  .btn2.pri{background:var(--bar);border-color:var(--bar);color:#fff}
+  .btn2 svg{width:18px;height:18px;flex:none}
+  .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .scrim{position:absolute;inset:0;background:rgba(15,6,7,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fd .2s}
+  .panel{position:relative;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;
+    padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .26s cubic-bezier(.2,.9,.3,1)}
+  @keyframes up{from{transform:translateY(40px);opacity:.4}} @keyframes fd{from{opacity:0}}
+  .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+  .ph{display:flex;align-items:flex-start;gap:10px}
+  .ph h4{margin:0;font-size:18px;flex:1}
+  .x{border:0;background:var(--bg);color:var(--ink2);width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex:none}
+  .sum{margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:13px;color:var(--ink2);display:grid;gap:3px}
+  .sum b{color:var(--ink)}
+  .find{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card)}
+  .find input{border:0;outline:0;background:transparent;color:var(--ink);font:500 15px "Be Vietnam Pro",system-ui,sans-serif;padding:11px 0;width:100%;min-width:0}
+  .find svg{width:18px;height:18px;color:var(--ink3);flex:none}
+  .apps{overflow-y:auto;-webkit-overflow-scrolling:touch;margin:10px -4px 0;padding:2px 4px 4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;min-height:120px}
+  .app{border:0;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--ink);border-radius:14px}
+  .app:active{background:var(--bg)}
+  .app .lg{width:54px;height:54px;border-radius:15px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font:800 15px "Be Vietnam Pro",sans-serif;color:var(--bar);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .app .lg img{width:100%;height:100%;object-fit:contain}
+  .app span{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+  .app.last .lg{box-shadow:0 0 0 2px var(--gold2)}
+  .glab{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--ink3);margin-top:2px}
+  .hint{font-size:12.5px;color:var(--ink3);line-height:1.55;margin:10px 0 0}
+  .hint b{color:var(--ink2)}
+  .noapp{grid-column:1/-1;text-align:center;color:var(--ink3);font-size:13px;padding:20px 0}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:#1f1416;color:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:calc(100vw - 32px);text-align:center}
   .toast.on{opacity:1}
 </style>
 </head>
@@ -79,6 +113,17 @@
 <header><img class="logo" id="logo" alt="" src="icon-192.png"><h1 id="club">CLB VÕ THUẬT TAEKWONDO</h1><p id="base">TRA CỨU HỌC PHÍ · CẤP ĐAI · LỊCH THI</p></header>
 <main id="main"><div class="skel"></div><div class="skel"></div></main>
 <div class="toast" id="toast" role="status"></div>
+<div class="sheet" id="paySheet" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="scrim" data-close="1"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="ph"><h4 id="payTitle">Chọn app ngân hàng để đóng</h4><button class="x" data-close="1" aria-label="Đóng">×</button></div>
+    <div class="sum" id="paySum"></div>
+    <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="appQ" type="search" placeholder="Tìm ngân hàng (VCB, MB, Agribank…)" autocomplete="off"></div>
+    <div class="apps" id="apps"><div class="noapp">Đang tải danh sách ngân hàng…</div></div>
+    <p class="hint" id="payHint"></p>
+  </div>
+</div>
 <script>
   var API = 'https://script.google.com/macros/s/AKfycbznMUtwucns3XhMAsjmZA__QfEyspcCEcSObDsKjeLlCIU0Rny49dMDHoGvB1xuw-J1/exec';
   var BELT = { white: '#f6f6f4', yellow: '#f2c200', green: '#1f9d4c', blue: '#1e5bd6', red: '#d32f2f', black: '#151515' };
@@ -95,6 +140,8 @@
       .then(function (r) { return r.json(); });
   }
   var q = new URLSearchParams(location.search), t = (q.get('t') || location.hash.replace(/^#/, '')).toLowerCase();
+  /* Nhớ link của bé trên máy phụ huynh: quay lại từ app ngân hàng (hoặc mở từ màn hình chính) vẫn xem được */
+  try { if (/^[a-z0-9]{20}$/.test(t)) localStorage.setItem('kp_pt', t); else if (!t) t = localStorage.getItem('kp_pt') || ''; } catch (e) {}
   try { var lg = localStorage.getItem('kp_logo_pub'); if (lg) document.getElementById('logo').src = lg; } catch (e) {}
   api('brand').then(function (r) { if (r && r.ok && r.data && r.data.logo) { document.getElementById('logo').src = r.data.logo; try { localStorage.setItem('kp_logo_pub', r.data.logo); } catch (e) {} } }).catch(function () {});
   function fail(msg) { document.getElementById('main').innerHTML = '<div class="card err"><b>Chưa xem được thông tin</b>' + esc(msg) + '</div>'; }
@@ -112,13 +159,18 @@
       '<span class="chip"><i class="dot" style="--belt:' + bl.c + '"></i>' + esc(bl.name) + '</span>' + (s.ma_hoi_vien ? '<span class="num">Mã hội viên ' + esc(s.ma_hoi_vien) + '</span>' : '') + '</div></div></section>';
     if (d.owed.length) {
       var months = d.owed.map(function (o) { return 'T' + o.m + (o.y !== today.y ? '/' + o.y : ''); }).join(', ');
-      var b = d.bank, memo = d.memo + ' ' + d.owed.map(function (o) { return 'T' + o.m; }).join(' ');
+      var b = d.bank, memo = d.payMemo || (d.memo + ' ' + d.owed.map(function (o) { return 'T' + o.m; }).join(' '));
+      PAY = { acc: b.digits || String(b.acc || '').replace(/\D/g, ''), code: String(b.code || '').toLowerCase(), holder: b.holder || '', amount: d.owedTotal, memo: memo, bank: b.name || '', qr: '' };
       var qr = b.code && b.digits ? 'https://img.vietqr.io/image/' + encodeURIComponent(b.code) + '-' + encodeURIComponent(b.digits) + '-compact2.png?amount=' + d.owedTotal + '&addInfo=' + encodeURIComponent(memo) + '&accountName=' + encodeURIComponent(b.holder || '') : '';
-      h += '<section class="status bad"><span class="t">Còn học phí chưa đóng</span><b class="big num">' + money(d.owedTotal) + '</b><span class="s">Tháng ' + esc(months) + ' · hạn đóng hằng tháng từ ngày ' + d.due.from + ' đến ngày ' + d.due.to + '.</span></section>';
+      PAY.qr = qr;
+      var canPay = !!(PAY.acc && PAY.code);
+      h += '<section class="status bad"><span class="t">Còn học phí chưa đóng</span><b class="big num">' + money(d.owedTotal) + '</b><span class="s">Tháng ' + esc(months) + ' · hạn đóng hằng tháng từ ngày ' + d.due.from + ' đến ngày ' + d.due.to + '.</span>' +
+        (canPay ? '<button class="paynow" data-pay="1">' + IC_BANK + '<span>Đóng học phí ngay</span></button>' : '') + '</section>';
       h += '<section class="card"><h3>Chuyển khoản học phí</h3><div class="pay">' + (qr ? '<div class="qr"><img src="' + esc(qr) + '" alt="Mã QR chuyển khoản" loading="lazy"></div>' : '') +
         '<div class="kv"><div><span>Ngân hàng</span><b>' + esc(b.name) + '</b></div><div><span>Số tài khoản</span><b class="num">' + esc(b.acc) + '</b><button class="cp" data-c="' + esc(b.digits || b.acc) + '">Chép</button></div>' +
         '<div><span>Chủ tài khoản</span><b>' + esc(b.holder) + '</b></div><div><span>Số tiền</span><b class="num">' + money(d.owedTotal) + '</b></div><div><span>Nội dung</span><b>' + esc(memo) + '</b><button class="cp" data-c="' + esc(memo) + '">Chép</button></div></div></div>' +
-        '<p class="note" style="text-align:left;margin:10px 0 0">Quét mã QR bằng app ngân hàng là đã điền sẵn số tiền và nội dung. Sau khi chuyển, câu lạc bộ xác nhận và trang này tự cập nhật.</p></section>';
+        (canPay ? '<div class="row2"><button class="btn2 pri" data-pay="1">' + IC_BANK + 'Chọn ngân hàng</button><button class="btn2" data-saveqr="1">' + IC_DL + 'Lưu ảnh QR</button></div>' : '') +
+        '<p class="note" style="text-align:left;margin:10px 0 0">Bấm <b>Đóng học phí ngay</b>, chọn ngân hàng của anh/chị: app mở ra với số tiền và nội dung điền sẵn. Hoặc quét mã QR bằng app ngân hàng. Sau khi chuyển, câu lạc bộ xác nhận và trang này tự cập nhật.</p></section>';
     } else {
       var last = d.months.filter(function (m) { return m.st === 'paid'; }).pop();
       h += '<section class="status ok"><span class="t">Đã đóng đủ học phí</span><span class="s">' + (last ? 'Đã đóng đến tháng ' + last.m + '/' + last.y + '.' : 'Không có tháng nào còn nợ.') + ' Cảm ơn quý phụ huynh!</span></section>';
@@ -146,6 +198,88 @@
     h += '<p class="note">Thông tin lấy trực tiếp từ sổ học phí của câu lạc bộ, cập nhật mỗi lần mở trang.<br>Có sai sót, anh/chị vui lòng báo câu lạc bộ. Không chia sẻ link này cho người lạ.</p>';
     document.getElementById('main').innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll('button.cp'), function (bt) { bt.addEventListener('click', function () { copy(bt.getAttribute('data-c')); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pay]'), function (bt) { bt.addEventListener('click', openPay); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-saveqr]'), function (bt) { bt.addEventListener('click', saveQr); });
+    if (PAY && PAY.acc) loadApps();
+  }
+
+  /* ---------- Đóng học phí ngay: chọn app ngân hàng, mở app với số tiền + nội dung điền sẵn (qua VietQR) ---------- */
+  var PAY = null, APPS = null, APPS_P = null;
+  var IC_BANK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18"/></svg>';
+  var IC_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  var UA = navigator.userAgent || '', IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ANDROID = /Android/.test(UA);
+  /* Dự phòng khi chưa tải được danh sách: các ngân hàng phổ biến (mã app theo VietQR) */
+  var FALLBACK = [['vcb','Vietcombank','VCB'],['mb','MB Bank','MB'],['icb','VietinBank','ICB'],['bidv','BIDV','BIDV'],['vba','Agribank','VBA'],['tcb','Techcombank','TCB'],['acb','ACB','ACB'],['vpb','VPBank','VPB'],['tpb','TPBank','TPB'],['stb','Sacombank','STB'],
+    ['hdb','HDBank','HDB'],['vib','VIB','VIB'],['shb','SHB','SHB'],['ocb','OCB','OCB'],['msb','MSB','MSB'],['seab','SeABank','SEAB'],['eib','Eximbank','EIB'],['lpb','LPBank','LPB'],['cake','Cake','CAKE'],['timo','Timo','TIMO']]
+    .map(function (x) { return { id: x[0], name: x[1], logo: 'https://cdn.vietqr.io/img/' + x[2] + '.png' }; });
+  function loadApps() {
+    if (APPS_P) return APPS_P;
+    var key = 'kp_bankapps_' + (IOS ? 'ios' : 'android');
+    try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.at > Date.now() - 3 * 86400000 && c.apps && c.apps.length) { APPS = c.apps; return (APPS_P = Promise.resolve(APPS)); } } catch (e) {}
+    APPS_P = api('bankApps', { os: IOS ? 'ios' : 'android' }).then(function (r) {
+      var L = r && r.ok && r.data && r.data.apps || [];
+      APPS = L.length ? L : FALLBACK;
+      if (L.length) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), apps: L })); } catch (e) {} }
+      return APPS;
+    }).catch(function () { APPS = FALLBACK; return APPS; });
+    return APPS_P;
+  }
+  function payLink(app) {
+    var ret = location.origin + location.pathname;
+    return 'https://dl.vietqr.io/pay?app=' + encodeURIComponent(app) + '&ba=' + encodeURIComponent(PAY.acc + '@' + PAY.code) + '&am=' + PAY.amount +
+      '&tn=' + encodeURIComponent(PAY.memo) + '&bn=' + encodeURIComponent(PAY.holder) + '&url=' + encodeURIComponent(ret);
+  }
+  function appHtml(a, last) {
+    var ini = String(a.name || a.id).replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase();
+    return '<button class="app' + (last ? ' last' : '') + '" data-app="' + esc(a.id) + '" data-name="' + esc(a.name) + '"><i class="lg">' +
+      (a.logo ? '<img src="' + esc(a.logo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ini="' + esc(ini) + '">' : esc(ini)) + '</i><span>' + esc(a.name) + '</span></button>';
+  }
+  function drawApps() {
+    var box = document.getElementById('apps'), qv = (document.getElementById('appQ').value || '').trim().toLowerCase();
+    if (!APPS) { box.innerHTML = '<div class="noapp">Đang tải danh sách ngân hàng…</div>'; return; }
+    var norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase(); };
+    var last = ''; try { last = localStorage.getItem('kp_lastbank') || ''; } catch (e) {}
+    var L = APPS.filter(function (a) { return !qv || norm(a.name + ' ' + a.id + ' ' + (a.bank || '')).indexOf(norm(qv)) >= 0; });
+    var lastApp = !qv && last ? APPS.filter(function (a) { return a.id === last; })[0] : null;
+    var h = '';
+    if (lastApp) h += '<div class="glab">LẦN TRƯỚC ĐÃ DÙNG</div>' + appHtml(lastApp, true) + '<div class="glab">TẤT CẢ NGÂN HÀNG</div>';
+    h += L.map(function (a) { return appHtml(a, false); }).join('') || '<div class="noapp">Không tìm thấy ngân hàng "' + esc(qv) + '".</div>';
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('img[data-ini]'), function (im) { im.addEventListener('error', function () { var p = im.parentNode; if (p) p.textContent = im.getAttribute('data-ini'); }); });
+  }
+  function openPay() {
+    if (!PAY) return;
+    var sh = document.getElementById('paySheet');
+    document.getElementById('paySum').innerHTML = '<div>Số tiền: <b class="num">' + money(PAY.amount) + '</b></div><div>Người nhận: <b>' + esc(PAY.holder) + '</b> · ' + esc(PAY.bank) + '</div><div>Nội dung: <b>' + esc(PAY.memo) + '</b></div>';
+    document.getElementById('payHint').innerHTML = (!IOS && !ANDROID ? '<b>Đang mở trên máy tính:</b> hãy mở link này trên điện thoại để chuyển bằng app ngân hàng, hoặc dùng app ngân hàng quét mã QR trên màn hình. ' : '') +
+      'Nhiều ngân hàng mở app với <b>số tiền và nội dung điền sẵn</b>. Ngân hàng nào chỉ mở app mà chưa điền: nội dung đã được <b>chép sẵn</b>, chỉ cần dán vào ô nội dung; hoặc trong app chọn <b>Quét QR → chọn ảnh</b> với ảnh QR đã lưu.';
+    sh.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('appQ').value = '';
+    drawApps(); loadApps().then(drawApps);
+  }
+  function closePay() { document.getElementById('paySheet').hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('paySheet').addEventListener('click', function (e) {
+    if (e.target.closest('[data-close]')) return closePay();
+    var b = e.target.closest('[data-app]'); if (!b || !PAY) return;
+    var id = b.getAttribute('data-app');
+    try { localStorage.setItem('kp_lastbank', id); } catch (e2) {}
+    /* Chép sẵn nội dung (phòng khi app ngân hàng không tự điền), rồi mở app */
+    try { if (navigator.clipboard) navigator.clipboard.writeText(PAY.memo).catch(function () {}); } catch (e3) {}
+    toast('Đang mở ' + b.getAttribute('data-name') + '… Nội dung đã được chép sẵn.');
+    setTimeout(function () { location.href = payLink(id); }, 250);
+  });
+  document.getElementById('appQ').addEventListener('input', drawApps);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePay(); });
+  /* Lưu ảnh QR để quét trong app ngân hàng (app nào cũng có "Quét QR → chọn ảnh") */
+  function saveQr() {
+    if (!PAY || !PAY.qr) return;
+    var name = 'QR hoc phi ' + PAY.memo + '.png';
+    fetch(PAY.qr, { mode: 'cors', credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
+      var f = null; try { f = new File([bl], name, { type: bl.type || 'image/png' }); } catch (e) {}
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'Mã QR học phí' }).catch(function () {});
+      var u = URL.createObjectURL(bl), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast('Đã lưu ảnh mã QR.');
+    }).catch(function () { window.open(PAY.qr, '_blank', 'noopener'); toast('Nhấn giữ vào ảnh QR → Lưu ảnh.'); });
   }
 </script>
 </body>

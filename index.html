@@ -1438,6 +1438,26 @@ var KP = (function () {
       .map(function (g) { g.rows.sort(byName); return g; });
   }
 
+  /* Nội dung chuyển khoản học phí: HỌ TÊN BÉ (không dấu) + HP VO + các tháng, ví dụ "TRAN DAT DUY HP VO T11 T12".
+     Ngân hàng bỏ dấu tiếng Việt và giới hạn độ dài, nên viết không dấu, tối đa 50 ký tự (dài quá thì rút gọn tên, gộp tháng liền nhau). */
+  function payMonths(list, curY) {
+    var L = (list || []).map(function (o) { return { y: Number(o.y), m: Number(o.m), k: ym(o.y, o.m) }; }).sort(function (a, b) { return a.k - b.k; });
+    if (!L.length) return '';
+    var multiY = L.some(function (o) { return o.y !== L[0].y; }) || (curY && L[0].y !== Number(curY));
+    var t = function (o) { return 'T' + o.m + (multiY ? '/' + String(o.y).slice(2) : ''); };
+    var run = L.every(function (o, i) { return !i || o.k === L[i - 1].k + 1; });
+    if (L.length >= 4 && run) return t(L[0]) + '-' + t(L[L.length - 1]);
+    return L.map(t).join(' ');
+  }
+  function payMemo(name, list, curY) {
+    var nm = noAccent(name).toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    var mo = payMonths(list, curY), tail = ' HP VO' + (mo ? ' ' + mo : '');
+    if (tail.length > 40) { var L = (list || []).slice().sort(function (a, b) { return ym(a.y, a.m) - ym(b.y, b.m); }); tail = ' HP VO ' + L.length + ' THANG'; }
+    var w = nm.split(' ');
+    while (w.length > 1 && (w.join(' ') + tail).length > 50) w.shift();
+    return (w.join(' ') + tail).slice(0, 50).trim();
+  }
+
   var LABEL = { pre: 'Chưa nhập học', 'new': 'Võ sinh mới', due: 'Chưa đóng', partial: 'Đóng thiếu', paid: 'Đã đóng', free: 'Miễn', off: 'Nghỉ' };
   var EV_LABEL = { MOI: 'Đăng ký (võ sinh mới)', HOC: 'Học', MIEN: 'Miễn học phí', NGHI: 'Nghỉ học' };
 
@@ -1448,7 +1468,7 @@ var KP = (function () {
     monthsLabel: monthsLabel, LABEL: LABEL, EV_LABEL: EV_LABEL,
     isoParts: isoParts, quarterOf: quarterOf, ROMAN: ROMAN, WEEKDAY: WEEKDAY, moneyDot: moneyDot, hourText: hourText,
     pickExam: pickExam, noticeModel: noticeModel, noticeBody: noticeBody, noticeHtml: noticeHtml, NOTICE_CSS: NOTICE_CSS,
-    pkgMonths: pkgMonths, splitPkg: splitPkg, nameKey: nameKey, byName: byName, gridGroups: gridGroups
+    pkgMonths: pkgMonths, splitPkg: splitPkg, nameKey: nameKey, byName: byName, gridGroups: gridGroups, payMemo: payMemo, payMonths: payMonths
   };
 })();
 </script>
@@ -1476,7 +1496,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.2';
+const VERSION = '1.8.3';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1546,8 +1566,6 @@ const tgMini = (n = 16) => `<svg class="tgs" width="${n}" height="${n}" viewBox=
    Mã chính xác để hiển thị là mã hội viên liên đoàn; mã câu lạc bộ là CLB_00888. */
 const hvTag = (x, showNone) => x.ma_hoi_vien ? `<span class="tag hv num">${ic('medal', 11)}HV ${esc(x.ma_hoi_vien)}</span>` : (showNone ? '<span class="tag nohv">Chưa có mã HV</span>' : '');
 const clbCode = base => ((S.cfg.bases[base || S.base] || {}).clb || '').trim();
-/* Nội dung chuyển khoản định danh: mã hội viên, chưa có thì họ tên không dấu */
-const memoOf = x => x.ma_hoi_vien ? String(x.ma_hoi_vien).trim().toUpperCase() : KP.noAccent(x.ho_ten).toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
 const ZALO = 'https:\/\/zalo.me';
 const VIETQR = 'https:\/\/img.vietqr.io/image/';
 
@@ -2860,7 +2878,7 @@ const bankOf = base => ((S.cfg.bases[base || S.base] || {}).bank) || S.cfg.bank 
 const BANKS = [['VCB', 'Vietcombank'], ['ICB', 'VietinBank'], ['BIDV', 'BIDV'], ['VBA', 'Agribank'], ['MB', 'MB Bank'], ['TCB', 'Techcombank'], ['ACB', 'ACB'], ['VPB', 'VPBank'], ['STB', 'Sacombank'], ['TPB', 'TPBank'], ['KLB', 'KienlongBank']];
 const bankDigits = bk => String(bk.digits || bk.acc || '').replace(/\D/g, '');
 function qrUrl(x, ow, total){
-  const memo = `${memoOf(x)} T${ow.map(o => o.m).join(' T')}`, bk = bankOf(x.co_so);
+  const memo = KP.payMemo(x.ho_ten, ow, S.today.y), bk = bankOf(x.co_so);
   return `${VIETQR}${bk.id}-${bankDigits(bk)}-compact2.png?amount=${total}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(bk.holder)}`;
 }
 function groupMsg(){
@@ -2872,7 +2890,7 @@ Kính gửi Quý phụ huynh,
 Học phí tháng ${S.m}: ${money(fee())}/võ sinh, đóng từ ngày ${b.from} đến ngày ${b.to}/${S.m}.
 
 💳 ${bk.name} – ${bk.acc} – ${bk.holder}
-📝 Nội dung chuyển khoản: HỌ TÊN VÕ SINH + T${S.m}
+📝 Nội dung chuyển khoản: HỌ TÊN BÉ (không dấu) HP VO T${S.m}
    Ví dụ: NGUYEN VAN AN T${S.m}
 
 Phụ huynh sẽ nhận tin riêng kèm mã QR đã điền sẵn số tiền và nội dung, chỉ cần quét là xong.
