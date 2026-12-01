@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7d0a0e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Tra cứu học phí · CLB Taekwondo</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root{--bar:#7d0a0e;--bar2:#3a0507;--gold:#f0cd7f;--gold2:#c9932c;--bg:#f6f1ee;--card:#fff;--ink:#1f1416;--ink2:#5d4e51;--ink3:#8b7b7e;--line:#eadfdb;
+    --ok:#17663e;--okbg:#dcf3e5;--bad:#b3261e;--badbg:#fde4e1;--due:#1e5bd6;--duebg:#e3ecff;--pkg:#17663e;--pkgbg:#dcf3e5;--off:#6b6163;--offbg:#ece7e7;--free:#0f7b75;--freebg:#d7f2ef;--paid:#6a2bb8;--paidbg:#efe3ff}
+  @media (prefers-color-scheme:dark){:root{--bg:#120c0d;--card:#1d1517;--ink:#f6eeec;--ink2:#cdbdba;--ink3:#9b8b88;--line:#33282a;--okbg:#163a28;--ok:#8fe0b4;--badbg:#3d1714;--bad:#ff9d93;--duebg:#18264a;--due:#9fbcff;--pkgbg:#163a28;--pkg:#8fe0b4;--offbg:#30292a;--off:#b3a8aa;--freebg:#123634;--free:#7fe0d6;--paidbg:#2c1f45;--paid:#cdb2ff}}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  .num{font-variant-numeric:tabular-nums}
+  header{background:radial-gradient(120% 140% at 50% 0%,#a3121a 0%,var(--bar) 45%,var(--bar2) 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 64px;text-align:center}
+  header .logo{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(240,205,127,.8),0 6px 18px rgba(0,0,0,.35);background:#8a0000;display:block;margin:0 auto 10px}
+  header h1{margin:0;font:700 19px/1.25 Oswald,"Be Vietnam Pro",sans-serif;letter-spacing:.08em}
+  header p{margin:4px 0 0;color:var(--gold);font-size:13px;letter-spacing:.06em}
+  main{max-width:560px;margin:-48px auto 0;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(40,10,12,.08)}
+  .who{display:flex;gap:14px;align-items:center}
+  .av{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:var(--bar);position:relative;flex:none;overflow:hidden}
+  .av::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:8px;background:var(--belt,#f6f6f4);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .who h2{margin:0;font-size:19px;line-height:1.25}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;color:var(--ink2);font-size:13px}
+  .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--offbg);color:var(--ink2)}
+  .dot{width:16px;height:8px;border-radius:2px;background:var(--belt);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+  .status{border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .status.ok{background:var(--okbg);color:var(--ok)} .status.bad{background:var(--badbg);color:var(--bad)}
+  .status b.big{font-size:26px;line-height:1.1}
+  .status .t{font-weight:800;font-size:15px}
+  .status .s{color:var(--ink2);font-size:13.5px}
+  h3{margin:0 0 10px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+  .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+  .mo{border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+  .mo small{display:block;font-weight:600;font-size:11px;opacity:.85}
+  .mo.paid{background:var(--paidbg);color:var(--paid)} .mo.pkg{background:var(--pkgbg);color:var(--pkg)} .mo.due,.mo.partial{background:var(--badbg);color:var(--bad)}
+  .mo.cur{outline:2px solid var(--gold2);outline-offset:1px} .mo.future{background:var(--duebg);color:var(--due)}
+  .mo.free{background:var(--freebg);color:var(--free)} .mo.off,.mo.new{background:var(--offbg);color:var(--off)}
+  .pay{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+  .qr{width:132px;height:132px;border-radius:14px;background:#fff;padding:6px;border:1px solid var(--line)}
+  .qr img{width:100%;height:100%;object-fit:contain;display:block}
+  .kv{display:flex;flex-direction:column;gap:6px;font-size:13.5px;min-width:0}
+  .kv div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .kv span{color:var(--ink3)} .kv b{overflow-wrap:anywhere}
+  button.cp{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:600 12px inherit;padding:3px 10px;min-height:28px;cursor:pointer}
+  @media (max-width:380px){.pay{grid-template-columns:1fr}.qr{margin:0 auto}}
+  .ex{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)} .ex:first-of-type{border-top:0;padding-top:0}
+  .cal{flex:none;width:54px;border-radius:14px;background:var(--bar);color:#fff;text-align:center;padding:6px 0;line-height:1.1}
+  .cal b{display:block;font:700 22px Oswald,sans-serif} .cal small{font-size:10.5px;color:var(--gold)}
+  .ex .n{font-weight:700} .ex .s{color:var(--ink2);font-size:13px}
+  .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+  .pill.ok{background:var(--okbg);color:var(--ok)} .pill.bad{background:var(--badbg);color:var(--bad)} .pill.due{background:var(--duebg);color:var(--due)}
+  .tl{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+  .tl::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+  .tl div{position:relative} .tl div::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px var(--card)}
+  .tl small{color:var(--ink3);display:block}
+  .note{font-size:12.5px;color:var(--ink3);text-align:center;line-height:1.6}
+  .note a{color:inherit}
+  .err{text-align:center;padding:28px 16px}
+  .err b{display:block;font-size:17px;margin-bottom:6px}
+  .skel{height:120px;border-radius:20px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{to{background-position:-200% 0}}
+  .zl{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#0068ff;color:#fff;text-decoration:none;font-weight:700;padding:12px;min-height:46px}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:#1f1416;color:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><img class="logo" id="logo" alt="" src="icon-192.png"><h1 id="club">CLB VÕ THUẬT TAEKWONDO</h1><p id="base">TRA CỨU HỌC PHÍ · CẤP ĐAI · LỊCH THI</p></header>
+<main id="main"><div class="skel"></div><div class="skel"></div></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbznMUtwucns3XhMAsjmZA__QfEyspcCEcSObDsKjeLlCIU0Rny49dMDHoGvB1xuw-J1/exec';
+  var BELT = { white: '#f6f6f4', yellow: '#f2c200', green: '#1f9d4c', blue: '#1e5bd6', red: '#d32f2f', black: '#151515' };
+  var BY_LV = { 10: ['white', 'Trắng'], 9: ['white', 'Trắng 1 vạch'], 8: ['white', 'Trắng 2 vạch'], 7: ['yellow', 'Vàng'], 6: ['green', 'Xanh lá'], 5: ['blue', 'Xanh dương'], 4: ['red', 'Đỏ'], 3: ['red', 'Đỏ'], 2: ['red', 'Đỏ'], 1: ['red', 'Đỏ'] };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return Number(n || 0).toLocaleString('vi-VN') + ' đ'; }
+  function belt(b) { var s = String(b || 'Cấp 10'), m = s.match(/(\d+)/), n = m ? +m[1] : 10; if (/đen|đẳng/i.test(s)) return { c: BELT.black, name: s }; var x = BY_LV[n] || BY_LV[10]; return { c: BELT[x[0]], name: s + ' · ' + x[1] }; }
+  function ini(n) { return String(n || '').trim().split(/\s+/).slice(-2).map(function (w) { return w[0] || ''; }).join('').toUpperCase(); }
+  function dmy(iso) { var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1800); }
+  function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Đã chép: ' + t); }, function () { toast('Máy không cho chép tự động.'); }); }
+  function api(a, p) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {} }), redirect: 'follow', credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json(); });
+  }
+  var q = new URLSearchParams(location.search), t = (q.get('t') || location.hash.replace(/^#/, '')).toLowerCase();
+  try { var lg = localStorage.getItem('kp_logo_pub'); if (lg) document.getElementById('logo').src = lg; } catch (e) {}
+  api('brand').then(function (r) { if (r && r.ok && r.data && r.data.logo) { document.getElementById('logo').src = r.data.logo; try { localStorage.setItem('kp_logo_pub', r.data.logo); } catch (e) {} } }).catch(function () {});
+  function fail(msg) { document.getElementById('main').innerHTML = '<div class="card err"><b>Chưa xem được thông tin</b>' + esc(msg) + '</div>'; }
+  if (!/^[a-z0-9]{20}$/.test(t)) fail('Link tra cứu chưa đúng. Anh/chị vui lòng hỏi lại câu lạc bộ để nhận link.');
+  else api('parent', { t: t }).then(function (r) {
+    if (!r || !r.ok) return fail((r && r.error) || 'Có lỗi xảy ra, vui lòng thử lại.');
+    render(r.data);
+  }).catch(function () { fail('Không kết nối được máy chủ. Anh/chị kiểm tra mạng rồi tải lại trang.'); });
+
+  function render(d) {
+    document.title = d.student.ho_ten + ' · Tra cứu học phí';
+    document.getElementById('base').textContent = 'CƠ SỞ ' + String(d.base).toUpperCase() + (d.clb ? ' · ' + d.clb : '');
+    var s = d.student, bl = belt(s.cap_dai), today = d.today, now = today.y * 12 + today.m - 1, h = '';
+    h += '<section class="card who"><div class="av" style="--belt:' + bl.c + '">' + esc(ini(s.ho_ten)) + '</div><div><h2>' + esc(s.ho_ten) + '</h2><div class="meta">' +
+      '<span class="chip"><i class="dot" style="--belt:' + bl.c + '"></i>' + esc(bl.name) + '</span>' + (s.ma_hoi_vien ? '<span class="num">Mã hội viên ' + esc(s.ma_hoi_vien) + '</span>' : '') + '</div></div></section>';
+    if (d.owed.length) {
+      var months = d.owed.map(function (o) { return 'T' + o.m + (o.y !== today.y ? '/' + o.y : ''); }).join(', ');
+      var b = d.bank, memo = d.memo + ' ' + d.owed.map(function (o) { return 'T' + o.m; }).join(' ');
+      var qr = b.code && b.digits ? 'https://img.vietqr.io/image/' + encodeURIComponent(b.code) + '-' + encodeURIComponent(b.digits) + '-compact2.png?amount=' + d.owedTotal + '&addInfo=' + encodeURIComponent(memo) + '&accountName=' + encodeURIComponent(b.holder || '') : '';
+      h += '<section class="status bad"><span class="t">Còn học phí chưa đóng</span><b class="big num">' + money(d.owedTotal) + '</b><span class="s">Tháng ' + esc(months) + ' · hạn đóng hằng tháng từ ngày ' + d.due.from + ' đến ngày ' + d.due.to + '.</span></section>';
+      h += '<section class="card"><h3>Chuyển khoản học phí</h3><div class="pay">' + (qr ? '<div class="qr"><img src="' + esc(qr) + '" alt="Mã QR chuyển khoản" loading="lazy"></div>' : '') +
+        '<div class="kv"><div><span>Ngân hàng</span><b>' + esc(b.name) + '</b></div><div><span>Số tài khoản</span><b class="num">' + esc(b.acc) + '</b><button class="cp" data-c="' + esc(b.digits || b.acc) + '">Chép</button></div>' +
+        '<div><span>Chủ tài khoản</span><b>' + esc(b.holder) + '</b></div><div><span>Số tiền</span><b class="num">' + money(d.owedTotal) + '</b></div><div><span>Nội dung</span><b>' + esc(memo) + '</b><button class="cp" data-c="' + esc(memo) + '">Chép</button></div></div></div>' +
+        '<p class="note" style="text-align:left;margin:10px 0 0">Quét mã QR bằng app ngân hàng là đã điền sẵn số tiền và nội dung. Sau khi chuyển, câu lạc bộ xác nhận và trang này tự cập nhật.</p></section>';
+    } else {
+      var last = d.months.filter(function (m) { return m.st === 'paid'; }).pop();
+      h += '<section class="status ok"><span class="t">Đã đóng đủ học phí</span><span class="s">' + (last ? 'Đã đóng đến tháng ' + last.m + '/' + last.y + '.' : 'Không có tháng nào còn nợ.') + ' Cảm ơn quý phụ huynh!</span></section>';
+    }
+    if (d.months.length) {
+      h += '<section class="card"><h3>Học phí 12 tháng gần đây</h3><div class="months">' + d.months.map(function (m) {
+        var k = m.y * 12 + m.m - 1, cls = m.st === 'paid' ? (m.pkg ? 'pkg' : 'paid') : (m.st === 'due' || m.st === 'partial') && k > now ? 'future' : m.st;
+        var lab = m.st === 'paid' ? (m.pkg ? 'Gói ' + m.pkg + ' th' : 'Đã đóng') : m.st === 'partial' ? 'Thiếu ' + Math.round(m.remain / 1000) + 'k' : m.st === 'due' ? (k > now ? 'Sắp tới' : 'Chưa đóng') : m.st === 'free' ? 'Miễn' : m.st === 'off' ? 'Nghỉ' : m.st === 'new' ? 'Mới ĐK' : '';
+        return '<div class="mo ' + cls + (k === now ? ' cur' : '') + '"><span class="num">T' + m.m + '/' + String(m.y).slice(2) + '</span><small>' + lab + '</small></div>';
+      }).join('') + '</div></section>';
+    }
+    if (d.exams.length) {
+      h += '<section class="card"><h3>Kỳ thi thăng cấp đai</h3>' + d.exams.map(function (e) {
+        var p = String(e.ngay).split('-'), kq = e.ket_qua === 'DAU' ? '<span class="pill ok">Đậu</span>' : e.ket_qua === 'ROT' ? '<span class="pill bad">Chưa đạt</span>' : e.mo ? (e.da_dong ? '<span class="pill ok">Đã đóng lệ phí</span>' : '<span class="pill bad">Chưa đóng lệ phí ' + money(e.le_phi) + '</span>') : '';
+        return '<div class="ex"><div class="cal"><small>THÁNG ' + (+p[1]) + '</small><b class="num">' + p[2] + '</b></div><div><div class="n">' + esc(e.ten) + '</div><div class="s num">' + dmy(e.ngay) + ' · ' + esc(String(e.gio || '08:00').slice(0, 5)) + (e.dia_diem ? ' · ' + esc(e.dia_diem) : '') + '</div>' +
+          '<div class="s">Thi ' + esc(e.cap_hien_tai) + ' → <b>' + esc(e.cap_du_thi) + '</b> ' + kq + '</div></div></div>';
+      }).join('') + '</section>';
+    }
+    if (d.belts.length) {
+      h += '<section class="card"><h3>Lịch sử đai</h3><div class="tl">' + d.belts.map(function (b) {
+        return '<div><b>' + esc(b.cap_moi) + '</b> <span class="num" style="color:var(--ink3)">từ ' + esc(b.cap_cu) + '</span><small class="num">' + dmy(b.ngay) + (b.thi ? ' · qua kỳ thi' : ' · cập nhật hồ sơ') + '</small></div>';
+      }).join('') + '</div></section>';
+    }
+    if (d.zalo) h += '<a class="zl" href="' + esc(d.zalo) + '" target="_blank" rel="noopener">Vào nhóm Zalo cơ sở ' + esc(d.base) + '</a>';
+    h += '<p class="note">Thông tin lấy trực tiếp từ sổ học phí của câu lạc bộ, cập nhật mỗi lần mở trang.<br>Có sai sót, anh/chị vui lòng báo câu lạc bộ. Không chia sẻ link này cho người lạ.</p>';
+    document.getElementById('main').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('button.cp'), function (bt) { bt.addEventListener('click', function () { copy(bt.getAttribute('data-c')); }); });
+  }
+</script>
+</body>
+</html>
