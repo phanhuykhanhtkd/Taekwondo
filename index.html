@@ -676,24 +676,29 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .vshead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .vshead .ttl{margin:0;justify-content:flex-start}
 .vshead .ttl::before{display:none}
-.vstiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.vstile{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:11px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:var(--shadow-sm);transition:border-color .2s,transform .18s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s;min-width:0}
-.vstile:hover{border-color:color-mix(in srgb,var(--brand) 32%,var(--line));transform:translateY(-1px)}
-.vstile:active{transform:scale(.95)}
-.vstile .vi{width:32px;height:32px;border-radius:11px;display:grid;place-items:center}
-.vstile .vi svg{width:18px;height:18px}
-.vstile b{font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.1}
-.vstile>span:last-child{font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:center;line-height:1.2}
-.vstile.ok .vi{background:var(--ok-bg);color:var(--ok-ink)}.vstile.gold .vi{background:var(--gold-soft);color:var(--gold)}
-.vstile.off .vi{background:var(--off-bg);color:var(--off-ink)}.vstile.warn .vi{background:var(--new-bg);color:var(--late-ink)}
-.vstile[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface));box-shadow:0 4px 14px rgba(155,13,18,.14)}
-.vstile[aria-pressed="true"]>span:last-child{color:var(--brand);font-weight:700}
 .beltcard{display:flex;flex-direction:column;gap:10px}
 .beltbar{display:flex;height:12px;border-radius:7px;overflow:hidden;gap:2px;background:var(--surface-2)}
 .beltbar i{background:var(--belt);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);min-width:6px}
 .beltlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px}
 .beltlg>span{display:inline-flex;align-items:center;gap:5px}
 .vstool{display:flex;gap:8px;align-items:stretch}
+.vschips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;padding:0}
+.vschips .chip{min-height:40px;padding:7px 8px;justify-content:center;gap:6px;font-size:13px;white-space:nowrap;min-width:0}
+.vschips .chip b{font-size:13.5px}
+@media (min-width:720px){.vschips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:360px){.vschips .chip{font-size:12px;padding:6px 5px;gap:4px}.vschips .cdot{width:7px;height:7px}}
+.cdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ink-3)}
+.cdot.ok{background:#2fae64}.cdot.free{background:#20b2aa}.cdot.new{background:var(--gold)}.cdot.off{background:#8a8a8a}.cdot.warn{background:#e0533d}
+.chip[aria-pressed="true"] .cdot{box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent)}
+.vsres{padding:0 4px}
+.beltsum{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer}
+.beltsum .flabel{margin:0}
+.bl-tog{display:inline-flex;align-items:center;gap:4px;color:var(--brand);font-weight:700;flex:none}
+.bl-ch{display:grid;place-items:center;transform:rotate(90deg);transition:transform .2s}
+.bl-ch.on{transform:rotate(-90deg)}
+.bl-ch svg{width:13px;height:13px}
+.vsrow.is-off .nm{color:var(--ink-2)}
+.vsrow.is-off .av{opacity:.6}
 .sortsel{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:0 10px;box-shadow:var(--shadow-sm);color:var(--ink-3);flex:none}
 .sortsel svg{width:16px;height:16px}
 .sortsel select{border:0;background:transparent;font-weight:600;color:var(--ink);padding:10px 0;outline:none;max-width:96px}
@@ -705,7 +710,7 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .chev svg{width:16px;height:16px}
 .lhead{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:.03em;border-top:1px solid var(--line)}
 .lhead:first-child{border-top:0}
-@media (max-width:380px){.vstile b{font-size:19px}.vstile>span:last-child{font-size:10.5px}.sortsel select{max-width:76px}}
+@media (max-width:380px){.sortsel select{max-width:76px}}
 
 /* ---------- Hồ sơ chi tiết ---------- */
 .sheet.full:has(.pfhero){padding-top:0}
@@ -1471,7 +1476,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.1';
+const VERSION = '1.8.2';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1496,7 +1501,7 @@ const nowTs = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.g
 const S = {
   token:null, user:null, cfg:null, today:null, brand:{logo:'', chibi:'', sign:''},
   students:[], events:[], payments:[], locks:[], logs:[], reminders:[], accounts:[], idx:null,
-  base:null, y:null, m:null, tab:'thu', filter:'due', q:'', vsFilter:'active', vsQ:'', vsSort:'name', gridSort:(['group','name','ma'].includes(LS.get('kp_gsort')) ? LS.get('kp_gsort') : 'group'), gridShut:new Set(),
+  base:null, y:null, m:null, tab:'thu', filter:'due', q:'', vsFilter:(LS.get('kp_vsf') || 'active'), beltOpen:LS.get('kp_beltlg') === '1', vsQ:'', vsSort:'name', gridSort:(['group','name','ma'].includes(LS.get('kp_gsort')) ? LS.get('kp_gsort') : 'group'), gridShut:new Set(),
   loading:false, busy:0, pending:0, flash:null, stamp:null, dir:'', rcMap:{}, lastSync:0, justPaid:{},
   dev:null, urlKey:'', appUrl:'', devices:null, wrapped:false, wrapSa:false, ver:null, payFrom:0, oldOwed:{}, histBusy:false, outbox:[], exBase:'*', logQ:null,
   exams:[], cands:[], exps:[], belts:[], notices:[], jobs:null
@@ -3199,14 +3204,17 @@ function stuFacts(ma){
 function viewVs(){
   const list = myStudents(), q = KP.noAccent(S.vsQ.trim().toLowerCase());
   const cur = list.map(x => ({x, r: st(x.ma, S.today.y, S.today.m)}));
+  /* Nhóm theo tình trạng tháng hiện tại, không chồng lên nhau: đang tập (đóng phí) · miễn phí · mới đăng ký · đã nghỉ */
   const groups = {
-    active: cur.filter(o => o.r.mode === 'hoc' || o.r.mode === 'free'),
-    new: cur.filter(o => o.r.mode === 'new'),
+    active: cur.filter(o => o.r.mode === 'hoc'),
+    free: cur.filter(o => o.r.mode === 'free'),
+    new: cur.filter(o => o.r.mode === 'new' || o.r.mode === 'pre'),
     left: cur.filter(o => o.r.mode === 'off'),
-    nophone: cur.filter(o => !o.x.sdt && o.r.mode !== 'off' && o.r.mode !== 'pre'),
+    nophone: cur.filter(o => !o.x.sdt && o.r.mode !== 'off'),
     all: cur
   };
-  let rows = groups[S.vsFilter] || cur;
+  if (!groups[S.vsFilter]) S.vsFilter = 'active';
+  let rows = groups[S.vsFilter];
   if (q) rows = rows.filter(({x}) => KP.noAccent(`${x.ho_ten} ${x.ma_hoi_vien} ${x.phu_huynh} ${x.sdt}`.toLowerCase()).includes(q));
   const last = x => KP.noAccent(x.ho_ten.split(' ').pop() + ' ' + x.ho_ten);
   const sorts = {
@@ -3216,36 +3224,40 @@ function viewVs(){
     age: (a, b) => ((ageInfo(a.x.ngay_sinh) || {age:99}).age - (ageInfo(b.x.ngay_sinh) || {age:99}).age) || last(a.x).localeCompare(last(b.x))
   };
   rows = rows.slice().sort(sorts[S.vsSort] || sorts.name);
-  /* Phân bố cấp đai của võ sinh đang học */
-  const dist = {}; groups.active.forEach(({x}) => { const k = x.cap_dai || 'Cấp 10'; dist[k] = (dist[k] || 0) + 1; });
-  const distK = Object.keys(dist).sort((a, b) => beltInfo(a).rank - beltInfo(b).rank), nAct = groups.active.length || 1;
-  const tiles = [['active','Đang học',I.users,'ok'],['new','Mới đăng ký',I.plus,'gold'],['left','Đã nghỉ',I.clock,'off'],['nophone','Thiếu SĐT',I.phone,'warn']];
+  /* Phân bố cấp đai của các bé đang đến lớp (đóng phí + miễn phí) */
+  const coming = groups.active.concat(groups.free);
+  const dist = {}; coming.forEach(({x}) => { const k = x.cap_dai || 'Cấp 10'; dist[k] = (dist[k] || 0) + 1; });
+  const distK = Object.keys(dist).sort((a, b) => beltInfo(a).rank - beltInfo(b).rank), nAct = coming.length || 1;
+  const chips = [['active','Đang tập','ok'],['free','Miễn phí','free'],['new','Bé mới','new'],['left','Đã nghỉ','off'],['nophone','Thiếu SĐT','warn'],['all','Tất cả','']];
+  const EMPTY = {active:'Chưa có bé nào đang tập tháng này.', free:'Không có bé nào được miễn học phí.', new:'Không có bé mới đăng ký.', left:'Không có bé nào đã nghỉ.', nophone:'Tất cả các bé đều đã có số điện thoại phụ huynh.', all:'Chưa có võ sinh.'};
   let lastHead = '';
   const body = S.loading ? Array(6).fill('<div class="skel"></div>').join('') : rows.length ? rows.map(({x, r}) => {
     const a = ageInfo(x.ngay_sinh);
     let head = '';
     if (S.vsSort === 'belt' && (x.cap_dai || 'Cấp 10') !== lastHead) { lastHead = x.cap_dai || 'Cấp 10'; head = `<div class="lhead">${beltDot(lastHead)}${esc(beltName(lastHead))}</div>`; }
-    return `${head}<button class="item vsrow" data-act="profile" data-ma="${x.ma}">
+    return `${head}<button class="item vsrow ${r.mode === 'off' ? 'is-off' : ''}" data-act="profile" data-ma="${x.ma}">
       ${avatar(x)}
       <div class="grow"><div class="nm">${esc(x.ho_ten)}</div>
         <div class="sub">${hvTag(x)}${beltChip(x.cap_dai)}${a ? `<span>${a.age} tuổi</span>` : ''}</div>
         <div class="sub">${x.sdt ? `<span class="num">${ic('phone', 12)} ${phoneFmt(x.sdt)}</span>` : `<span style="color:var(--late-ink)">${ic('phone', 12)} Chưa có SĐT</span>`}${x.phu_huynh ? `<span>${esc(x.phu_huynh)}</span>` : ''}</div></div>
       <div class="vsright">${r.mode === 'off' ? `<span class="pill off">Đã nghỉ</span>` : pillFor(r, x, S.today.y, S.today.m)}<span class="chev">${I.chev}</span></div>
-    </button>`; }).join('') : `<div class="empty">${chibiSvg()}<span>Không tìm thấy võ sinh phù hợp.</span></div>`;
+    </button>`; }).join('') : `<div class="empty">${chibiSvg()}<span>${q ? 'Không tìm thấy võ sinh phù hợp trong mục này.' + (S.vsFilter !== 'all' ? ' <button class="linkbtn" data-act="vsf" data-k="all">Tìm trong tất cả</button>' : '') : EMPTY[S.vsFilter]}</span></div>`;
+  const legendOpen = !!S.beltOpen;
   return `
   <div class="vshead"><h2 class="ttl">Hồ sơ <em>võ sinh</em></h2>
     <button class="btn primary" data-act="addvs">${I.plus} Thêm võ sinh</button></div>
-  <div class="vstiles">${tiles.map(([k, l, icn, cls]) => `<button class="vstile ${cls}" data-act="vsf" data-k="${k}" aria-pressed="${S.vsFilter === k}"><span class="vi">${icn}</span><b class="num">${groups[k].length}</b><span>${l}</span></button>`).join('')}</div>
   ${(() => { const op = S.exams.filter(e => e.trang_thai === 'MO'), nreg = S.cands.filter(c => op.some(e => e.id === c.ky_thi)).length;
     return `<button class="excta" data-act="exams"><span class="iic gold">${I.medal}</span><div class="grow"><b>Kỳ thi thăng cấp đai</b><span class="small muted">${op.length ? `${op.length} kỳ thi đang mở · ${nreg} bé đã đăng ký` : 'Tạo kỳ thi, thu lệ phí, chốt kết quả, tự lên đai'}</span></div><span class="chev">${I.chev}</span></button>`; })()}
-  ${groups.active.length ? `<section class="card pad beltcard"><div class="row"><span class="flabel grow">PHÂN BỐ CẤP ĐAI · ${groups.active.length} BÉ ĐANG HỌC</span></div>
+  ${coming.length ? `<section class="card pad beltcard">
+    <button class="beltsum" data-act="beltlg" aria-expanded="${legendOpen}"><span class="flabel grow">CẤP ĐAI · ${coming.length} BÉ ĐANG ĐẾN LỚP</span><span class="small bl-tog">${legendOpen ? 'Thu gọn' : 'Chi tiết'}<span class="bl-ch ${legendOpen ? 'on' : ''}">${I.chev}</span></span></button>
     <div class="beltbar">${distK.map(k => `<i style="--belt:${beltInfo(k).c};flex:${dist[k]}" title="${esc(beltName(k))}: ${dist[k]}"></i>`).join('')}</div>
-    <div class="beltlg">${distK.map(k => `<span>${beltDot(k)}${esc(beltName(k))} <b class="num">${dist[k]}</b> <span class="muted num">${Math.round(dist[k] * 100 / nAct)}%</span></span>`).join('')}</div></section>` : ''}
+    ${legendOpen ? `<div class="beltlg">${distK.map(k => `<span>${beltDot(k)}${esc(beltName(k))} <b class="num">${dist[k]}</b> <span class="muted num">${Math.round(dist[k] * 100 / nAct)}%</span></span>`).join('')}</div>` : ''}</section>` : ''}
   <div class="vstool">
-    <div class="search grow">${I.search}<input id="vsq" type="search" placeholder="Tìm tên, mã hội viên, phụ huynh, SĐT" value="${esc(S.vsQ)}" autocomplete="off"></div>
+    <div class="search grow">${I.search}<input id="vsq" type="search" placeholder="Tìm tên, mã HV, phụ huynh, SĐT" value="${esc(S.vsQ)}" autocomplete="off"></div>
     <label class="sortsel">${I.trend}<select id="vssort" aria-label="Sắp xếp">${[['name','Tên A–Z'],['ma','Thứ tự vào CLB'],['belt','Cấp đai'],['age','Tuổi']].map(([k, l]) => `<option value="${k}" ${(S.vsSort || 'name') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
   </div>
-  <div class="row small muted" style="justify-content:space-between"><span>${esc(B().name)} · ${rows.length} võ sinh${S.vsFilter !== 'all' ? ` · <button class="linkbtn" data-act="vsf" data-k="all">xem tất cả ${cur.length}</button>` : ''}</span><span>${clbCode() ? 'Mã CLB ' + esc(clbCode()) + ' · ' : ''}mã hội viên ghi khi thi đai</span></div>
+  <div class="chips vschips" role="toolbar" aria-label="Lọc theo tình trạng">${chips.map(([k, l, c]) => `<button class="chip" data-act="vsf" data-k="${k}" aria-pressed="${S.vsFilter === k}">${c ? `<i class="cdot ${c}"></i>` : ''}${l} <b class="num">${groups[k].length}</b></button>`).join('')}</div>
+  ${q ? `<div class="small muted vsres">Tìm thấy <b class="num">${rows.length}</b> bé trong mục “${chips.find(c => c[0] === S.vsFilter)[1]}”</div>` : ''}
   <section class="card list">${body}</section>`;
 }
 
@@ -4054,10 +4066,13 @@ function devicesHtml(){
 /* Sao lưu hằng đêm (chỉ Quản trị thấy): bản gần nhất, có lỗi không */
 function backupLine(){
   if (!perms().admin) return '';
-  const k = S.jobs && S.jobs.backup;
-  const txt = !S.jobs ? 'Bấm làm mới để xem tình trạng sao lưu.' : !k ? 'Chưa có bản sao lưu nào. Hệ thống tự sao lưu lúc 23h mỗi đêm khi đã bật chạy tự động (hoặc vào file Sheets → menu 🥋Taekwondo → Sao lưu dữ liệu ngay).'
-    : k.ok ? `Bản gần nhất ${tsShort(k.at)} · giữ ${k.count || ''} bản, trong thư mục Drive "Taekwondo - Sao lưu dữ liệu" (chỉ anh xem được).` : `Lần sao lưu ${tsShort(k.at)} bị lỗi: ${esc(k.err || '')}`;
-  return `<span class="flabel" style="margin-top:8px">SAO LƯU DỮ LIỆU</span><div class="jobline ${k && !k.ok ? 'bad' : ''}">${k && k.ok ? I.check : I.info}<div>${txt}</div><button class="ibtn" data-act="jobcheck" aria-label="Làm mới">${I.refresh}</button></div>`;
+  const k = S.jobs && S.jobs.backup, mb = v => (Math.round((Number(v) || 0) / 104857.6) / 10).toLocaleString('vi-VN') + ' MB';
+  const txt = !S.jobs ? 'Bấm làm mới để xem tình trạng sao lưu.'
+    : !k ? 'Chưa có bản sao lưu nào. Mở file Sheets → menu 🥋Taekwondo → Sao lưu dữ liệu ngay (lần đầu Google hỏi quyền).'
+    : k.off ? 'Đang tắt tự sao lưu (CAU_HINH › SAO_LUU = TAT).'
+    : !k.ok ? `Lần sao lưu ${tsShort(k.at)} bị lỗi: ${esc(k.err || '')}`
+    : `<b>Bản gần nhất ${tsShort(k.at)}</b>${k.same && k.checked ? ` · kiểm tra lúc ${tsShort(k.checked)}: dữ liệu không đổi nên không tạo bản mới` : ''}.<br>Đang giữ ${k.count || 1}/${k.keep || 10} bản${k.size ? ` · tổng ${mb(k.size)}` : ''} · thư mục Drive "Taekwondo - Sao lưu dữ liệu" (chỉ anh xem được). Chỉ sao lưu khi dữ liệu thay đổi.`;
+  return `<span class="flabel" style="margin-top:8px">SAO LƯU DỮ LIỆU</span><div class="jobline ${k && !k.ok && !k.off ? 'bad' : ''}">${k && k.ok ? I.check : I.info}<div>${txt}</div><button class="ibtn" data-act="jobcheck" aria-label="Làm mới">${I.refresh}</button></div>`;
 }
 /* Hướng dẫn cài app: link của biểu tượng màn hình chính chứa chìa khóa ghi nhớ đăng nhập */
 function installLink(){ const base = WEB ? location.origin + location.pathname : S.appUrl; return base && S.dev && S.dev.key ? base + '?k=' + S.dev.key : ''; }
@@ -4299,7 +4314,8 @@ document.addEventListener('click', async e => {
     case 'theme': cycleTheme(); break;
     case 'setTheme': { if (k === 'auto') LS.del('kp_theme'); else LS.set('kp_theme', k); applyTheme(k); $$('[data-act="setTheme"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); break; }
     case 'filter': S.filter = k; render(true); break;
-    case 'vsf': S.vsFilter = k; render(true); break;
+    case 'vsf': S.vsFilter = k; LS.set('kp_vsf', k); render(true); break;
+    case 'beltlg': S.beltOpen = !S.beltOpen; LS.set('kp_beltlg', S.beltOpen ? '1' : ''); render(true); break;
     case 'gsort': S.gridSort = k; LS.set('kp_gsort', k); render(true); break;
     case 'gtoggle': if (S.gridShut.has(k)) S.gridShut.delete(k); else S.gridShut.add(k); render(true); break;
     case 'gall': if (el.dataset.v === 'open') S.gridShut.clear(); else KP.gridGroups(S.idx, myStudents(), S.y, S.m, fee()).forEach(g => S.gridShut.add(g.key)); render(true); break;
