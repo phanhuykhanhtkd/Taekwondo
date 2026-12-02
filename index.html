@@ -3877,7 +3877,7 @@ function schedDayHtml(){
   if (c && c.on) {
     const fr = freeDaysFor(M, iso), sug = fr[0] || '';
     if (SC.bu == null) SC.bu = sug || 'auto';
-    body += `<h2 class="sec">Báo nghỉ buổi này</h2><div class="small muted">Lý do (gửi kèm tin nhắn cho phụ huynh)</div>
+    body += `<h2 class="sec">Báo nghỉ buổi này</h2><div class="small muted">Lý do (phụ huynh xem được trên trang tra cứu và tin nhắn, ghi ngắn gọn)</div>
       <div class="chips chipwrap">${['Mưa bão', 'Lễ', 'Thầy bận', 'Mất điện', 'Sân bận', 'Khác'].map(r => `<button class="chip" data-act="schr" data-k="${r}" aria-pressed="${SC.reason === r}">${r}</button>`).join('')}</div>
       <div class="small muted" style="margin-top:6px">Ngày dạy bù (trong tháng ${M.m})</div>
       <div class="chips chipwrap">${fr.map((k, i) => `<button class="chip" data-act="schbu" data-k="${k}" aria-pressed="${SC.bu === k}">${dayLbl(k)}${i === 0 ? ' · gợi ý' : ''}</button>`).join('')}<button class="chip" data-act="schbu" data-k="auto" aria-pressed="${SC.bu === 'auto'}">Để app tự xếp</button></div>
