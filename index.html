@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-VSeOtxGROB+h5mx/Nko2QWrVIaI+aUoo98CbBouvtrw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Phông chữ tải song song, không bắt trang chờ (chữ hiện ngay bằng phông máy rồi đổi sang phông đẹp) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<script>(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https:\/\/fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(l);})();</script>
 <style>
 /* Bố cục: app một cột cho điện thoại (thanh điều hướng dưới, nút Thu nhanh nổi), màn rộng chuyển tab lên trên.
    Bản sắc võ đường: đỏ đô + vàng kim + đen đai; tiêu đề có gạch đỏ hai bên; thẻ bo góc lớn, bóng mềm.
@@ -860,6 +860,14 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .exdl b{display:block;font-size:14px}.exdl .grow{flex:1 1 180px;min-width:0}.exdl .btn{flex:1 1 100%;justify-content:center}@media (min-width:560px){.exdl .btn{flex:0 0 auto}}.exdl small{display:block;font-size:12.5px;opacity:.9}
 .exdl.hot{background:var(--new-bg);color:var(--late-ink)}
 .exdl.over{background:var(--surface-2);color:var(--ink-2)}
+.excx{margin:0 0 10px;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--late-ink) 30%,var(--line));background:var(--new-bg);display:flex;flex-direction:column;gap:8px;animation:cxIn .18s ease}
+@keyframes cxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.excx-h{display:flex;gap:10px;align-items:flex-start;color:var(--late-ink)}.excx-h svg{width:20px;height:20px;flex:none;margin-top:2px}
+.excx-h b{display:block;font-size:14.5px;color:var(--ink)}.excx-h small{display:block;font-size:12.5px;color:var(--ink-2)}
+.excx-b{display:flex;flex-wrap:wrap;gap:8px}.excx-b .btn{flex:1 1 auto}
+.btn.ghost{background:transparent;box-shadow:none;border-color:transparent}
+.btn.sm.on{background:var(--new-bg);border-color:var(--late-ink);color:var(--late-ink)}
+.exlockn{display:flex;align-items:center;gap:6px;margin:-2px 0 8px}.exlockn svg{width:14px;height:14px;flex:none}
 .excta b{display:block;font-size:15px}
 .excta .iic,.excard .iic{width:40px;height:40px;flex:none}
 .exlist{display:flex;flex-direction:column;gap:10px}
@@ -1605,7 +1613,8 @@ var KP = (function () {
     var sp = document.getElementById('splash'), m = document.getElementById('splashMsg');
     if (!sp || sp.hidden || sp.classList.contains('out')) return;
     m.className = '';
-    m.innerHTML = msg + '<br><button onclick="location.reload()" style="margin-top:10px;border:0;border-radius:10px;padding:8px 16px;font-weight:700;background:#f0cd7f;color:#3b0a0c">Tải lại trang</button>';
+    m.innerHTML = msg + '<br><button id="splashRe" style="margin-top:10px;border:0;border-radius:10px;padding:8px 16px;font-weight:700;background:#f0cd7f;color:#3b0a0c">Tải lại trang</button>';
+    var re = document.getElementById('splashRe'); if (re) re.addEventListener('click', function(){ location.reload(); });
   }
   window.addEventListener('error', function(e){ show('Trang gặp lỗi: ' + String(e.message || e).replace(/</g, '&lt;')); });
   window.addEventListener('unhandledrejection', function(e){ show('Trang gặp lỗi: ' + String((e.reason && e.reason.message) || e.reason).replace(/</g, '&lt;')); });
@@ -1622,7 +1631,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.5';
+const VERSION = '1.8.6';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1825,6 +1834,7 @@ function merge(d){
   if (d.removedBelts) S.belts = S.belts.filter(x => !d.removedBelts.includes(x.id));
   if (Array.isArray(d.students)) d.students.forEach(st2 => { const i = S.students.findIndex(x => x.ma === st2.ma); if (i >= 0) S.students[i] = st2; });
   if (d.sched) S.sched = d.sched;
+  if (Array.isArray(d.excut)) S.excut = d.excut;
   if (d.log) S.logs.unshift(d.log);
   reindex();
 }
@@ -3677,6 +3687,10 @@ const examById = id => S.exams.find(e => e.id === id);
 const examCands = id => S.cands.filter(c => c.ky_thi === id);
 const examExps = id => S.exps.filter(x => x.ky_thi === id);
 const exBaseName = e => e.co_so === '*' ? 'Hai cơ sở' : esc((S.cfg.bases[e.co_so] || {}).name || e.co_so);
+/* Mốc khóa hủy của thư ký: ngày thi trừ cancelDays (mặc định 7); từ ngày này chỉ quản trị viên hủy được */
+const exCancelFrom = e => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - (S.cfg && S.cfg.cancelDays != null ? Number(S.cfg.cancelDays) : 7)); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const exCanCancel = e => S.user.perms.admin || (() => { const f = exCancelFrom(e); return !f || isoToday() < f; })();
+const EX_CX_WHY = ['Phụ huynh xin rút', 'Bé nghỉ học', 'Bé chưa sẵn sàng', 'Đăng ký nhầm', 'Khác'];
 const exDeadline = e => e.han_dk || (() => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - (S.cfg && S.cfg.examDays != null ? Number(S.cfg.examDays) : 10)); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })();
 const exTime = e => { const t = KP.hourText(e.gio || '08:00'); return `${String(e.gio || '08:00').slice(0, 5)} ${t.buoi.toLowerCase()}`; };
 const exWeekday = e => { const p = KP.isoParts(e.ngay); return p ? KP.WEEKDAY[new Date(p.y, p.m - 1, p.d).getDay()] : ''; };
@@ -4042,6 +4056,7 @@ function examHtml(){
     /* Không nhảy cấp: cấp dự thi luôn là cấp kế tiếp. Cấp hiện tại ghi sai thì sửa cấp đai trong hồ sơ bé (nút bút) */
     const shortOf = c => Number(e.le_phi) > 0 && KP.truthy(c.da_dong) && Number(c.le_phi || 0) < Number(e.le_phi) ? Number(e.le_phi) - Number(c.le_phi || 0) : 0;
     const nShort = L.paid.filter(shortOf).length, pDue = dlx != null && dlx < 0;
+    const cxFrom = exCancelFrom(e), canCx = exCanCancel(e), cxEnd = cxFrom ? (() => { const p = KP.isoParts(cxFrom), d = new Date(p.y, p.m - 1, p.d - 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })() : '';
     const active = new Set(examCands(e.id).map(c => c.ma));
     const cut = (S.excut || []).filter(c => c.ky_thi === e.id && exBaseOk(c.co_so, EX.base) && stu(c.ma) && !active.has(c.ma));
     const lvSel = c => open ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
@@ -4049,24 +4064,32 @@ function examHtml(){
       return `<div class="item expaid" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div>
         <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
         <div class="exlv">${jump(c.cap_hien_tai, c.cap_du_thi)}${lvSel(c)}</div></div>
-        <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && admin ? `<button class="btn sm" data-act="exunpay" data-id="${esc(c.id)}">Hủy</button>` : ''}</div></div>`; };
+        <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && canCx ? `<button class="btn sm${EX.cx === c.id ? ' on' : ''}" data-act="excx" data-id="${esc(c.id)}" aria-expanded="${EX.cx === c.id}">Hủy</button>` : ''}</div></div>${EX.cx === c.id ? cxPanel(c, x) : ''}`; };
+    const cxPanel = (c, x) => `<div class="excx" role="group" aria-label="Hủy cho ${esc(x.ho_ten)}">
+      <div class="excx-h">${I.warn || I.info}<div><b>Hủy cho bé ${esc(x.ho_ten)}</b><small>Đã đóng ${money(c.le_phi)} · ${c.hinh_thuc === 'CK' ? 'chuyển khoản' : 'tiền mặt'}. Hủy xong, câu lạc bộ hoàn lại tiền cho phụ huynh.</small></div></div>
+      <div class="small muted">Lý do (phụ huynh xem được trên trang tra cứu)</div>
+      <div class="chips chipwrap">${EX_CX_WHY.map(r => `<button class="chip" data-act="excxr" data-k="${r}" aria-pressed="${EX.cxWhy === r}">${r}</button>`).join('')}</div>
+      <div class="excx-b"><button class="btn danger" data-act="excxgo" data-m="remove" data-id="${esc(c.id)}">${I.undo} Bỏ đăng ký thi &amp; hoàn phí</button>${pDue ? '' : `<button class="btn" data-act="excxgo" data-m="unpay" data-id="${esc(c.id)}">Chỉ hủy lệ phí, giữ đăng ký</button>`}<button class="btn ghost" data-act="excx" data-id="${esc(c.id)}">Thôi</button></div>
+      ${admin ? '' : `<div class="small muted">Thư ký hủy được đến hết ngày ${dm(cxEnd)}. Từ ${dm(cxFrom)} (trước ngày thi ${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7} ngày) chỉ quản trị viên hủy được.</div>`}</div>`;
     const unRow = c => { const x = stu(c.ma), on = EX.psel.has(c.id);
       return exCheckRow(x, on, 'expsel', `data-id="${esc(c.id)}"`, `<div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">ĐK bởi ${esc(c.nguoi_dk)} · ${tsShort(c.luc_dk)}</span></div>${jump(c.cap_hien_tai, c.cap_du_thi)}`) + (open ? `<div class="exfixrow">${lvSel(c)}</div>` : ''); };
     const np = [...EX.psel].filter(id => L.unpaid.some(c => c.id === id)).length;
     body = `<div class="qsum"><span>Đã đóng <b class="num">${L.paid.length}</b>${L.unpaid.length ? ` · chưa đóng <b class="num">${L.unpaid.length}</b>` : ''}${nShort ? ` · thiếu <b class="num">${nShort}</b>` : ''}</span><b class="num">${money(mny.thu)}</b></div>
       ${open && Number(e.le_phi) > 0 ? `<div class="exdl ${pDue ? 'over' : dlx != null && dlx <= 3 ? 'hot' : ''}">${I.clock}<div class="grow"><b>${pDue ? 'Đã qua hạn lệ phí ' + dm(dl) : 'Hạn lệ phí ' + dm(dl) + (dlx === 0 ? ' · hôm nay' : ' · còn ' + dlx + ' ngày')}</b><small>${pDue ? 'Bé chưa đóng đủ đã tự bị bỏ. Đăng ký bổ sung phải đóng đủ ngay.' : 'Hết ngày hạn, bé chưa đóng hoặc đóng thiếu sẽ tự bị bỏ đăng ký.'}</small></div>${!pDue && L.unpaid.length + nShort ? `<button class="btn sm" data-act="exremind">${I.copy} Tin nhắc (${L.unpaid.length + nShort})</button>` : ''}</div>` : ''}
+      ${open && !admin && cxFrom ? (canCx ? `<div class="small muted exlockn">${I.lock}<span>Thư ký được hủy đăng ký / lệ phí đến hết ngày <b>${dm(cxEnd)}</b>. Từ ${dm(cxFrom)} chỉ quản trị viên hủy được.</span></div>`
+        : `<div class="note warn">${I.lock}<div>Đã tới mốc ${dm(cxFrom)} (trước ngày thi ${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7} ngày): thư ký không hủy được đăng ký hay lệ phí nữa. Cần hủy, liên hệ quản trị viên.</div></div>`) : ''}
       ${L.paid.length + L.unpaid.length ? search : ''}
       ${L.unpaid.length ? `<h2 class="sec">Đăng ký nhưng chưa đóng lệ phí (${L.unpaid.length})</h2><div class="small muted">Tick các bé vừa đóng rồi bấm Thu. Không đóng lệ phí thì không được xét kết quả.</div>
         ${open ? selBar(np, L.unpaid.length, 'expall') : ''}
         ${byLevel(L.unpaid, c => c.cap_hien_tai).map(g => { const allOn = g.items.every(c => EX.psel.has(c.id)); const ns = g.items.filter(c => EX.psel.has(c.id)).length; return grpBlock('u' + g.n, g.n, g.items.length, ns ? `chọn ${ns}` : '', open ? grpBtn(allOn, 'expgsel', g.n) : '', g.items.map(open ? unRow : paidRow).join('')); }).join('')}` : ''}
       ${L.paid.length ? `<h2 class="sec">Đã đóng lệ phí (${L.paid.length})</h2>${byLevel(L.paid, c => c.cap_hien_tai).map(g => grpBlock('p' + g.n, g.n, g.items.length, moneyK(g.items.reduce((a, c) => a + Number(c.le_phi || 0), 0)), '', g.items.map(paidRow).join(''))).join('')}`
         : L.unpaid.length ? '' : `<div class="empty">${chibiSvg()}<span>Chưa có bé nào đăng ký. Chọn bé trong mục Đăng ký.</span></div>`}
-      ${open && cut.length ? `<details class="more" ${EX.q ? 'open' : ''}><summary>Đã tự bỏ do quá hạn lệ phí (${cut.length})</summary><div class="in"><div class="small muted">Muốn cho bé thi: bấm Đăng ký lại và thu đủ ${money(e.le_phi)}.</div><div class="list card">${cut.map(c => { const x = stu(c.ma);
-          return `<div class="item dim" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}<span class="num">bỏ lúc ${tsShort(c.luc_huy)}</span>${KP.truthy(c.da_dong) ? `<span class="num" style="color:var(--late-ink)">đã đóng ${moneyK(c.le_phi)} (thiếu)</span>` : ''}</div></div><button class="btn sm primary" data-act="exreadd" data-ma="${esc(c.ma)}">Đăng ký lại</button></div>`; }).join('')}</div></div></details>` : ''}
+      ${open && cut.length ? `<details class="more" ${EX.q || EX.cutOpen ? 'open' : ''}><summary>Đã bỏ / đã hủy (${cut.length})</summary><div class="in"><div class="small muted">Muốn cho bé thi lại: bấm Đăng ký lại${pDue ? ` và thu đủ ${money(e.le_phi)}` : ''}.</div><div class="list card">${cut.map(c => { const x = stu(c.ma), hy = c.ly_do_huy === 'HUY';
+          return `<div class="item dim" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}<span class="pill ${hy ? 'off' : 'late'}">${hy ? 'Đã hủy' : 'Quá hạn lệ phí'}</span><span class="num">${tsShort(c.luc_huy)}${hy && c.nguoi_huy ? ' · ' + esc(shortName(c.nguoi_huy)) : ''}</span>${KP.truthy(c.da_dong) ? `<span class="num" style="color:var(--late-ink)">${hy ? 'hoàn ' : 'đã đóng '}${moneyK(c.le_phi)}${hy ? '' : ' (thiếu)'}</span>` : ''}${hy && c.ghi_chu_huy ? `<span>${esc(c.ghi_chu_huy)}</span>` : ''}</div></div><button class="btn sm primary" data-act="exreadd" data-ma="${esc(c.ma)}">Đăng ký lại</button></div>`; }).join('')}</div></div></details>` : ''}
       ${open && np ? `<div class="exact"><div class="row wrapr" style="gap:8px"><b class="num grow">Đã chọn ${np} bé</b>${methodSeg}</div>
         <div class="row" style="gap:8px"><span class="small muted" style="white-space:nowrap">Lệ phí/bé</span><input class="inp num grow" id="exAmt" inputmode="numeric" placeholder="${money(e.le_phi)}" value="${esc(EX.amount)}"></div>
-        <div class="exbtns"><button class="btn" data-act="exunregmany">Bỏ ĐK ${np} bé</button><button class="btn primary" data-act="expaymany" id="exPayBtn2">${I.check} Thu lệ phí · ${money(exFee(e) * np)}</button></div>
-        <div class="small muted">Bỏ đăng ký chỉ áp dụng cho bé chưa đóng lệ phí.${admin ? '' : ' Bé đã đóng lệ phí cần quản trị viên hủy.'}</div></div>` : ''}`;
+        <div class="exbtns">${canCx ? `<button class="btn" data-act="exunregmany">Bỏ ĐK ${np} bé</button>` : ''}<button class="btn primary" data-act="expaymany" id="exPayBtn2">${I.check} Thu lệ phí · ${money(exFee(e) * np)}</button></div>
+        <div class="small muted">Bé đã đóng lệ phí: bấm Hủy ở dòng của bé trong nhóm Đã đóng.</div></div>` : ''}`;
   }
   if (EX.tab === 'result') {
     if (open) {
@@ -4435,6 +4458,7 @@ function openSettings(){
         <input class="inp" id="s-${b.code}-holder" value="${esc((b.bank || {}).holder || '')}" placeholder="Chủ tài khoản (viết hoa không dấu)" autocapitalize="characters" aria-label="Chủ tài khoản ${esc(b.name)}">
         <input class="inp" id="s-${b.code}-place" value="${esc(b.place || 'Kiên Lương')}" placeholder="Địa danh trên thông báo, ví dụ Kiên Lương" aria-label="Địa danh ${esc(b.name)}"></div></div>`).join('')}
     <div class="field"><label for="s-exd">Hạn đăng ký &amp; đóng lệ phí thi (trước ngày thi, số ngày)</label><input class="inp num" id="s-exd" inputmode="numeric" value="${S.cfg.examDays != null ? S.cfg.examDays : 10}"></div>
+    <div class="field"><label for="s-cxd">Thư ký được hủy đăng ký / lệ phí thi đến trước ngày thi (số ngày)</label><input class="inp num" id="s-cxd" inputmode="numeric" value="${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7}"><div class="small muted">Từ mốc này chỉ quản trị viên hủy được.</div></div>
     <div class="field"><label for="s-signer">Chủ nhiệm ký thông báo</label><input class="inp" id="s-signer" value="${esc(S.cfg.signer || 'Phan Huy Khánh')}" autocapitalize="words"></div>
     <div class="note info">${I.info}<div>Số tài khoản dùng cho mã QR, tin nhắn, email nhắc phí và thông báo hàng tháng của từng cơ sở.</div></div>
     <div id="setErr" class="note bad" hidden></div>
@@ -4775,6 +4799,11 @@ document.addEventListener('click', async e => {
     case 'collap': { const sec = el.closest('.collap'), on = !sec.classList.contains('open'); sec.classList.toggle('open', on); el.setAttribute('aria-expanded', String(on)); S.bcOpen = Object.assign({}, S.bcOpen, {[k]: on}); if (!on) sec.scrollIntoView({block:'nearest', behavior:REDUCE ? 'auto' : 'smooth'}); break; }
     case 'exmeth': EX.method = el.dataset.v; refreshExam(); break;
     case 'exreg': exRegister(el); break;
+    case 'excx': { const id = el.dataset.id; EX.cx = EX.cx === id ? null : id; EX.cxWhy = EX.cxWhy || EX_CX_WHY[0]; refreshExam(); break; }
+    case 'excxr': EX.cxWhy = el.dataset.k; refreshExam(); break;
+    case 'excxgo': { const e2 = examById(EX.id), id = el.dataset.id, m = el.dataset.m, x = stu((S.cands.find(c => c.id === id) || {}).ma) || {};
+      const d = await exDo(el, 'Đang hủy…', 'examUndo', {ky:e2.id, ids:[id], mode:m, reason:EX.cxWhy || ''}, () => { EX.pass = null; EX.cx = null; if (m === 'remove') EX.cutOpen = true; });
+      if (d) toast(m === 'remove' || (d.removedCands || []).length ? `Đã bỏ đăng ký thi của ${x.ho_ten || 'bé'}. Nhớ hoàn lệ phí cho phụ huynh.` : `Đã hủy lệ phí của ${x.ho_ten || 'bé'}, bé chuyển xuống nhóm chưa đóng.`); break; }
     case 'exunpay': { const e2 = examById(EX.id), id = el.dataset.id, c0 = S.cands.find(c => c.id === id) || {}, amt = Number(c0.le_phi) || 0, meth = c0.hinh_thuc || 'TM';
       const d = await exDo(el, 'Đang hủy…', 'examUndo', {ky:e2.id, ids:[id], mode:'unpay'}, () => { EX.pass = null; });
       if (d) toastX({msg:'Đã hủy phần lệ phí đã đóng. Bé chuyển xuống nhóm chưa đóng.', ms:UNDO_MS, undo:() => call('examPay', {ky:e2.id, ids:[id], amount:amt, method:meth}).then(d2 => { merge(d2); saveCache(); EX.pass = null; refreshExam(); toast('Đã hoàn tác.'); }).catch(er => toast(er.message, null, null, true))}); break; }
@@ -4891,7 +4920,7 @@ document.addEventListener('submit', async e => {
     Object.keys(S.cfg.bases).forEach(c => { let g = $('#s-' + c + '-group').value.trim(); if (g && !/^https?:/.test(g)) g = 'https:\/\/' + g.replace(/^\/+/, ''); bases[c] = {from: Number($('#s-' + c + '-from').value), to: Number($('#s-' + c + '-to').value), group: g, clb: ($('#s-' + c + '-clb') || {}).value || '',
       place: $('#s-' + c + '-place').value.trim(), lich: $$('#s-' + c + '-days [aria-pressed="true"]').map(x => x.dataset.k).join(','), gio: ($('#s-' + c + '-gio') || {}).value || '', bank: {id: $('#s-' + c + '-bid').value, name: ($('#s-' + c + '-bid').selectedOptions[0] || {}).textContent || '', acc: $('#s-' + c + '-acc').value.trim(), holder: $('#s-' + c + '-holder').value.trim()}}; });
     const b = busyBtn($('#setBtn'), 'Đang lưu…');
-    try { const d = await call('saveSettings', {fee: Number($('#s-fee').value.replace(/\D/g, '')), bases, signer: $('#s-signer').value.trim(), examDays: Number(($('#s-exd') || {}).value)}); merge(d); saveCache(); await b.done('Đã lưu'); closeSheet(); render(true); toast('Đã lưu cài đặt.'); }
+    try { const d = await call('saveSettings', {fee: Number($('#s-fee').value.replace(/\D/g, '')), bases, signer: $('#s-signer').value.trim(), examDays: Number(($('#s-exd') || {}).value), cancelDays: Number(($('#s-cxd') || {}).value)}); merge(d); saveCache(); await b.done('Đã lưu'); closeSheet(); render(true); toast('Đã lưu cài đặt.'); }
     catch(er){ b.fail(); err.hidden = false; err.textContent = er.message; }
   }
   if (f.id === 'accForm') {
