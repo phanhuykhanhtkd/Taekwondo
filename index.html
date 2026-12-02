@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-VSeOtxGROB+h5mx/Nko2QWrVIaI+aUoo98CbBouvtrw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-l01XC4MEhkqH5fqbz1eeLtbrfSUYtIZk5Tr9+e/BtXM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1680,8 +1680,8 @@ function rangeText(r){
 }
 /* Lý do tháng không sửa được (trả về '' nếu sửa được) */
 function roReason(y, m){
-  if (isLocked(y, m) && !perms().editLocked) return `Tháng ${m}/${y} đã khóa sổ, chỉ xem. Cần sửa, liên hệ với quản trị viên.`;
-  if (!monthOk(y, m)) return `Tháng ${m}/${y} chỉ xem. Tài khoản của bạn được sửa ${rangeText()}. Cần sửa tháng này, liên hệ với quản trị viên.`;
+  if (isLocked(y, m) && !perms().editLocked) return `Tháng ${m}/${y} đã khóa sổ, chỉ xem.`;
+  if (!monthOk(y, m)) return `Tháng ${m}/${y} chỉ xem. Tài khoản của bạn được sửa ${rangeText()}.`;
   return '';
 }
 function noMonth(y, m){ toast(roReason(y, m) || `Tháng ${m}/${y} chỉ xem.`, null, null, true); }
@@ -1757,7 +1757,7 @@ async function apiFetch(token, action, payload){
   const text = await r.text();
   try { return JSON.parse(text); }
   catch(e){
-    if (/doPost/i.test(text)) return {ok:false, error:'Máy chủ Google chưa được cập nhật bản mới (thiếu doPost). Quản trị viên dán Code.gs mới rồi tạo Phiên bản mới.'};
+    if (/doPost/i.test(text)) return {ok:false, error:'Máy chủ chưa được cập nhật bản mới. Vui lòng thử lại sau.'};
     throw new Error('bad');
   }
 }
@@ -2251,7 +2251,7 @@ function frameGuard(){
   const top = String(anc[anc.length - 1] || '').toLowerCase();
   let allow = ''; try { const t = $('#brandData'); allow = (JSON.parse((t && t.value) || '{}').frame || '').toLowerCase(); } catch(e){}
   if (top === allow || /^https:[/][/]([a-z0-9-]+[.])*google[.]com$/.test(top)) return true;
-  document.body.innerHTML = `<div style="font-family:system-ui,Arial;max-width:420px;margin:18vh auto;padding:20px;text-align:center;color:#3a0507"><b style="font-size:18px">CLB VÕ THUẬT TAEKWONDO</b><p style="line-height:1.6">Trang này đang mở app của CLB mà chưa được phép.${allow ? '' : ' Quản trị viên cần dán link trang ngoài vào dòng <b>LINK_TRANG_CHINH</b> trong tab CAU_HINH của file Sheets.'}</p><p style="font-size:13px;color:#777">${esc(top)}</p></div>`;
+  document.body.innerHTML = `<div style="font-family:system-ui,Arial;max-width:420px;margin:18vh auto;padding:20px;text-align:center;color:#3a0507"><b style="font-size:18px">CLB VÕ THUẬT TAEKWONDO</b><p style="line-height:1.6">Trang này đang mở app của CLB mà chưa được phép.${allow ? '' : ' Cần dán link trang ngoài vào dòng <b>LINK_TRANG_CHINH</b> trong tab CAU_HINH của file Sheets.'}</p><p style="font-size:13px;color:#777">${esc(top)}</p></div>`;
   return false;
 }
 async function refresh(silent){
@@ -3138,7 +3138,7 @@ let ZE = {}; /* lỗi lần gửi gần nhất theo từng bé (chỉ giữ trê
 function znsSectionHtml(due){
   const z = zns(), admin = perms().admin, b = B();
   if (!z.ready) return `<section class="card pad stack znscard off"><div class="row"><span class="iic zalo">${I.chat}</span><div class="grow"><h2 class="sec">Tin Zalo ZNS tự động</h2><div class="small muted">Gửi thông báo học phí thẳng tới số điện thoại phụ huynh, đứng tên OA của CLB. Phụ huynh không cần kết bạn.</div></div></div>
-    ${admin ? `<button class="btn primary" data-act="znsopen">${I.bolt} Kết nối Zalo ZNS</button>` : `<div class="small muted">Chưa kết nối. Liên hệ với quản trị viên.</div>`}</section>`;
+    ${admin ? `<button class="btn primary" data-act="znsopen">${I.bolt} Kết nối Zalo ZNS</button>` : `<div class="small muted">Chưa kết nối.</div>`}</section>`;
   const withP = due.filter(o => /^0\d{9}$/.test(String(o.x.sdt || ''))), noP = due.length - withP.length;
   const notYet = withP.filter(o => !remindedAt(o.x.ma, 'ZNS')), sentN = withP.length - notYet.length;
   const auto = z.auto ? `Tự động gửi 7h sáng ngày ${b.from}${z.before ? `, nhắc lại bé chưa đóng ngày ${b.to - z.before}` : ''}.` : 'Đang gửi tay (chưa bật tự động).';
@@ -3249,7 +3249,7 @@ function viewNhac(){
     <div class="msg">${esc(groupMsg())}</div>
     <div class="row wrapr">
       <button class="btn primary" data-act="copygroup">${I.copy} Sao chép thông báo</button>
-      ${b.group ? `<a class="btn zalo" href="${esc(b.group)}" target="_blank" rel="noopener">${I.ext} Mở nhóm Zalo ${esc(b.name)}</a>` : `<span class="small muted">Chưa có link nhóm Zalo. ${perms().settings ? 'Thêm trong Tài khoản → Cài đặt.' : 'Liên hệ với quản trị viên để thêm.'}</span>`}
+      ${b.group ? `<a class="btn zalo" href="${esc(b.group)}" target="_blank" rel="noopener">${I.ext} Mở nhóm Zalo ${esc(b.name)}</a>` : `<span class="small muted">Chưa có link nhóm Zalo. ${perms().settings ? 'Thêm trong Tài khoản → Cài đặt.' : ''}</span>`}
     </div>
   </section>
   <section class="card list">
@@ -3485,7 +3485,7 @@ function profileHtml(){
     ${(() => { const bh = S.belts.filter(b => b.ma === ma && !KP.truthy(b.da_xoa)).sort((a, b) => String(b.ngay + b.luc).localeCompare(String(a.ngay + a.luc)));
       return `<section class="icard"><h4>${I.belt} Lịch sử đai</h4>${bh.length ? `<div class="tline">${bh.map(b => `<div class="tl ${b.ky_thi ? 'green' : 'gold'}"><i></i><div><b>${beltChip(b.cap_moi)}</b> <span class="small muted">từ ${esc(beltName(b.cap_cu))}</span><div class="small muted">${b.ky_thi ? esc((examById(b.ky_thi) || {}).ten || 'Kỳ thi') : 'Sửa cấp đai trong hồ sơ' + (b.nguoi ? ' · ' + esc(b.nguoi) : '')} · ${dmy(b.ngay)}</div></div></div>`).join('')}</div>` : '<div class="muted small">Chưa có lần lên đai hay sửa cấp đai nào được ghi trong app.</div>'}</section>`; })()}
     <div class="grid2"><button class="btn" data-act="editvs" data-ma="${ma}">${I.edit} Sửa thông tin</button>
-      <button class="btn danger" data-act="delvs" data-ma="${ma}" ${perms().del ? '' : 'disabled'}>${perms().del ? (delAsk ? 'Bấm lần nữa để xóa' : I.trash + ' Xóa hồ sơ') : ic('lock', 15) + ' Xóa (chỉ Quản trị)'}</button></div>`;
+      ${perms().del ? `<button class="btn danger" data-act="delvs" data-ma="${ma}">${delAsk ? 'Bấm lần nữa để xóa' : I.trash + ' Xóa hồ sơ'}</button>` : ''}</div>`;
   }
   return `<div class="pfhero" style="--belt:${beltInfo(x.cap_dai).c}">
     <div class="grab"></div>
@@ -3531,7 +3531,7 @@ function bfHint(regs){
   const x = stu(BF.ma), same = BF.belt === (x.cap_dai || 'Cấp 10');
   if (!regs.length) return `<div class="small muted">${same ? 'Đang là cấp hiện tại.' : `Đổi ${esc(x.cap_dai || 'Cấp 10')} → <b>${esc(BF.belt)}</b>.`}</div>`;
   return regs.map(c => { const e = examById(c.ky_thi), ok = canSit(BF.belt);
-    return `<div class="note ${ok ? 'ok' : 'warn'}">${ok ? I.check : I.warn}<div><b>${esc(e.ten)}</b><br>${ok ? `Sau khi lưu bé thi <b>${esc(BF.belt)} → ${esc(nextBelt(BF.belt))}</b> và tự vào nhóm ${esc(BF.belt)} trong danh sách đăng ký.` : (KP.truthy(c.da_dong) ? `${esc(BF.belt)} không còn thi được mà bé đã đóng lệ phí: cần quản trị viên hủy lệ phí trước.` : `${esc(BF.belt)} không còn thi được: bé sẽ tự được bỏ đăng ký kỳ thi này.`)}</div></div>`; }).join('');
+    return `<div class="note ${ok ? 'ok' : 'warn'}">${ok ? I.check : I.warn}<div><b>${esc(e.ten)}</b><br>${ok ? `Sau khi lưu bé thi <b>${esc(BF.belt)} → ${esc(nextBelt(BF.belt))}</b> và tự vào nhóm ${esc(BF.belt)} trong danh sách đăng ký.` : (KP.truthy(c.da_dong) ? `${esc(BF.belt)} không còn thi được mà bé đã đóng lệ phí: cần hủy đăng ký thi của bé trước.` : `${esc(BF.belt)} không còn thi được: bé sẽ tự được bỏ đăng ký kỳ thi này.`)}</div></div>`; }).join('');
 }
 async function saveBeltFix(btn){
   const x = stu(BF.ma), err = $('#bfErr');
@@ -3570,8 +3570,8 @@ async function openParentLink(ma, renew){
       <div class="plink num">${esc(url)}</div>
       <div class="grid2"><button class="btn primary" data-act="copy" data-text="${esc(url)}">${I.copy} Chép link</button><button class="btn" data-act="copy" data-text="${esc(msg)}">${I.chat} Chép tin nhắn</button></div>
       ${x.sdt ? `<a class="btn block" href="${ZALO}/${esc(x.sdt)}" target="_blank" rel="noopener">${I.chat} Mở Zalo phụ huynh</a>` : ''}
-      ${perms().admin ? `<button class="btn danger block" data-act="plrenew" data-ma="${esc(ma)}">${I.refresh} Đổi link (link cũ hết dùng được)</button>` : `<div class="small muted">Link cố định, gửi một lần là phụ huynh dùng mãi. Cần đổi link (lỡ gửi nhầm người): liên hệ với quản trị viên.</div>`}`
-      : `<div class="note warn">${I.warn}<div>Chưa biết địa chỉ trang GitHub. Quản trị viên dán link trang (ví dụ https:\/\/tenanh.github.io/Taekwondo/) vào dòng LINK_TRANG_CHINH trong tab CAU_HINH. Mã tra cứu của bé: <b class="num">${esc(d.token)}</b></div></div>`;
+      ${perms().admin ? `<button class="btn danger block" data-act="plrenew" data-ma="${esc(ma)}">${I.refresh} Đổi link (link cũ hết dùng được)</button>` : `<div class="small muted">Link cố định, gửi một lần là phụ huynh dùng mãi.</div>`}`
+      : `<div class="note warn">${I.warn}<div>${perms().admin ? 'Chưa biết địa chỉ trang GitHub. Dán link trang (ví dụ https:\/\/tenanh.github.io/Taekwondo/) vào dòng LINK_TRANG_CHINH trong tab CAU_HINH.' : 'Chưa có link trang tra cứu.'} Mã tra cứu của bé: <b class="num">${esc(d.token)}</b></div></div>`;
     if (renew) toast('Đã đổi link tra cứu. Link cũ không mở được nữa.');
   } catch(e){ closeSheet(); toast(e.message, null, null, true); }
 }
@@ -3690,7 +3690,6 @@ const exBaseName = e => e.co_so === '*' ? 'Hai cơ sở' : esc((S.cfg.bases[e.co
 /* Mốc khóa hủy của thư ký: ngày thi trừ cancelDays (mặc định 7); từ ngày này chỉ quản trị viên hủy được */
 const exCancelFrom = e => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - (S.cfg && S.cfg.cancelDays != null ? Number(S.cfg.cancelDays) : 7)); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const exCanCancel = e => S.user.perms.admin || (() => { const f = exCancelFrom(e); return !f || isoToday() < f; })();
-const EX_CX_WHY = ['Phụ huynh xin rút', 'Bé nghỉ học', 'Bé chưa sẵn sàng', 'Đăng ký nhầm', 'Khác'];
 const exDeadline = e => e.han_dk || (() => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - (S.cfg && S.cfg.examDays != null ? Number(S.cfg.examDays) : 10)); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })();
 const exTime = e => { const t = KP.hourText(e.gio || '08:00'); return `${String(e.gio || '08:00').slice(0, 5)} ${t.buoi.toLowerCase()}`; };
 const exWeekday = e => { const p = KP.isoParts(e.ngay); return p ? KP.WEEKDAY[new Date(p.y, p.m - 1, p.d).getDay()] : ''; };
@@ -3929,11 +3928,11 @@ function examsHtml(){
   const open = list.filter(e => e.trang_thai === 'MO'), done = list.filter(e => e.trang_thai !== 'MO');
   return `<div class="grab"></div><div class="sh-head"><span class="iic gold" style="width:42px;height:42px">${I.medal}</span><div class="grow"><h3>Kỳ thi thăng cấp đai</h3><div class="sub">Thi định kỳ mỗi quý · Cấp 10 lên 9 đến Cấp 2 lên 1 · đậu tự lên đai</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
   <div class="sh-body">
-    ${perms().admin ? `<button class="btn primary lg block" data-act="exnew">${I.plus} Tạo kỳ thi mới</button>` : `<div class="note info">${I.info}<div>Quản trị viên tạo và sửa kỳ thi. Thư ký chọn võ sinh đăng ký, thu lệ phí, sửa cấp đai và tải danh sách.</div></div>`}
+    ${perms().admin ? `<button class="btn primary lg block" data-act="exnew">${I.plus} Tạo kỳ thi mới</button>` : ''}
     ${exBaseChips('exlistbase', fb, cnt)}
     ${open.length ? `<h2 class="sec">Đang mở (${open.length})</h2><div class="exlist">${open.map(examCard).join('')}</div>` : ''}
     ${done.length ? `<h2 class="sec">Đã chốt kết quả (${done.length})</h2><div class="exlist">${done.map(examCard).join('')}</div>` : ''}
-    ${list.length ? '' : `<div class="empty">${chibiSvg()}<span>Chưa có kỳ thi nào.${perms().admin ? ' Bấm "Tạo kỳ thi mới" để bắt đầu.' : ' Quản trị viên sẽ tạo kỳ thi.'}</span></div>`}
+    ${list.length ? '' : `<div class="empty">${chibiSvg()}<span>Chưa có kỳ thi nào.${perms().admin ? ' Bấm "Tạo kỳ thi mới" để bắt đầu.' : ''}</span></div>`}
   </div>`;
 }
 function examCard(e){
@@ -3946,7 +3945,7 @@ function examCard(e){
 }
 let EXF = null;
 function openExamForm(id){
-  if (!perms().admin) return toast('Chỉ quản trị viên tạo và sửa kỳ thi.', null, null, true);
+  if (!perms().admin) return toast('Không được phép.', null, null, true);
   const e = id ? examById(id) : null, bases = S.user.bases;
   const prev = S.exams.slice().sort((a, b) => String(b.ngay).localeCompare(String(a.ngay)))[0];
   const n3 = KP.fromYm(curYm() + 1), defDate = e ? e.ngay : `${n3.y}-${pad(n3.m)}-15`;
@@ -4045,7 +4044,7 @@ function examHtml(){
       ${L.elig.length + L.notyet.length ? search : ''}
       ${L.elig.length ? `${selBar([...EX.sel].filter(ma => L.elig.some(o => o.x.ma === ma)).length, L.elig.length, 'exall')}${groups(L.elig)}`
         : `<div class="empty">${chibiSvg()}<span>${L.notyet.length ? 'Không có bé nào đủ điều kiện. Xem nhóm chưa đủ số tháng bên dưới.' : 'Mọi bé đủ điều kiện đã được đăng ký.'}</span></div>`}
-      ${L.notyet.length ? `<details class="more" id="exNot" ${EX.showNot || EX.q ? 'open' : ''}><summary>Chưa đủ ${L.need} tháng ở cấp hiện tại (${L.notyet.length})</summary><div class="in"><div class="small muted">Vẫn chọn được nếu quản trị viên cho thi sớm.</div>${groups(L.notyet, true)}</div></details>` : ''}
+      ${L.notyet.length ? `<details class="more" id="exNot" ${EX.showNot || EX.q ? 'open' : ''}><summary>Chưa đủ ${L.need} tháng ở cấp hiện tại (${L.notyet.length})</summary><div class="in"><div class="small muted">Vẫn chọn được nếu cho thi sớm.</div>${groups(L.notyet, true)}</div></details>` : ''}
       <div class="small muted">Chỉ hiện võ sinh đang học từ Cấp 10 đến Cấp 2 (Cấp 2 lên 1 là cấp thi cuối).</div>
       ${n ? `<div class="exact"><div class="row wrapr" style="gap:8px"><b class="num grow">Đã chọn ${n} bé</b>${methodSeg}</div>
         <div class="row" style="gap:8px"><span class="small muted" style="white-space:nowrap">Lệ phí/bé</span><input class="inp num grow" id="exAmt" inputmode="numeric" placeholder="${money(e.le_phi)}" value="${esc(EX.amount)}"></div>
@@ -4056,7 +4055,7 @@ function examHtml(){
     /* Không nhảy cấp: cấp dự thi luôn là cấp kế tiếp. Cấp hiện tại ghi sai thì sửa cấp đai trong hồ sơ bé (nút bút) */
     const shortOf = c => Number(e.le_phi) > 0 && KP.truthy(c.da_dong) && Number(c.le_phi || 0) < Number(e.le_phi) ? Number(e.le_phi) - Number(c.le_phi || 0) : 0;
     const nShort = L.paid.filter(shortOf).length, pDue = dlx != null && dlx < 0;
-    const cxFrom = exCancelFrom(e), canCx = exCanCancel(e), cxEnd = cxFrom ? (() => { const p = KP.isoParts(cxFrom), d = new Date(p.y, p.m - 1, p.d - 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })() : '';
+    const canCx = exCanCancel(e);
     const active = new Set(examCands(e.id).map(c => c.ma));
     const cut = (S.excut || []).filter(c => c.ky_thi === e.id && exBaseOk(c.co_so, EX.base) && stu(c.ma) && !active.has(c.ma));
     const lvSel = c => open ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
@@ -4065,19 +4064,14 @@ function examHtml(){
         <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
         <div class="exlv">${jump(c.cap_hien_tai, c.cap_du_thi)}${lvSel(c)}</div></div>
         <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && canCx ? `<button class="btn sm${EX.cx === c.id ? ' on' : ''}" data-act="excx" data-id="${esc(c.id)}" aria-expanded="${EX.cx === c.id}">Hủy</button>` : ''}</div></div>${EX.cx === c.id ? cxPanel(c, x) : ''}`; };
-    const cxPanel = (c, x) => `<div class="excx" role="group" aria-label="Hủy cho ${esc(x.ho_ten)}">
-      <div class="excx-h">${I.warn || I.info}<div><b>Hủy cho bé ${esc(x.ho_ten)}</b><small>Đã đóng ${money(c.le_phi)} · ${c.hinh_thuc === 'CK' ? 'chuyển khoản' : 'tiền mặt'}. Hủy xong, câu lạc bộ hoàn lại tiền cho phụ huynh.</small></div></div>
-      <div class="small muted">Lý do (phụ huynh xem được trên trang tra cứu)</div>
-      <div class="chips chipwrap">${EX_CX_WHY.map(r => `<button class="chip" data-act="excxr" data-k="${r}" aria-pressed="${EX.cxWhy === r}">${r}</button>`).join('')}</div>
-      <div class="excx-b"><button class="btn danger" data-act="excxgo" data-m="remove" data-id="${esc(c.id)}">${I.undo} Bỏ đăng ký thi &amp; hoàn phí</button>${pDue ? '' : `<button class="btn" data-act="excxgo" data-m="unpay" data-id="${esc(c.id)}">Chỉ hủy lệ phí, giữ đăng ký</button>`}<button class="btn ghost" data-act="excx" data-id="${esc(c.id)}">Thôi</button></div>
-      ${admin ? '' : `<div class="small muted">Thư ký hủy được đến hết ngày ${dm(cxEnd)}. Từ ${dm(cxFrom)} (trước ngày thi ${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7} ngày) chỉ quản trị viên hủy được.</div>`}</div>`;
+    const cxPanel = (c, x) => `<div class="excx" role="group" aria-label="Hủy đăng ký thi của ${esc(x.ho_ten)}">
+      <div class="excx-h">${I.warn}<div><b>Hủy đăng ký thi của bé ${esc(x.ho_ten)}?</b><small>Bé đã đóng ${money(c.le_phi)} lệ phí (${c.hinh_thuc === 'CK' ? 'chuyển khoản' : 'tiền mặt'}).</small></div></div>
+      <div class="excx-b"><button class="btn danger" data-act="excxgo" data-id="${esc(c.id)}">${I.check} Xác nhận hủy</button><button class="btn ghost" data-act="excx" data-id="${esc(c.id)}">Thôi</button></div></div>`;
     const unRow = c => { const x = stu(c.ma), on = EX.psel.has(c.id);
       return exCheckRow(x, on, 'expsel', `data-id="${esc(c.id)}"`, `<div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">ĐK bởi ${esc(c.nguoi_dk)} · ${tsShort(c.luc_dk)}</span></div>${jump(c.cap_hien_tai, c.cap_du_thi)}`) + (open ? `<div class="exfixrow">${lvSel(c)}</div>` : ''); };
     const np = [...EX.psel].filter(id => L.unpaid.some(c => c.id === id)).length;
     body = `<div class="qsum"><span>Đã đóng <b class="num">${L.paid.length}</b>${L.unpaid.length ? ` · chưa đóng <b class="num">${L.unpaid.length}</b>` : ''}${nShort ? ` · thiếu <b class="num">${nShort}</b>` : ''}</span><b class="num">${money(mny.thu)}</b></div>
       ${open && Number(e.le_phi) > 0 ? `<div class="exdl ${pDue ? 'over' : dlx != null && dlx <= 3 ? 'hot' : ''}">${I.clock}<div class="grow"><b>${pDue ? 'Đã qua hạn lệ phí ' + dm(dl) : 'Hạn lệ phí ' + dm(dl) + (dlx === 0 ? ' · hôm nay' : ' · còn ' + dlx + ' ngày')}</b><small>${pDue ? 'Bé chưa đóng đủ đã tự bị bỏ. Đăng ký bổ sung phải đóng đủ ngay.' : 'Hết ngày hạn, bé chưa đóng hoặc đóng thiếu sẽ tự bị bỏ đăng ký.'}</small></div>${!pDue && L.unpaid.length + nShort ? `<button class="btn sm" data-act="exremind">${I.copy} Tin nhắc (${L.unpaid.length + nShort})</button>` : ''}</div>` : ''}
-      ${open && !admin && cxFrom ? (canCx ? `<div class="small muted exlockn">${I.lock}<span>Thư ký được hủy đăng ký / lệ phí đến hết ngày <b>${dm(cxEnd)}</b>. Từ ${dm(cxFrom)} chỉ quản trị viên hủy được.</span></div>`
-        : `<div class="note warn">${I.lock}<div>Đã tới mốc ${dm(cxFrom)} (trước ngày thi ${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7} ngày): thư ký không hủy được đăng ký hay lệ phí nữa. Cần hủy, liên hệ quản trị viên.</div></div>`) : ''}
       ${L.paid.length + L.unpaid.length ? search : ''}
       ${L.unpaid.length ? `<h2 class="sec">Đăng ký nhưng chưa đóng lệ phí (${L.unpaid.length})</h2><div class="small muted">Tick các bé vừa đóng rồi bấm Thu. Không đóng lệ phí thì không được xét kết quả.</div>
         ${open ? selBar(np, L.unpaid.length, 'expall') : ''}
@@ -4085,11 +4079,11 @@ function examHtml(){
       ${L.paid.length ? `<h2 class="sec">Đã đóng lệ phí (${L.paid.length})</h2>${byLevel(L.paid, c => c.cap_hien_tai).map(g => grpBlock('p' + g.n, g.n, g.items.length, moneyK(g.items.reduce((a, c) => a + Number(c.le_phi || 0), 0)), '', g.items.map(paidRow).join(''))).join('')}`
         : L.unpaid.length ? '' : `<div class="empty">${chibiSvg()}<span>Chưa có bé nào đăng ký. Chọn bé trong mục Đăng ký.</span></div>`}
       ${open && cut.length ? `<details class="more" ${EX.q || EX.cutOpen ? 'open' : ''}><summary>Đã bỏ / đã hủy (${cut.length})</summary><div class="in"><div class="small muted">Muốn cho bé thi lại: bấm Đăng ký lại${pDue ? ` và thu đủ ${money(e.le_phi)}` : ''}.</div><div class="list card">${cut.map(c => { const x = stu(c.ma), hy = c.ly_do_huy === 'HUY';
-          return `<div class="item dim" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}<span class="pill ${hy ? 'off' : 'late'}">${hy ? 'Đã hủy' : 'Quá hạn lệ phí'}</span><span class="num">${tsShort(c.luc_huy)}${hy && c.nguoi_huy ? ' · ' + esc(shortName(c.nguoi_huy)) : ''}</span>${KP.truthy(c.da_dong) ? `<span class="num" style="color:var(--late-ink)">${hy ? 'hoàn ' : 'đã đóng '}${moneyK(c.le_phi)}${hy ? '' : ' (thiếu)'}</span>` : ''}${hy && c.ghi_chu_huy ? `<span>${esc(c.ghi_chu_huy)}</span>` : ''}</div></div><button class="btn sm primary" data-act="exreadd" data-ma="${esc(c.ma)}">Đăng ký lại</button></div>`; }).join('')}</div></div></details>` : ''}
+          return `<div class="item dim" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}<span class="pill ${hy ? 'off' : 'late'}">${hy ? 'Đã hủy' : 'Quá hạn lệ phí'}</span><span class="num">${tsShort(c.luc_huy)}${hy && c.nguoi_huy ? ' · ' + esc(shortName(c.nguoi_huy)) : ''}</span>${KP.truthy(c.da_dong) ? `<span class="num" style="color:var(--late-ink)">${hy ? 'hoàn ' : 'đã đóng '}${moneyK(c.le_phi)}${hy ? '' : ' (thiếu)'}</span>` : ''}</div></div><button class="btn sm primary" data-act="exreadd" data-ma="${esc(c.ma)}">Đăng ký lại</button></div>`; }).join('')}</div></div></details>` : ''}
       ${open && np ? `<div class="exact"><div class="row wrapr" style="gap:8px"><b class="num grow">Đã chọn ${np} bé</b>${methodSeg}</div>
         <div class="row" style="gap:8px"><span class="small muted" style="white-space:nowrap">Lệ phí/bé</span><input class="inp num grow" id="exAmt" inputmode="numeric" placeholder="${money(e.le_phi)}" value="${esc(EX.amount)}"></div>
         <div class="exbtns">${canCx ? `<button class="btn" data-act="exunregmany">Bỏ ĐK ${np} bé</button>` : ''}<button class="btn primary" data-act="expaymany" id="exPayBtn2">${I.check} Thu lệ phí · ${money(exFee(e) * np)}</button></div>
-        <div class="small muted">Bé đã đóng lệ phí: bấm Hủy ở dòng của bé trong nhóm Đã đóng.</div></div>` : ''}`;
+        ${canCx ? '<div class="small muted">Bé đã đóng lệ phí: bấm Hủy ở dòng của bé trong nhóm Đã đóng.</div>' : ''}</div>` : ''}`;
   }
   if (EX.tab === 'result') {
     if (open) {
@@ -4103,7 +4097,7 @@ function examHtml(){
           : `<div class="empty">${chibiSvg()}<span>Chưa có bé nào đóng lệ phí nên chưa có gì để chốt.</span></div>`}
         ${L.unpaid.length ? `<details class="more"><summary>Không xét: chưa đóng lệ phí (${L.unpaid.length})</summary><div class="in"><div class="list card">${L.unpaid.map(c => { const x = stu(c.ma); return `<div class="item dim">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}</div></div></div>`; }).join('')}</div></div></details>` : ''}
         ${admin ? (L.paid.length ? `<button class="btn primary lg block" data-act="exconfirm">${EX.ask ? `Bấm lần nữa để chốt: ${np} bé lên đai` : `${I.check} Xác nhận kết quả · ${np} đậu, ${nf} rớt`}</button>${EX.ask ? '<button class="btn block" data-act="exaskno">Thôi</button>' : ''}` : '')
-          : `<div class="note warn">${I.lock}<div>Chỉ quản trị viên chốt kết quả. Thư ký đăng ký, thu lệ phí và tải danh sách.</div></div>`}`;
+          : ''}`;
     } else {
       const grp = (k, label, tone) => { const cs = examCands(e.id).filter(c => c.ket_qua === k && stu(c.ma)); if (!cs.length) return '';
         return `<h2 class="sec" style="margin-top:4px">${label} (${cs.length})</h2>${byLevel(cs, c => c.cap_hien_tai).map(g => grpBlock('k' + k + g.n, g.n, g.items.length, '', '', g.items.map(c => { const x = stu(c.ma); return `<div class="item" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${hvTag(x)}${baseTag(x)}</div>${k === 'DAU' ? jump(c.cap_hien_tai, c.cap_du_thi) : stay(c.cap_hien_tai)}</div><span class="pill ${tone}">${KQ_LABEL[k]}</span></div>`; }).join(''))).join('')}`; };
@@ -4363,7 +4357,7 @@ function openAccount(){
       <div class="note ${S.dev ? 'ok' : 'warn'}">${S.dev ? I.check : I.info}<div>${S.dev ? `Máy này đã được ghi nhớ (${esc(S.dev.name || devName())}). Mở từ biểu tượng trên màn hình chính là vào thẳng, không cần mật khẩu.` : 'Máy này chưa được ghi nhớ. Đăng xuất rồi đăng nhập lại, nhớ tích ô "Ghi nhớ trên máy này".'}</div></div>
       <button class="btn block" data-act="install">${I.home} Hướng dẫn thêm app ra màn hình chính</button>
       <div id="devBox" class="devs"><div class="small muted row" style="gap:8px">${tgMini(14)} Đang tải danh sách thiết bị…</div></div></div>
-    ${mRange() ? `<div class="note info">${I.lock}<div>Tài khoản được sửa <b>${rangeText()}</b>. Các tháng khác vẫn xem đầy đủ nhưng chỉ xem. Muốn sửa thêm tháng, liên hệ với quản trị viên.</div></div>` : ''}
+    ${mRange() ? `<div class="note info">${I.lock}<div>Tài khoản được sửa <b>${rangeText()}</b>. Các tháng khác chỉ xem.</div></div>` : ''}
     ${perms().settings ? `<div class="grid2"><button class="btn" data-act="settings">Cài đặt học phí, logo</button><button class="btn" data-act="accounts">Tài khoản &amp; phân quyền</button></div>
       <button class="btn block" data-act="znsopen">${I.chat} Tin Zalo ZNS ${zns().ready ? '· đã kết nối' : '· chưa kết nối'}</button>` : ''}
     <form class="stack" id="pwForm"><span class="flabel">ĐỔI MẬT KHẨU</span>
@@ -4458,7 +4452,7 @@ function openSettings(){
         <input class="inp" id="s-${b.code}-holder" value="${esc((b.bank || {}).holder || '')}" placeholder="Chủ tài khoản (viết hoa không dấu)" autocapitalize="characters" aria-label="Chủ tài khoản ${esc(b.name)}">
         <input class="inp" id="s-${b.code}-place" value="${esc(b.place || 'Kiên Lương')}" placeholder="Địa danh trên thông báo, ví dụ Kiên Lương" aria-label="Địa danh ${esc(b.name)}"></div></div>`).join('')}
     <div class="field"><label for="s-exd">Hạn đăng ký &amp; đóng lệ phí thi (trước ngày thi, số ngày)</label><input class="inp num" id="s-exd" inputmode="numeric" value="${S.cfg.examDays != null ? S.cfg.examDays : 10}"></div>
-    <div class="field"><label for="s-cxd">Thư ký được hủy đăng ký / lệ phí thi đến trước ngày thi (số ngày)</label><input class="inp num" id="s-cxd" inputmode="numeric" value="${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7}"><div class="small muted">Từ mốc này chỉ quản trị viên hủy được.</div></div>
+    <div class="field"><label for="s-cxd">Thư ký được hủy đăng ký / lệ phí thi đến trước ngày thi (số ngày)</label><input class="inp num" id="s-cxd" inputmode="numeric" value="${S.cfg.cancelDays != null ? S.cfg.cancelDays : 7}"></div>
     <div class="field"><label for="s-signer">Chủ nhiệm ký thông báo</label><input class="inp" id="s-signer" value="${esc(S.cfg.signer || 'Phan Huy Khánh')}" autocapitalize="words"></div>
     <div class="note info">${I.info}<div>Số tài khoản dùng cho mã QR, tin nhắn, email nhắc phí và thông báo hàng tháng của từng cơ sở.</div></div>
     <div id="setErr" class="note bad" hidden></div>
@@ -4799,11 +4793,10 @@ document.addEventListener('click', async e => {
     case 'collap': { const sec = el.closest('.collap'), on = !sec.classList.contains('open'); sec.classList.toggle('open', on); el.setAttribute('aria-expanded', String(on)); S.bcOpen = Object.assign({}, S.bcOpen, {[k]: on}); if (!on) sec.scrollIntoView({block:'nearest', behavior:REDUCE ? 'auto' : 'smooth'}); break; }
     case 'exmeth': EX.method = el.dataset.v; refreshExam(); break;
     case 'exreg': exRegister(el); break;
-    case 'excx': { const id = el.dataset.id; EX.cx = EX.cx === id ? null : id; EX.cxWhy = EX.cxWhy || EX_CX_WHY[0]; refreshExam(); break; }
-    case 'excxr': EX.cxWhy = el.dataset.k; refreshExam(); break;
-    case 'excxgo': { const e2 = examById(EX.id), id = el.dataset.id, m = el.dataset.m, x = stu((S.cands.find(c => c.id === id) || {}).ma) || {};
-      const d = await exDo(el, 'Đang hủy…', 'examUndo', {ky:e2.id, ids:[id], mode:m, reason:EX.cxWhy || ''}, () => { EX.pass = null; EX.cx = null; if (m === 'remove') EX.cutOpen = true; });
-      if (d) toast(m === 'remove' || (d.removedCands || []).length ? `Đã bỏ đăng ký thi của ${x.ho_ten || 'bé'}. Nhớ hoàn lệ phí cho phụ huynh.` : `Đã hủy lệ phí của ${x.ho_ten || 'bé'}, bé chuyển xuống nhóm chưa đóng.`); break; }
+    case 'excx': { const id = el.dataset.id; EX.cx = EX.cx === id ? null : id; refreshExam(); break; }
+    case 'excxgo': { const e2 = examById(EX.id), id = el.dataset.id, x = stu((S.cands.find(c => c.id === id) || {}).ma) || {};
+      const d = await exDo(el, 'Đang hủy…', 'examUndo', {ky:e2.id, ids:[id], mode:'remove'}, () => { EX.pass = null; EX.cx = null; EX.cutOpen = true; });
+      if (d) toast(`Đã hủy đăng ký thi của ${x.ho_ten || 'bé'}.`); break; }
     case 'exunpay': { const e2 = examById(EX.id), id = el.dataset.id, c0 = S.cands.find(c => c.id === id) || {}, amt = Number(c0.le_phi) || 0, meth = c0.hinh_thuc || 'TM';
       const d = await exDo(el, 'Đang hủy…', 'examUndo', {ky:e2.id, ids:[id], mode:'unpay'}, () => { EX.pass = null; });
       if (d) toastX({msg:'Đã hủy phần lệ phí đã đóng. Bé chuyển xuống nhóm chưa đóng.', ms:UNDO_MS, undo:() => call('examPay', {ky:e2.id, ids:[id], amount:amt, method:meth}).then(d2 => { merge(d2); saveCache(); EX.pass = null; refreshExam(); toast('Đã hoàn tác.'); }).catch(er => toast(er.message, null, null, true))}); break; }
