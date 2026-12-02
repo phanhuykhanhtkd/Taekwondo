@@ -1,7 +1,7 @@
 /* CLB Taekwondo – lưu giao diện app trên máy để mở tức thì (kể cả khi mất mạng).
    Dữ liệu học phí KHÔNG đi qua đây: app gọi thẳng máy chủ Google (script.google.com), không lưu ở bộ nhớ này.
-   Phiên bản: 1.8.3 (đổi phiên bản là máy tự tải giao diện mới) */
-var VER = '1.8.3', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
+   Phiên bản: 1.8.4 (đổi phiên bản là máy tự tải giao diện mới) */
+var VER = '1.8.4', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
 var SHELL = ['./', './index.html', './tra-cuu.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
