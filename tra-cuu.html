@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#7d0a0e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-7no83FkrXSYJ1ZDE3qAkVRk5Kxcwthky26D0enia84c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-xKGjOqkwVclCjborvCekVTARFu8BcHfvmcZRqivVAXk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="format-detection" content="telephone=no">
 <title>Tra cứu học phí · CLB Taekwondo</title>
 <link rel="icon" href="icon-192.png">
@@ -71,16 +71,23 @@
   .xhd{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--ink3);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
   .xhd::before,.xhd::after{content:"";flex:1;height:1px;background:var(--line)}
   .xhd span{flex:none}
-  .pay{display:flex;flex-direction:column;gap:14px;align-items:stretch}
-  .qr{width:min(230px,68vw);margin:0 auto;border-radius:16px;background:#fff;padding:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(40,10,12,.10)}
-  .qcap{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:-6px}
+  .pay{display:grid;grid-template-columns:minmax(112px,42%) minmax(0,1fr);gap:14px;align-items:start}
+  .qcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .qr{width:100%;border-radius:14px;background:#fff;padding:6px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(40,10,12,.08)}
+  .qcap{text-align:center;font-size:11.5px;line-height:1.35;color:var(--ink3)}
   .qr img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .kv{display:flex;flex-direction:column;gap:8px;font-size:13.5px;min-width:0}
+  .kv{display:flex;flex-direction:column;gap:9px;font-size:14px;min-width:0}
   .kv>div{display:flex;flex-direction:column;gap:1px}
   .kv span{color:var(--ink3);font-size:12px}.kv b{overflow-wrap:anywhere}
-  .kv .cpl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  button.cp{border:1px solid var(--line);background:var(--soft);border-radius:999px;font-weight:700;font-size:12px;padding:3px 11px;min-height:28px;cursor:pointer}
-  .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.kv>.w{grid-column:1/-1}
+  .kv .cpl{display:flex;align-items:flex-start;gap:6px}.kv .cpl b{flex:1;min-width:0}
+  .kv .lb{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+  button.cp i{font-style:normal}@media (max-width:380px){button.cp i{display:none}button.cp{padding:0 6px}}
+  button.cp{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;height:24px;padding:0 8px 0 6px;display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:11.5px;flex:none;cursor:pointer}
+  button.cp svg{width:13px;height:13px}
+  .kv b.acc{font-size:clamp(13px,3.8vw,15px);letter-spacing:.01em;white-space:nowrap}
+  .qsave{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:38px;font-weight:700;font-size:13px;cursor:pointer;padding:6px 8px}
+  .qsave svg{width:16px;height:16px;flex:none}
+
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .btn2{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;min-height:46px;font-weight:700;font-size:14px;cursor:pointer;padding:8px 10px;text-decoration:none;text-align:center}
   .btn2.pri{background:var(--bar);border-color:var(--bar);color:#fff}
@@ -357,6 +364,7 @@
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -450,15 +458,15 @@
         '<div class="mchips">' + d.owed.map(function (o) { return '<span class="num">T' + o.m + '/' + String(o.y).slice(2) + ' · ' + kk(o.remain) + '</span>'; }).join('') + '</div>' +
         '<span class="fsub">Hạn đóng hằng tháng: từ ngày ' + d.due.from + ' đến ngày ' + d.due.to + '.</span>' +
         (canPay ? '<button class="paynow" id="payMain" data-pay="1">' + IC.bank + '<span>Đóng học phí ngay</span></button>' : '') +
-        (canPay ? '<div class="xhd"><span>hoặc quét mã QR bằng app ngân hàng</span></div>' : '') +
-        '<div class="xfer" id="xfer"><div class="pay">' + (PAY.qr ? '<div class="qr"><img src="' + esc(PAY.qr) + '" alt="Mã QR chuyển khoản" decoding="async"></div>' : '') +
-        (PAY.qr ? '<div class="qcap">Mở app ngân hàng → Quét QR. Số tiền và nội dung đã điền sẵn.</div>' : '') +
-        '<div class="kv"><div><span>Ngân hàng</span><b>' + esc(b.name) + '</b></div><div><span>Số tiền</span><b class="num">' + money(d.owedTotal) + '</b></div>' +
-        '<div class="w"><span>Số tài khoản</span><div class="cpl"><b class="num">' + esc(b.acc) + '</b><button class="cp" data-c="' + esc(b.digits || b.acc) + '">Chép</button></div></div>' +
-        '<div class="w"><span>Chủ tài khoản</span><b>' + esc(b.holder) + '</b></div>' +
-        '<div class="w"><span>Nội dung</span><div class="cpl"><b>' + esc(memo) + '</b><button class="cp" data-c="' + esc(memo) + '">Chép</button></div></div></div></div>' +
-        (PAY.qr ? '<div class="row2"><button class="btn2" data-saveqr="1">' + IC.dl + 'Lưu ảnh QR</button>' + (canPay ? '<button class="btn2 pri" data-pay="1">' + IC.bank + 'Chọn ngân hàng</button>' : '') + '</div>' : '') +
-        '<p class="hint" style="margin-top:10px">Không quét được trên cùng máy: bấm <b>Lưu ảnh QR</b>, rồi trong app ngân hàng chọn Quét QR → chọn ảnh. Sau khi chuyển, câu lạc bộ xác nhận và trang này tự cập nhật.</p></div></div>';
+        (canPay ? '<div class="xhd"><span>hoặc quét mã QR</span></div>' : '') +
+        '<div class="xfer" id="xfer"><div class="pay"' + (PAY.qr ? '' : ' style="grid-template-columns:1fr"') + '>' +
+        (PAY.qr ? '<div class="qcol"><div class="qr"><img src="' + esc(PAY.qr) + '" alt="Mã QR chuyển khoản" decoding="async"></div><div class="qcap">Số tiền và nội dung đã điền sẵn trong mã</div><button class="qsave" data-saveqr="1">' + IC.dl + 'Lưu ảnh QR</button></div>' : '') +
+        '<div class="kv"><div><span>Ngân hàng</span><b>' + esc(b.name) + '</b></div>' +
+        '<div><span class="lb">Số tài khoản<button class="cp" data-c="' + esc(b.digits || b.acc) + '" aria-label="Chép số tài khoản">' + IC.copy + '<i class="t">Chép</i></button></span><b class="num acc">' + esc(b.acc) + '</b></div>' +
+        '<div><span>Chủ tài khoản</span><b>' + esc(b.holder) + '</b></div>' +
+        '<div><span>Số tiền</span><b class="num">' + money(d.owedTotal) + '</b></div>' +
+        '<div><span class="lb">Nội dung<button class="cp" data-c="' + esc(memo) + '" aria-label="Chép nội dung">' + IC.copy + '<i class="t">Chép</i></button></span><b>' + esc(memo) + '</b></div></div></div>' +
+        '<p class="hint" style="margin-top:12px">Dùng chính điện thoại này: bấm <b>Lưu ảnh QR</b>, rồi trong app ngân hàng chọn Quét QR → chọn ảnh. Chuyển xong, câu lạc bộ xác nhận và trang tự cập nhật.</p></div></div>';
       var pb = document.getElementById('paybar'); pb.querySelector('b').textContent = money(d.owedTotal);
     } else {
       var paidM = d.months.filter(function (m) { return m.st === 'paid' && ymk(m.y, m.m) <= now + 1; }).pop();
