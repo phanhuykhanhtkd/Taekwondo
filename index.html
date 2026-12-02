@@ -800,6 +800,66 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 /* ---------- Kỳ thi thăng cấp đai ---------- */
 .excta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:linear-gradient(135deg,var(--gold-soft),var(--surface) 70%);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-sm);color:inherit;transition:transform .16s,box-shadow .2s}
 .excta:active{transform:scale(.98)}
+/* ---------- Lịch dạy ---------- */
+.excta.sch{margin-top:-2px;border-color:color-mix(in srgb,var(--brand) 22%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface) 70%)}
+.schstrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow-sm);transition:transform .15s}
+.schstrip:active{transform:scale(.98)}
+.schstrip .sch-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--surface-2);color:var(--brand)}
+.schstrip .sch-ic svg{width:20px;height:20px}
+.schstrip b{display:block;font-size:14.5px;line-height:1.3}
+.schstrip small{display:block;color:var(--ink-3);font-size:12.5px}
+.schstrip small em{font-style:normal;color:var(--late-ink);font-weight:700}
+.schstrip .sch-go{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+.schstrip.on .sch-ic{background:var(--ok-bg);color:var(--ok-ink)}
+.schstrip.off .sch-ic{background:var(--new-bg);color:var(--late-ink)}
+@media (max-width:360px){.schstrip .sch-go{display:none}}
+.schseg{margin-bottom:10px}.schseg button{flex:1}
+.schnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.schnav b{font-size:17px}
+.schnav .ibtn:last-child svg{transform:none}
+.schkpi{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:center;margin-bottom:10px}
+.schkpi>div{background:var(--surface-2);border-radius:12px;padding:7px 10px;min-width:0}
+.schkpi>div.st{background:none;padding:0}
+.schkpi small{display:block;color:var(--ink-3);font-size:11.5px}
+.schkpi b{font-size:18px}
+.cal7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:6px 0 10px}
+.cal7 .wh{text-align:center;font-size:11.5px;font-weight:700;color:var(--ink-3);padding:2px 0}
+.cd{position:relative;border:1px solid transparent;border-radius:12px;min-height:52px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;background:transparent;color:var(--ink-3);cursor:pointer;font:inherit}
+.cd.void{cursor:default}
+.cd b{font-size:14px;color:var(--ink-2)}
+.cd small{font-size:10.5px;font-weight:700;line-height:1.15}
+@media (hover:hover){.cd.free:hover{background:var(--surface-2)}}
+.cd.on{background:var(--ok-bg);color:var(--ok-ink)}.cd.on b{color:var(--ok-ink)}
+.cd.bu{background:var(--gold-soft);color:color-mix(in srgb,var(--gold) 60%,var(--ink));border-color:color-mix(in srgb,var(--gold) 50%,transparent)}.cd.bu b{color:inherit}
+.cd.bu.auto{border-style:dashed}
+.cd.them{background:var(--due-bg);color:var(--due-ink)}.cd.them b{color:var(--due-ink)}
+.cd.off{background:var(--new-bg);color:var(--late-ink)}.cd.off b{color:var(--late-ink);text-decoration:line-through;text-decoration-thickness:1.5px}
+.cd.tet{background:repeating-linear-gradient(135deg,var(--surface-2),var(--surface-2) 6px,transparent 6px,transparent 11px);color:var(--brand)}
+.cd.past:not(.off):not(.tet){opacity:.62}
+.cd.today{box-shadow:0 0 0 2px var(--brand)}
+.cd .exdot{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.schlg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.schlg span{display:inline-flex;align-items:center;gap:5px}
+.schlg i{width:11px;height:11px;border-radius:4px;display:inline-block}
+.schlg i.on{background:var(--ok-ink)}.schlg i.bu{background:var(--gold)}.schlg i.off{background:var(--late-ink)}.schlg i.tet{background:var(--brand);opacity:.45}.schlg i.ex{background:var(--brand);border-radius:50%}
+.schlist{padding:4px 12px}
+.schch{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.schch:first-child{border-top:0}
+.schch .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--gold)}
+.schch.off .dot{background:var(--late-ink)}
+.schch b{display:block;font-size:14px}
+.schch small{display:block;color:var(--ink-3);font-size:12.5px}
+.schday{border-radius:14px;padding:12px 14px;background:var(--surface-2);margin-bottom:6px}
+.schday b{display:block;font-size:15px}.schday small{display:block;color:var(--ink-2);font-size:13px;margin-top:2px}
+.schday.on{background:var(--ok-bg)}.schday.off{background:var(--new-bg)}.schday.bu{background:var(--gold-soft)}
+.schmsg{white-space:pre-wrap;font:13.5px/1.55 var(--f-body);background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0}
+.chips.chipwrap{flex-wrap:wrap;overflow:visible}
+.row2b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row2b>*{flex:1 1 160px;justify-content:center}
+.exdl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border-radius:14px;padding:10px 12px;background:var(--due-bg);color:var(--due-ink);margin:4px 0 8px}
+.exdl svg{width:20px;height:20px;flex:none}
+.exdl b{display:block;font-size:14px}.exdl .grow{flex:1 1 180px;min-width:0}.exdl .btn{flex:1 1 100%;justify-content:center}@media (min-width:560px){.exdl .btn{flex:0 0 auto}}.exdl small{display:block;font-size:12.5px;opacity:.9}
+.exdl.hot{background:var(--new-bg);color:var(--late-ink)}
+.exdl.over{background:var(--surface-2);color:var(--ink-2)}
 .excta b{display:block;font-size:15px}
 .excta .iic,.excard .iic{width:40px;height:40px;flex:none}
 .exlist{display:flex;flex-direction:column;gap:10px}
@@ -1458,6 +1518,71 @@ var KP = (function () {
     return (w.join(' ') + tail).slice(0, 50).trim();
   }
 
+  /* ---------- Lịch dạy ----------
+     Lịch cố định theo thứ (vd "T2,T4,T6"); ngày lễ thì nghỉ và tự xếp dạy bù; những ngày Tết thì nghỉ, không bù.
+     Ngoại lệ lưu ở tab LICH_DAY: NGHI = báo nghỉ một buổi, BU = buổi dạy bù (bu_cho = ngày bị nghỉ),
+     THEM = buổi tập thêm, DAY = vẫn dạy dù là ngày lễ.
+     Buổi nghỉ chưa có ngày bù: tự xếp vào ngày hôm sau; hôm sau không được thì ngày trống gần nhất trong tháng. */
+  var WD_CODE = { CN: 0, T2: 1, T3: 2, T4: 3, T5: 4, T6: 5, T7: 6 };
+  var WD_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoOf(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function daysIn(y, m) { return new Date(y, m, 0).getDate(); }
+  function addDays(iso, n) { var p = isoParts(iso), t = new Date(p.y, p.m - 1, p.d + n); return isoOf(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+  function schedDays(str) {
+    var out = [];
+    String(str || '').toUpperCase().replace(/\s/g, '').split(/[,;]/).forEach(function (k) { if (k in WD_CODE && out.indexOf(WD_CODE[k]) < 0) out.push(WD_CODE[k]); });
+    return out.sort();
+  }
+  function schedMonth(y, m, rule, exc, todayIso) {
+    rule = rule || {};
+    var wds = schedDays(rule.days), n = daysIn(y, m), first = isoOf(y, m, 1), last = isoOf(y, m, n), today = String(todayIso || '');
+    var le = {}, tet = {};
+    String(rule.le || '').split(/[,;\s]+/).forEach(function (t) { if (/^\d{2}-\d{2}$/.test(t)) le[y + '-' + t] = 1; else if (/^\d{4}-\d{2}-\d{2}$/.test(t)) le[t] = 1; });
+    var tn = String(rule.tetNghi || '7,7').split(/[,;\s]+/).map(Number), tb = tn[0] >= 0 ? tn[0] : 7, ta = tn[1] >= 0 ? tn[1] : 7;
+    String(rule.tet || '').split(/[,;\s]+/).forEach(function (t) { if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return; for (var j = -tb; j <= ta; j++) tet[addDays(t, j)] = t; });
+    var E = {};
+    (exc || []).forEach(function (r) { if (r && !r.da_xoa && r.ngay >= first && r.ngay <= last) (E[r.ngay] = E[r.ngay] || []).push(r); });
+    var rowsOf = function (iso, t) { return (E[iso] || []).filter(function (r) { return r.loai === t; }); };
+    var C = {}, target = 0;
+    var cell = function (iso) { return C[iso] || (C[iso] = { iso: iso, d: Number(iso.slice(8)), wd: new Date(y, m - 1, Number(iso.slice(8))).getDay() }); };
+    for (var d = 1; d <= n; d++) {
+      var iso = isoOf(y, m, d), wd = new Date(y, m - 1, d).getDay();
+      if (wds.indexOf(wd) < 0) continue;
+      var c = cell(iso), off = rowsOf(iso, 'NGHI')[0];
+      c.reg = true;
+      if (tet[iso]) { c.off = 'tet'; c.reason = 'Nghỉ Tết'; continue; }
+      target++;
+      if (off) { c.off = 'nghi'; c.reason = off.ly_do || 'Nghỉ'; c.offId = off.id; }
+      else if (le[iso] && !rowsOf(iso, 'DAY').length) { c.off = 'le'; c.reason = 'Nghỉ lễ'; }
+      else c.on = true;
+    }
+    Object.keys(E).forEach(function (iso) {
+      var r = rowsOf(iso, 'BU')[0] || rowsOf(iso, 'THEM')[0];
+      if (!r || (C[iso] && C[iso].reg)) return;
+      var c = cell(iso), off = rowsOf(iso, 'NGHI')[0];
+      c.extra = r.loai === 'BU' ? 'bu' : 'them'; c.rowId = r.id; c.buFor = r.bu_cho || ''; c.note = r.ly_do || '';
+      if (off) { c.off = 'nghi'; c.reason = off.ly_do || 'Nghỉ'; c.offId = off.id; } else c.on = true;
+    });
+    var isFree = function (iso) { var c = C[iso]; return !c && !tet[iso] && !le[iso]; };
+    var short = 0;
+    Object.keys(C).sort().forEach(function (iso) {
+      var c = C[iso];
+      if (!c.reg || (c.off !== 'nghi' && c.off !== 'le')) return;
+      var by = Object.keys(C).filter(function (k) { return C[k].on && C[k].extra === 'bu' && C[k].buFor === iso; })[0];
+      if (by) { c.buBy = by; return; }
+      /* Tự xếp bù: hôm sau trước, rồi các ngày sau trong tháng, rồi các ngày trước (chưa qua) trong tháng */
+      var pick = '', k;
+      for (k = addDays(iso, 1); k <= last && !pick; k = addDays(k, 1)) if (isFree(k)) pick = k;
+      for (k = addDays(iso, -1); k >= first && !pick; k = addDays(k, -1)) if (isFree(k) && (k >= today || iso < today)) pick = k;
+      if (!pick) { c.noBu = true; short++; return; }
+      var b = cell(pick); b.extra = 'bu'; b.auto = true; b.buFor = iso; b.on = true; c.buBy = pick;
+    });
+    var days = Object.keys(C).sort().map(function (k) { return C[k]; }), no = 0, done = 0, next = '';
+    days.forEach(function (c) { if (!c.on) return; c.n = ++no; if (today && c.iso < today) done++; if (!next && today && c.iso >= today) next = c.iso; });
+    return { y: y, m: m, days: days, target: target, total: no, done: done, left: no - done, short: Math.max(0, target - no), next: next, gio: rule.gio || '', tet: days.some(function (c) { return c.off === 'tet'; }) };
+  }
+
   var LABEL = { pre: 'Chưa nhập học', 'new': 'Võ sinh mới', due: 'Chưa đóng', partial: 'Đóng thiếu', paid: 'Đã đóng', free: 'Miễn', off: 'Nghỉ' };
   var EV_LABEL = { MOI: 'Đăng ký (võ sinh mới)', HOC: 'Học', MIEN: 'Miễn học phí', NGHI: 'Nghỉ học' };
 
@@ -1468,7 +1593,8 @@ var KP = (function () {
     monthsLabel: monthsLabel, LABEL: LABEL, EV_LABEL: EV_LABEL,
     isoParts: isoParts, quarterOf: quarterOf, ROMAN: ROMAN, WEEKDAY: WEEKDAY, moneyDot: moneyDot, hourText: hourText,
     pickExam: pickExam, noticeModel: noticeModel, noticeBody: noticeBody, noticeHtml: noticeHtml, NOTICE_CSS: NOTICE_CSS,
-    pkgMonths: pkgMonths, splitPkg: splitPkg, nameKey: nameKey, byName: byName, gridGroups: gridGroups, payMemo: payMemo, payMonths: payMonths
+    pkgMonths: pkgMonths, splitPkg: splitPkg, nameKey: nameKey, byName: byName, gridGroups: gridGroups, payMemo: payMemo, payMonths: payMonths,
+    schedMonth: schedMonth, schedDays: schedDays, addDays: addDays, isoOf: isoOf, WD_SHORT: WD_SHORT
   };
 })();
 </script>
@@ -1496,7 +1622,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.4';
+const VERSION = '1.8.5';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1524,7 +1650,7 @@ const S = {
   base:null, y:null, m:null, tab:'thu', filter:'due', q:'', vsFilter:(LS.get('kp_vsf') || 'active'), beltOpen:LS.get('kp_beltlg') === '1', vsQ:'', vsSort:'name', gridSort:(['group','name','ma'].includes(LS.get('kp_gsort')) ? LS.get('kp_gsort') : 'group'), gridShut:new Set(),
   loading:false, busy:0, pending:0, flash:null, stamp:null, dir:'', rcMap:{}, lastSync:0, justPaid:{},
   dev:null, urlKey:'', appUrl:'', devices:null, wrapped:false, wrapSa:false, ver:null, payFrom:0, oldOwed:{}, histBusy:false, outbox:[], exBase:'*', logQ:null,
-  exams:[], cands:[], exps:[], belts:[], notices:[], jobs:null
+  exams:[], cands:[], exps:[], belts:[], excut:[], sched:[], notices:[], jobs:null
 };
 const fee = () => S.cfg.fee;
 const B = () => S.cfg.bases[S.base];
@@ -1698,13 +1824,14 @@ function merge(d){
   if (d.belts) upsert(S.belts, d.belts);
   if (d.removedBelts) S.belts = S.belts.filter(x => !d.removedBelts.includes(x.id));
   if (Array.isArray(d.students)) d.students.forEach(st2 => { const i = S.students.findIndex(x => x.ma === st2.ma); if (i >= 0) S.students[i] = st2; });
+  if (d.sched) S.sched = d.sched;
   if (d.log) S.logs.unshift(d.log);
   reindex();
 }
 /* ---------- Dữ liệu từ máy chủ ----------
    Máy chủ chỉ gửi nhóm dữ liệu nào đã đổi (so phiên bản với máy); nhóm không đổi nằm trong "same" và giữ nguyên trên máy.
    Thu phí gửi dạng bảng gọn {c: tên cột, r: các dòng}. */
-const DSETS = {stu:['students'], evt:['events'], pay:['payments'], lock:['locks'], log:['logs'], rem:['reminders'], acc:['accounts'], exam:['exams', 'cands', 'exps', 'belts'], notice:['notices']};
+const DSETS = {stu:['students'], evt:['events'], pay:['payments'], lock:['locks'], log:['logs'], rem:['reminders'], acc:['accounts'], exam:['exams', 'cands', 'exps', 'belts', 'excut'], notice:['notices'], sched:['sched']};
 function unpack(t){
   if (Array.isArray(t)) return t;
   if (!t || !Array.isArray(t.c) || !Array.isArray(t.r)) return [];
@@ -1732,7 +1859,7 @@ const cacheKey = () => 'kp_cache_' + (S.user ? S.user.username : '');
 function saveCache(){
   if (!S.user || !LS.get('kp_token')) return;
   const snap = {user:S.user, cfg:S.cfg, today:S.today, students:S.students, events:S.events.filter(e => !String(e.id).startsWith('tmp_')),
-    payments:S.payments.filter(p => !p._tmp), payFrom:S.payFrom, oldOwed:S.oldOwed, locks:S.locks, logs:S.logs.slice(0, 80), reminders:S.reminders, accounts:S.accounts, exams:S.exams, cands:S.cands, exps:S.exps, belts:S.belts, notices:S.notices, jobs:S.jobs, v:S.ver || {}, at:Date.now()};
+    payments:S.payments.filter(p => !p._tmp), payFrom:S.payFrom, oldOwed:S.oldOwed, locks:S.locks, logs:S.logs.slice(0, 80), reminders:S.reminders, accounts:S.accounts, exams:S.exams, cands:S.cands, exps:S.exps, belts:S.belts, excut:S.excut, sched:S.sched, notices:S.notices, jobs:S.jobs, v:S.ver || {}, at:Date.now()};
   if (!LS.set(cacheKey(), JSON.stringify(snap))) { LS.del(cacheKey()); snap.logs = []; snap.reminders = []; if (!LS.set(cacheKey(), JSON.stringify(snap))) LS.del(cacheKey()); }
 }
 
@@ -2307,6 +2434,7 @@ function viewThu(){
       <div class="typed" id="typed" aria-hidden="true"></div>
     </div>
   </section>
+  ${schedStripHtml()}
   ${examNoticeHtml()}
   ${remindersHtml()}
   <section class="card summary" aria-label="Tổng quan tháng">
@@ -3266,6 +3394,8 @@ function viewVs(){
     <button class="btn primary" data-act="addvs">${I.plus} Thêm võ sinh</button></div>
   ${(() => { const op = S.exams.filter(e => e.trang_thai === 'MO'), nreg = S.cands.filter(c => op.some(e => e.id === c.ky_thi)).length;
     return `<button class="excta" data-act="exams"><span class="iic gold">${I.medal}</span><div class="grow"><b>Kỳ thi thăng cấp đai</b><span class="small muted">${op.length ? `${op.length} kỳ thi đang mở · ${nreg} bé đã đăng ký` : 'Tạo kỳ thi, thu lệ phí, chốt kết quả, tự lên đai'}</span></div><span class="chev">${I.chev}</span></button>`; })()}
+  ${(() => { const M = schedOf(S.base, S.today.y, S.today.m);
+    return `<button class="excta sch" data-act="sched"><span class="iic gold">${I.cal}</span><div class="grow"><b>Lịch dạy tháng ${M.m}</b><span class="small muted">${M.total} buổi · đã dạy ${M.done} · còn ${M.left}${M.short ? ` · thiếu ${M.short}` : ''} · báo nghỉ, xếp dạy bù</span></div><span class="chev">${I.chev}</span></button>`; })()}
   ${coming.length ? `<section class="card pad beltcard">
     <button class="beltsum" data-act="beltlg" aria-expanded="${legendOpen}"><span class="flabel grow">CẤP ĐAI · ${coming.length} BÉ ĐANG ĐẾN LỚP</span><span class="small bl-tog">${legendOpen ? 'Thu gọn' : 'Chi tiết'}<span class="bl-ch ${legendOpen ? 'on' : ''}">${I.chev}</span></span></button>
     <div class="beltbar">${distK.map(k => `<i style="--belt:${beltInfo(k).c};flex:${dist[k]}" title="${esc(beltName(k))}: ${dist[k]}"></i>`).join('')}</div>
@@ -3547,7 +3677,7 @@ const examById = id => S.exams.find(e => e.id === id);
 const examCands = id => S.cands.filter(c => c.ky_thi === id);
 const examExps = id => S.exps.filter(x => x.ky_thi === id);
 const exBaseName = e => e.co_so === '*' ? 'Hai cơ sở' : esc((S.cfg.bases[e.co_so] || {}).name || e.co_so);
-const exDeadline = e => e.han_dk || (() => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - 8); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })();
+const exDeadline = e => e.han_dk || (() => { const p = KP.isoParts(e.ngay); if (!p) return ''; const d = new Date(p.y, p.m - 1, p.d - (S.cfg && S.cfg.examDays != null ? Number(S.cfg.examDays) : 10)); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; })();
 const exTime = e => { const t = KP.hourText(e.gio || '08:00'); return `${String(e.gio || '08:00').slice(0, 5)} ${t.buoi.toLowerCase()}`; };
 const exWeekday = e => { const p = KP.isoParts(e.ngay); return p ? KP.WEEKDAY[new Date(p.y, p.m - 1, p.d).getDay()] : ''; };
 const quarterName = iso => { const p = KP.isoParts(iso); return p ? `Kỳ thi thăng cấp đai quý ${KP.ROMAN[KP.quarterOf(p.m) - 1]} năm ${p.y}` : 'Kỳ thi thăng cấp đai'; };
@@ -3629,7 +3759,7 @@ function examNoticeHtml(){
   const dd = daysTo(e.ngay); if (dd > 75) return '';
   const p = KP.isoParts(e.ngay), dl = exDeadline(e), dlx = daysTo(dl);
   const cs = examCands(e.id).filter(c => c.co_so === S.base || e.co_so !== '*'), paid = cs.filter(c => KP.truthy(c.da_dong)).length;
-  const dlTxt = dlx > 0 ? `Hạn đăng ký ${dm(dl)} · còn ${dlx} ngày` : dlx === 0 ? `Hạn đăng ký hôm nay ${dm(dl)}` : `Đã hết hạn đăng ký ${dm(dl)}`;
+  const dlTxt = dlx > 0 ? `Hạn ĐK & lệ phí ${dm(dl)} · còn ${dlx} ngày` : dlx === 0 ? `Hạn ĐK & lệ phí hôm nay ${dm(dl)}` : `Đã qua hạn lệ phí ${dm(dl)}`;
   return `<button class="exnote ${dlx != null && dlx <= 3 ? 'hot' : ''}" data-act="exopen" data-id="${esc(e.id)}" aria-label="Thông báo kỳ thi: ${esc(e.ten)}">
     <span class="exn-cal"><small>THÁNG ${p.m}</small><b class="num">${pad(p.d)}</b><small>${esc(exWeekday(e))}</small></span>
     <span class="grow exn-body"><span class="exn-tag"><i></i>THÔNG BÁO QUAN TRỌNG${list.length > 1 ? ` · +${list.length - 1} kỳ thi` : ''}</span>
@@ -3637,6 +3767,143 @@ function examNoticeHtml(){
       <span class="exn-m">${ic('clock', 13)}<span class="num">${esc(exTime(e))}${dd === 0 ? ' · hôm nay' : dd === 1 ? ' · ngày mai' : ` · còn ${dd} ngày`}</span>${e.dia_diem ? `<span class="exn-pl">${ic('pin', 13)}${esc(e.dia_diem)}</span>` : ''}</span>
       <span class="exn-m"><span class="exn-dl ${dlx != null && dlx < 0 ? 'over' : ''}">${esc(dlTxt)}</span><span class="num">${cs.length} đăng ký · ${paid} đã đóng</span></span></span>
     <span class="chev">${I.chev}</span></button>`;
+}
+
+/* ---------- Lịch dạy ----------
+   Lịch cố định từng cơ sở (CAU_HINH), ngày lễ tự nghỉ và tự xếp bù, Tết nghỉ không bù.
+   Ai cũng báo nghỉ / xếp bù được (thư ký trong phạm vi tháng của mình). Máy chủ chỉ lưu các ngoại lệ. */
+const schedRule = b => (S.cfg.bases[b] || {}).lich || {days:b === 'BA' ? 'T2,T4,T6' : 'T3,T5,T7'};
+const schedOf = (b, y, m) => KP.schedMonth(y, m, schedRule(b), (S.sched || []).filter(r => r.co_so === b), isoToday());
+const WDN = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const wdOf = iso => { const p = KP.isoParts(iso); return p ? new Date(p.y, p.m - 1, p.d).getDay() : 0; };
+const dayLbl = iso => `${WDN[wdOf(iso)]} ${dm(iso)}`;
+const dayLong = iso => `${WDN[wdOf(iso)]} ngày ${dmy(iso)}`;
+const schedDaysTxt = b => String(schedRule(b).days || '').split(',').map(s => s.trim()).filter(Boolean).map(s => s === 'CN' ? 'CN' : s.replace('T', '')).join(', ');
+const nextYm = (y, m) => m === 12 ? [y + 1, 1] : [y, m + 1];
+function schedStripHtml(){
+  if (S.loading || !S.cfg || !S.cfg.bases || !S.cfg.bases[S.base]) return '';
+  const b = S.base, t = isoToday(), M = schedOf(b, S.today.y, S.today.m), c = M.days.find(x => x.iso === t), gio = schedRule(b).gio;
+  let main, sub, tone = '';
+  if (c && c.on) {
+    tone = 'on'; main = c.extra === 'bu' ? 'Hôm nay dạy bù' : c.extra === 'them' ? 'Hôm nay tập thêm' : 'Hôm nay có lớp';
+    sub = `${gio ? esc(gio) + ' · ' : ''}${c.extra === 'bu' && c.buFor ? 'bù cho ' + dayLbl(c.buFor) + ' · ' : ''}buổi ${c.n}/${M.total} tháng ${M.m}`;
+  } else if (c && c.off) {
+    tone = 'off'; main = c.off === 'tet' ? 'Hôm nay nghỉ Tết' : `Hôm nay nghỉ · ${esc(c.reason)}`;
+    sub = c.buBy ? `Dạy bù ${dayLbl(c.buBy)}` : c.off === 'tet' ? 'Nghỉ Tết không dạy bù' : 'Chưa xếp được ngày bù';
+  } else {
+    let nx = M.next; if (!nx) { const [y2, m2] = nextYm(S.today.y, S.today.m); nx = schedOf(b, y2, m2).next; }
+    main = nx ? `Buổi tới: ${dayLbl(nx)}` : 'Chưa có lịch dạy';
+    sub = `${gio && nx ? esc(gio) + ' · ' : ''}tháng ${M.m} đã dạy ${M.done}/${M.total} buổi`;
+  }
+  return `<button class="schstrip ${tone}" data-act="sched" aria-label="Lịch dạy ${esc(B().name)}"><span class="sch-ic">${I.cal}</span><span class="grow"><b>${main}</b><small>${sub}${M.short ? ` · <em>thiếu ${M.short} buổi</em>` : ''}</small></span><span class="sch-go">Lịch dạy</span><span class="chev">${I.chev}</span></button>`;
+}
+let SC = null;
+function openSched(b, y, m){
+  const bb = b || (S.user.bases.includes(S.base) ? S.base : S.user.bases[0]);
+  SC = {b:bb, y:y || S.today.y, m:m || S.today.m, day:null, reason:'Mưa bão', bu:null, msg:''};
+  openSheet(SC_html(), true);
+}
+function SC_html(){ return SC.day ? schedDayHtml() : schedHtml(); }
+function refreshSched(top){ if (!SC || $('#sheet').hidden) return; const sh = $('#sheet'), sc = sh.scrollTop; sh.innerHTML = SC_html(); sh.scrollTop = top ? 0 : sc; }
+/* Ngày trống trong tháng để dạy bù: sau ngày nghỉ trước, rồi các ngày còn lại (chưa qua) */
+function freeDaysFor(M, iso){
+  const C = {}; M.days.forEach(c => { C[c.iso] = c; });
+  const n = new Date(M.y, M.m, 0).getDate(), t = isoToday(), all = [];
+  for (let d = 1; d <= n; d++) { const k = `${M.y}-${pad(M.m)}-${pad(d)}`; if (k !== iso && (!C[k] || (C[k].auto && C[k].on && C[k].buFor === iso)) && k >= t) all.push(k); }
+  return all.filter(k => k > iso).concat(all.filter(k => k < iso)).slice(0, 10);
+}
+function schedMonthText(b, M){
+  const name = (S.cfg.bases[b] || {}).name || b, gio = schedRule(b).gio;
+  const on = M.days.filter(c => c.on).map(c => `${KP.WD_SHORT[wdOf(c.iso)]} ${dm(c.iso)}${c.extra === 'bu' ? ' (bù)' : c.extra === 'them' ? ' (thêm)' : ''}`);
+  const off = M.days.filter(c => c.off).map(c => `${KP.WD_SHORT[wdOf(c.iso)]} ${dm(c.iso)} (${c.off === 'tet' ? 'nghỉ Tết' : c.reason.toLowerCase()})`);
+  return `📅 LỊCH TẬP THÁNG ${M.m}/${M.y} · CLB TAEKWONDO ${name.toUpperCase()}\n` +
+    `Lịch cố định: Thứ ${schedDaysTxt(b)}${gio ? ' · ' + gio : ''}\n` +
+    `Các buổi tập (${M.total} buổi): ${on.join(', ')}\n` + (off.length ? `Ngày nghỉ: ${off.join(', ')}\n` : '') +
+    (M.tet ? 'Tháng có Tết: lớp nghỉ Tết, không dạy bù.\n' : '') + 'Kính mong quý phụ huynh cho các con đi tập đều. Cảm ơn!';
+}
+function schedChangeText(b, offIso, M){
+  const name = (S.cfg.bases[b] || {}).name || b, gio = schedRule(b).gio, c = M.days.find(x => x.iso === offIso) || {};
+  return `📢 CLB TAEKWONDO ${name.toUpperCase()} · THÔNG BÁO THAY ĐỔI LỊCH TẬP\n` +
+    `• Lớp nghỉ ${dayLong(offIso)}${c.reason ? ' (' + c.reason.toLowerCase() + ')' : ''}.\n` +
+    (c.buBy ? `• Dạy bù: ${dayLong(c.buBy)}${gio ? ', ' + gio : ''}.\n` : '') +
+    `Tháng ${M.m} lớp vẫn đủ ${M.total} buổi. Kính báo quý phụ huynh, cảm ơn!`;
+}
+function schedHtml(){
+  const b = SC.b, M = schedOf(b, SC.y, SC.m), name = (S.cfg.bases[b] || {}).name || b, rule = schedRule(b), t = isoToday();
+  const exDays = new Set(S.exams.filter(e => e.trang_thai === 'MO' && !KP.truthy(e.da_xoa) && (e.co_so === '*' || e.co_so === b)).map(e => e.ngay));
+  const C = {}; M.days.forEach(c => { C[c.iso] = c; });
+  const lead = (new Date(SC.y, SC.m - 1, 1).getDay() + 6) % 7, n = new Date(SC.y, SC.m, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<span class="cd void"></span>';
+  for (let d = 1; d <= n; d++) {
+    const iso = `${SC.y}-${pad(SC.m)}-${pad(d)}`, c = C[iso];
+    const cls = !c ? 'free' : c.off === 'tet' ? 'tet' : c.off ? 'off' : c.extra === 'bu' ? 'bu' + (c.auto ? ' auto' : '') : c.extra === 'them' ? 'them' : 'on';
+    const lab = !c ? '' : c.off === 'tet' ? 'Tết' : c.off === 'le' ? 'Lễ' : c.off ? 'Nghỉ' : c.extra === 'bu' ? 'Bù' : c.extra === 'them' ? 'Thêm' : `B${c.n}`;
+    cells += `<button class="cd ${cls}${iso === t ? ' today' : ''}${iso < t ? ' past' : ''}" data-act="schday" data-k="${iso}" aria-label="${dayLbl(iso)}${lab ? ': ' + lab : ''}"><b class="num">${d}</b><small>${lab}</small>${exDays.has(iso) ? '<i class="exdot"></i>' : ''}</button>`;
+  }
+  const ch = M.days.filter(c => (c.off && c.off !== 'tet') || c.extra);
+  const chRow = c => {
+    let txt, sub = '', undo = '';
+    if (c.off) { txt = `Nghỉ ${dayLbl(c.iso)} · ${esc(c.reason)}`; sub = c.buBy ? `Dạy bù ${dayLbl(c.buBy)}${C[c.buBy] && C[c.buBy].auto ? ' (app tự xếp)' : ''}` : c.reg ? 'Chưa xếp được ngày bù trong tháng' : ''; if (c.offId) undo = c.iso; }
+    else if (c.extra === 'bu') { txt = `Dạy bù ${dayLbl(c.iso)}`; sub = c.buFor ? `Bù cho buổi ${dayLbl(c.buFor)}${c.auto ? ' · app tự xếp' : ''}` : ''; if (!c.auto) undo = c.iso; }
+    else { txt = `Tập thêm ${dayLbl(c.iso)}`; sub = esc(c.note || ''); undo = c.iso; }
+    return `<div class="schch ${c.off ? 'off' : 'bu'}"><span class="dot"></span><div class="grow"><b>${txt}</b>${sub ? `<small>${sub}</small>` : ''}</div>${undo ? `<button class="btn sm" data-act="schundo" data-k="${undo}">Hoàn tác</button>` : ''}</div>`;
+  };
+  const twoB = S.user.bases.length > 1;
+  const status = M.short ? `<span class="pill late">Thiếu ${M.short} buổi</span>` : `<span class="pill ok">Đủ ${M.total}/${M.target} buổi</span>`;
+  return `<div class="grab"></div><div class="sh-head"><span class="iic gold" style="width:42px;height:42px">${I.cal}</span><div class="grow"><h3>Lịch dạy · ${esc(name)}</h3><div class="sub">Thứ ${esc(schedDaysTxt(b))}${rule.gio ? ' · ' + esc(rule.gio) : ''} · nghỉ thì tự xếp dạy bù trong tháng</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
+  <div class="sh-body">
+    ${twoB ? `<div class="seg light schseg">${S.user.bases.map(x => `<button data-act="schb" data-k="${x}" aria-pressed="${x === b}">${esc((S.cfg.bases[x] || {}).name || x)}</button>`).join('')}</div>` : ''}
+    <div class="schnav"><button class="ibtn" data-act="schm" data-k="-1" aria-label="Tháng trước">${I.back}</button><b>Tháng ${SC.m}/${SC.y}</b><button class="ibtn" data-act="schm" data-k="1" aria-label="Tháng sau">${I.chev}</button></div>
+    <div class="schkpi num"><div><small>Theo lịch</small><b>${M.target}</b></div><div><small>Đã dạy</small><b>${M.done}</b></div><div><small>Còn lại</small><b>${M.left}</b></div><div class="st">${status}</div></div>
+    ${M.tet ? `<div class="note info">${I.info}<div>Tháng có Tết: lớp nghỉ Tết, không dạy bù, không tính thiếu buổi.</div></div>` : ''}
+    <div class="cal7"><span class="wh">T2</span><span class="wh">T3</span><span class="wh">T4</span><span class="wh">T5</span><span class="wh">T6</span><span class="wh">T7</span><span class="wh">CN</span>${cells}</div>
+    <div class="schlg"><span><i class="on"></i>Buổi tập</span><span><i class="bu"></i>Dạy bù</span><span><i class="off"></i>Nghỉ</span><span><i class="tet"></i>Tết</span><span><i class="ex"></i>Ngày thi</span></div>
+    <div class="small muted">Bấm vào một ngày để báo nghỉ, xếp bù hoặc thêm buổi tập.</div>
+    ${ch.length ? `<h2 class="sec">Thay đổi trong tháng (${ch.length})</h2><div class="card schlist">${ch.map(chRow).join('')}</div>` : ''}
+    <div class="row2b"><button class="btn" data-act="schcopy" data-k="month">${I.copy} Chép lịch tháng gửi Zalo</button>${(S.cfg.bases[b] || {}).group ? `<a class="btn" href="${esc(S.cfg.bases[b].group)}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
+  </div>`;
+}
+function schedDayHtml(){
+  const b = SC.b, iso = SC.day, M = schedOf(b, SC.y, SC.m), c = M.days.find(x => x.iso === iso), name = (S.cfg.bases[b] || {}).name || b, gio = schedRule(b).gio;
+  const head = `<div class="grab"></div><div class="sh-head"><button class="x" data-act="schback" aria-label="Quay lại" style="margin-left:0">${I.back}</button><div class="grow"><h3>${esc(dayLong(iso))}</h3><div class="sub">Lịch dạy ${esc(name)} · tháng ${M.m}: ${M.total} buổi${M.short ? ` · thiếu ${M.short}` : ''}</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>`;
+  if (SC.msg) return `${head}<div class="sh-body"><div class="note ok">${I.check}<div>Đã lưu thay đổi lịch. Tháng ${M.m}: <b>${M.total}/${M.target} buổi</b>${M.short ? ` · <b style="color:var(--late-ink)">thiếu ${M.short}</b>` : ' · đủ buổi'}.</div></div>
+    <h2 class="sec">Tin nhắn gửi nhóm Zalo phụ huynh</h2><pre class="schmsg">${esc(SC.msg)}</pre>
+    <div class="row2b"><button class="btn primary" data-act="schcopy" data-k="msg">${I.copy} Chép tin nhắn</button>${(S.cfg.bases[b] || {}).group ? `<a class="btn" href="${esc(S.cfg.bases[b].group)}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
+    <button class="btn block" data-act="schback">Xem lịch tháng</button></div>`;
+  let body = '';
+  const st = !c ? 'Không có lịch dạy' : c.off === 'tet' ? 'Nghỉ Tết (không dạy bù)' : c.off === 'le' ? 'Nghỉ lễ' : c.off ? 'Đã báo nghỉ · ' + esc(c.reason) : c.extra === 'bu' ? `Buổi dạy bù${c.buFor ? ' cho ' + dayLbl(c.buFor) : ''}${c.auto ? ' (app tự xếp)' : ''}` : c.extra === 'them' ? 'Buổi tập thêm' : `Buổi dạy chính · buổi ${c.n}/${M.total}`;
+  body += `<div class="schday ${!c ? 'free' : c.off ? 'off' : c.extra ? 'bu' : 'on'}"><b>${st}</b>${gio && c && c.on ? `<small>${esc(gio)}</small>` : ''}${c && c.buBy ? `<small>Dạy bù: ${dayLbl(c.buBy)}</small>` : ''}</div>`;
+  if (c && c.on) {
+    const fr = freeDaysFor(M, iso), sug = fr[0] || '';
+    if (SC.bu == null) SC.bu = sug || 'auto';
+    body += `<h2 class="sec">Báo nghỉ buổi này</h2><div class="small muted">Lý do (gửi kèm tin nhắn cho phụ huynh)</div>
+      <div class="chips chipwrap">${['Mưa bão', 'Lễ', 'Thầy bận', 'Mất điện', 'Sân bận', 'Khác'].map(r => `<button class="chip" data-act="schr" data-k="${r}" aria-pressed="${SC.reason === r}">${r}</button>`).join('')}</div>
+      <div class="small muted" style="margin-top:6px">Ngày dạy bù (trong tháng ${M.m})</div>
+      <div class="chips chipwrap">${fr.map((k, i) => `<button class="chip" data-act="schbu" data-k="${k}" aria-pressed="${SC.bu === k}">${dayLbl(k)}${i === 0 ? ' · gợi ý' : ''}</button>`).join('')}<button class="chip" data-act="schbu" data-k="auto" aria-pressed="${SC.bu === 'auto'}">Để app tự xếp</button></div>
+      ${!fr.length ? `<div class="note warn">${I.info}<div>Tháng ${M.m} không còn ngày trống để dạy bù: buổi này sẽ tính là thiếu.</div></div>` : ''}
+      <button class="btn danger lg block" data-act="schoff">${I.check} Báo nghỉ${SC.bu && SC.bu !== 'auto' ? ' · bù ' + dayLbl(SC.bu) : ''}</button>`;
+  }
+  if (c && c.off === 'nghi') body += `<button class="btn primary block" data-act="schundo" data-k="${iso}">${I.undo} Hoàn tác: vẫn dạy buổi này</button>`;
+  if (c && c.off === 'le') body += `<div class="small muted">Ngày lễ tự nghỉ và tự xếp dạy bù${c.buBy ? ' vào ' + dayLbl(c.buBy) : ''}. Nếu lớp vẫn tập ngày lễ:</div><button class="btn primary block" data-act="schlday">${I.check} Vẫn dạy ngày lễ này</button>`;
+  if (c && c.extra && !c.auto && c.on) body += `<button class="btn block" data-act="schundo" data-k="${iso}">${I.undo} Bỏ buổi ${c.extra === 'bu' ? 'dạy bù' : 'tập thêm'} này</button>`;
+  if (!c && iso.slice(0, 7) === `${M.y}-${pad(M.m)}`) {
+    const need = M.days.filter(x => x.reg && (x.off === 'nghi' || x.off === 'le'));
+    body += `${need.length ? `<h2 class="sec">Dạy bù vào ngày này cho buổi</h2><div class="chips chipwrap">${need.map(x => `<button class="chip" data-act="schbufor" data-k="${x.iso}">${dayLbl(x.iso)} · ${esc(x.reason)}</button>`).join('')}</div>` : ''}
+      <button class="btn block" data-act="schthem">${I.plus} Thêm buổi tập thêm ngày này</button>`;
+  }
+  return `${head}<div class="sh-body">${body}</div>`;
+}
+async function schedDo(btn, op, p, msgFn){
+  const bz = busyBtn(btn, 'Đang lưu…');
+  try {
+    const d = await call('schedSave', Object.assign({base:SC.b, op}, p));
+    if (d.sched) S.sched = d.sched; if (d.log) S.logs.unshift(d.log);
+    saveCache(); await bz.done('Đã lưu'); render(true);
+    SC.msg = msgFn ? msgFn(schedOf(SC.b, SC.y, SC.m)) : '';
+    if (!SC.msg) SC.day = null;
+    refreshSched(true); toast('Đã lưu lịch dạy.');
+  } catch(e){ bz.fail(); toast(e.message, null, null, true); }
 }
 
 let EX = null;
@@ -3680,7 +3947,7 @@ function openExamForm(id){
     <div class="field"><label for="ex-dd">Địa điểm thi</label><div class="ifield">${I.pin}<input class="inp" id="ex-dd" value="${esc(e ? e.dia_diem : (prev ? prev.dia_diem : 'Nhà đa năng Trung tâm dịch vụ tổng hợp xã Kiên Lương'))}" maxlength="160"></div></div>
     <div class="grid2"><div class="field"><label for="ex-fee">Lệ phí mỗi võ sinh (đ)</label><div class="ifield">${I.coin}<input class="inp num" id="ex-fee" inputmode="numeric" value="${e ? e.le_phi : (prev ? prev.le_phi : 300000)}"></div></div>
       <div class="field"><label for="ex-mo">Tối thiểu ở cấp hiện tại (tháng)</label><div class="ifield">${I.clock}<input class="inp num" id="ex-mo" inputmode="numeric" value="${e ? e.thang_toi_thieu : 3}"></div></div></div>
-    <div class="fhint">Thi định kỳ 3 tháng một lần, nên mặc định bé ở cấp hiện tại đủ 3 tháng mới vào nhóm "Đủ điều kiện". Hạn chót để trống thì tính trước ngày thi 8 ngày.</div>
+    <div class="fhint">Thi định kỳ 3 tháng một lần, nên mặc định bé ở cấp hiện tại đủ 3 tháng mới vào nhóm "Đủ điều kiện". Hạn chót để trống thì tính trước ngày thi ${S.cfg.examDays != null ? S.cfg.examDays : 10} ngày. Hết ngày hạn, bé chưa đóng đủ lệ phí tự bị bỏ đăng ký.</div>
     <div id="exErr" class="note bad" hidden></div>
     <button class="btn primary lg block" type="submit" id="exSave">${I.check} ${e ? 'Lưu kỳ thi' : 'Tạo kỳ thi'}</button>
     ${e && e.trang_thai === 'MO' ? `<button type="button" class="btn danger block" data-act="exdel" id="exDel">${I.trash} Xóa kỳ thi này</button>` : ''}
@@ -3758,7 +4025,9 @@ function examHtml(){
         const ns = g.items.filter(o => EX.sel.has(o.x.ma)).length;
         return grpBlock((dim ? 'en' : 'e') + g.n, g.n, g.items.length, ns ? `chọn ${ns}` : '', grpBtn(allOn, 'exgsel', g.n + (dim ? 'n' : '')), g.items.map(o => row(o, dim)).join('')); }).join('');
       const n = EX.sel.size, amt = exFee(e);
-      body = `${dlx != null && dlx < 0 ? `<div class="note warn">${I.clock}<div>Đã quá hạn chót đăng ký (${dmy(dl)}). Vẫn đăng ký được nếu quản trị viên đồng ý.</div></div>` : ''}
+      const pastDue = dlx != null && dlx < 0 && Number(e.le_phi) > 0;
+      body = `${pastDue ? `<div class="note warn">${I.clock}<div>Đã qua hạn (${dmy(dl)}): bé chưa đóng đủ lệ phí đã tự bị bỏ đăng ký. Vẫn <b>đăng ký bổ sung</b> được, nhưng phải đóng đủ ${money(e.le_phi)} ngay.</div></div>`
+        : dlx != null && Number(e.le_phi) > 0 ? `<div class="note info">${I.clock}<div>Hạn đăng ký &amp; đóng lệ phí: <b>${dmy(dl)}</b> (${dlx === 0 ? 'hôm nay' : 'còn ' + dlx + ' ngày'}). Hết ngày này, bé chưa đóng đủ sẽ tự bị bỏ đăng ký.</div></div>` : ''}
       ${L.elig.length + L.notyet.length ? search : ''}
       ${L.elig.length ? `${selBar([...EX.sel].filter(ma => L.elig.some(o => o.x.ma === ma)).length, L.elig.length, 'exall')}${groups(L.elig)}`
         : `<div class="empty">${chibiSvg()}<span>${L.notyet.length ? 'Không có bé nào đủ điều kiện. Xem nhóm chưa đủ số tháng bên dưới.' : 'Mọi bé đủ điều kiện đã được đăng ký.'}</span></div>`}
@@ -3766,27 +4035,34 @@ function examHtml(){
       <div class="small muted">Chỉ hiện võ sinh đang học từ Cấp 10 đến Cấp 2 (Cấp 2 lên 1 là cấp thi cuối).</div>
       ${n ? `<div class="exact"><div class="row wrapr" style="gap:8px"><b class="num grow">Đã chọn ${n} bé</b>${methodSeg}</div>
         <div class="row" style="gap:8px"><span class="small muted" style="white-space:nowrap">Lệ phí/bé</span><input class="inp num grow" id="exAmt" inputmode="numeric" placeholder="${money(e.le_phi)}" value="${esc(EX.amount)}"></div>
-        <div class="exbtns"><button class="btn" data-act="exreg" data-paid="0">Chỉ đăng ký</button><button class="btn primary" data-act="exreg" data-paid="1" id="exPayBtn">${I.check} Đã đóng · ${money(amt * n)}</button></div></div>` : ''}`;
+        <div class="exbtns">${pastDue ? '' : '<button class="btn" data-act="exreg" data-paid="0">Chỉ đăng ký</button>'}<button class="btn primary" data-act="exreg" data-paid="1" id="exPayBtn">${I.check} ${pastDue ? 'Đăng ký bổ sung · đã đóng ' : 'Đã đóng · '}${money(amt * n)}</button></div></div>` : ''}`;
     }
   }
   if (EX.tab === 'paid') {
     /* Không nhảy cấp: cấp dự thi luôn là cấp kế tiếp. Cấp hiện tại ghi sai thì sửa cấp đai trong hồ sơ bé (nút bút) */
+    const shortOf = c => Number(e.le_phi) > 0 && KP.truthy(c.da_dong) && Number(c.le_phi || 0) < Number(e.le_phi) ? Number(e.le_phi) - Number(c.le_phi || 0) : 0;
+    const nShort = L.paid.filter(shortOf).length, pDue = dlx != null && dlx < 0;
+    const active = new Set(examCands(e.id).map(c => c.ma));
+    const cut = (S.excut || []).filter(c => c.ky_thi === e.id && exBaseOk(c.co_so, EX.base) && stu(c.ma) && !active.has(c.ma));
     const lvSel = c => open ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
     const paidRow = c => { const x = stu(c.ma);
       return `<div class="item expaid" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div>
         <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
         <div class="exlv">${jump(c.cap_hien_tai, c.cap_du_thi)}${lvSel(c)}</div></div>
-        <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${open && admin ? `<button class="btn sm" data-act="exunpay" data-id="${esc(c.id)}">Hủy</button>` : ''}</div></div>`; };
+        <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && admin ? `<button class="btn sm" data-act="exunpay" data-id="${esc(c.id)}">Hủy</button>` : ''}</div></div>`; };
     const unRow = c => { const x = stu(c.ma), on = EX.psel.has(c.id);
       return exCheckRow(x, on, 'expsel', `data-id="${esc(c.id)}"`, `<div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">ĐK bởi ${esc(c.nguoi_dk)} · ${tsShort(c.luc_dk)}</span></div>${jump(c.cap_hien_tai, c.cap_du_thi)}`) + (open ? `<div class="exfixrow">${lvSel(c)}</div>` : ''); };
     const np = [...EX.psel].filter(id => L.unpaid.some(c => c.id === id)).length;
-    body = `<div class="qsum"><span>Đã đóng <b class="num">${L.paid.length}</b>${L.unpaid.length ? ` · chưa đóng <b class="num">${L.unpaid.length}</b>` : ''}</span><b class="num">${money(mny.thu)}</b></div>
+    body = `<div class="qsum"><span>Đã đóng <b class="num">${L.paid.length}</b>${L.unpaid.length ? ` · chưa đóng <b class="num">${L.unpaid.length}</b>` : ''}${nShort ? ` · thiếu <b class="num">${nShort}</b>` : ''}</span><b class="num">${money(mny.thu)}</b></div>
+      ${open && Number(e.le_phi) > 0 ? `<div class="exdl ${pDue ? 'over' : dlx != null && dlx <= 3 ? 'hot' : ''}">${I.clock}<div class="grow"><b>${pDue ? 'Đã qua hạn lệ phí ' + dm(dl) : 'Hạn lệ phí ' + dm(dl) + (dlx === 0 ? ' · hôm nay' : ' · còn ' + dlx + ' ngày')}</b><small>${pDue ? 'Bé chưa đóng đủ đã tự bị bỏ. Đăng ký bổ sung phải đóng đủ ngay.' : 'Hết ngày hạn, bé chưa đóng hoặc đóng thiếu sẽ tự bị bỏ đăng ký.'}</small></div>${!pDue && L.unpaid.length + nShort ? `<button class="btn sm" data-act="exremind">${I.copy} Tin nhắc (${L.unpaid.length + nShort})</button>` : ''}</div>` : ''}
       ${L.paid.length + L.unpaid.length ? search : ''}
       ${L.unpaid.length ? `<h2 class="sec">Đăng ký nhưng chưa đóng lệ phí (${L.unpaid.length})</h2><div class="small muted">Tick các bé vừa đóng rồi bấm Thu. Không đóng lệ phí thì không được xét kết quả.</div>
         ${open ? selBar(np, L.unpaid.length, 'expall') : ''}
         ${byLevel(L.unpaid, c => c.cap_hien_tai).map(g => { const allOn = g.items.every(c => EX.psel.has(c.id)); const ns = g.items.filter(c => EX.psel.has(c.id)).length; return grpBlock('u' + g.n, g.n, g.items.length, ns ? `chọn ${ns}` : '', open ? grpBtn(allOn, 'expgsel', g.n) : '', g.items.map(open ? unRow : paidRow).join('')); }).join('')}` : ''}
       ${L.paid.length ? `<h2 class="sec">Đã đóng lệ phí (${L.paid.length})</h2>${byLevel(L.paid, c => c.cap_hien_tai).map(g => grpBlock('p' + g.n, g.n, g.items.length, moneyK(g.items.reduce((a, c) => a + Number(c.le_phi || 0), 0)), '', g.items.map(paidRow).join(''))).join('')}`
         : L.unpaid.length ? '' : `<div class="empty">${chibiSvg()}<span>Chưa có bé nào đăng ký. Chọn bé trong mục Đăng ký.</span></div>`}
+      ${open && cut.length ? `<details class="more" ${EX.q ? 'open' : ''}><summary>Đã tự bỏ do quá hạn lệ phí (${cut.length})</summary><div class="in"><div class="small muted">Muốn cho bé thi: bấm Đăng ký lại và thu đủ ${money(e.le_phi)}.</div><div class="list card">${cut.map(c => { const x = stu(c.ma);
+          return `<div class="item dim" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub">${beltChip(c.cap_hien_tai)}<span class="num">bỏ lúc ${tsShort(c.luc_huy)}</span>${KP.truthy(c.da_dong) ? `<span class="num" style="color:var(--late-ink)">đã đóng ${moneyK(c.le_phi)} (thiếu)</span>` : ''}</div></div><button class="btn sm primary" data-act="exreadd" data-ma="${esc(c.ma)}">Đăng ký lại</button></div>`; }).join('')}</div></div></details>` : ''}
       ${open && np ? `<div class="exact"><div class="row wrapr" style="gap:8px"><b class="num grow">Đã chọn ${np} bé</b>${methodSeg}</div>
         <div class="row" style="gap:8px"><span class="small muted" style="white-space:nowrap">Lệ phí/bé</span><input class="inp num grow" id="exAmt" inputmode="numeric" placeholder="${money(e.le_phi)}" value="${esc(EX.amount)}"></div>
         <div class="exbtns"><button class="btn" data-act="exunregmany">Bỏ ĐK ${np} bé</button><button class="btn primary" data-act="expaymany" id="exPayBtn2">${I.check} Thu lệ phí · ${money(exFee(e) * np)}</button></div>
@@ -3832,7 +4108,7 @@ function examHtml(){
       <button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
   <div class="sh-body">
     <div class="exsum"><div><small>ĐĂNG KÝ${two && EX.base !== '*' ? ' · ' + esc(((S.cfg.bases[EX.base] || {}).name || '').toUpperCase()) : ''}</small><b class="num">${total}</b></div><div><small>ĐÃ ĐÓNG</small><b class="num">${L.paid.length}</b></div><div><small>LỆ PHÍ</small><b class="num">${moneyK(e.le_phi)}</b></div>
-      <div class="${open && dlx != null && dlx < 0 ? 'over' : ''}"><small>HẠN ĐĂNG KÝ</small><b class="num">${dm(dl)}</b>${open && dlx != null ? `<span>${dlx > 0 ? `còn ${dlx} ngày` : dlx === 0 ? 'hôm nay' : 'đã quá hạn'}</span>` : ''}</div></div>
+      <div class="${open && dlx != null && dlx < 0 ? 'over' : ''}"><small>HẠN LỆ PHÍ</small><b class="num">${dm(dl)}</b>${open && dlx != null ? `<span>${dlx > 0 ? `còn ${dlx} ngày` : dlx === 0 ? 'hôm nay' : 'đã quá hạn'}</span>` : ''}</div></div>
     ${e.dia_diem ? `<div class="small muted row" style="gap:6px">${ic('pin', 14)}${esc(e.dia_diem)}</div>` : ''}
     ${two ? `${exBaseTable(e.id, !open, admin ? examMoney(e.id).chi : null)}${exBaseChips('exbase', EX.base, Object.assign({'*': examCands(e.id).length}, ...S.user.bases.map(b => ({[b]: examCands(e.id).filter(c => c.co_so === b).length}))))}` : ''}
     <div class="exbar">${admin && open ? `<button class="btn sm" data-act="exedit">${I.edit} Sửa kỳ thi</button>` : ''}<button class="btn sm" data-act="exexport">${ic('download', 15)} Tải danh sách Excel${two && EX.base !== '*' ? ' · ' + esc((S.cfg.bases[EX.base] || {}).name || '') : ''}</button></div>
@@ -3855,10 +4131,23 @@ async function exRegister(btn){
   const e = examById(EX.id), paid = btn.dataset.paid === '1', amt = exFee(e), items = [...EX.sel].map(ma => ({ma, cap_du_thi:nextBelt((stu(ma) || {}).cap_dai)}));
   if (!items.length) return;
   if (paid && !(amt >= 0)) return toast('Lệ phí chưa hợp lệ.', null, null, true);
+  const dlx = daysTo(exDeadline(e));
+  if (dlx != null && dlx < 0 && Number(e.le_phi) > 0 && (!paid || amt < Number(e.le_phi))) return toast(`Đã qua hạn: đăng ký bổ sung phải đóng đủ ${money(e.le_phi)}.`, null, null, true);
+  if (paid && Number(e.le_phi) > 0 && amt < Number(e.le_phi)) toast(`Lưu ý: đóng thiếu ${money(Number(e.le_phi) - amt)}/bé. Không đóng đủ trước hạn ${dmy(exDeadline(e))} sẽ tự bị bỏ đăng ký.`);
   const d = await exDo(btn, paid ? 'Đang ghi lệ phí…' : 'Đang đăng ký…', 'examRegister', {ky:e.id, items, paid, amount:amt, method:EX.method}, () => { EX.sel = new Set(); EX.pass = null; EX.tab = 'paid'; });
   if (!d) return;
   const ids = (d.cands || []).map(c => c.id);
   toastX({msg: paid ? `Đã thu lệ phí ${ids.length} bé · ${money(amt * ids.length)}` : `Đã đăng ký ${ids.length} bé, chưa đóng lệ phí`, ms:UNDO_MS, undo:() => exUndo(e.id, ids, 'remove', 'Đã bỏ đăng ký các bé vừa chọn.')});
+}
+/* Tin nhắc lệ phí thi gửi nhóm Zalo: tên kỳ thi, hạn, lệ phí, các bé chưa đóng / đóng thiếu */
+function examRemindText(e){
+  const L = examLists(e), fee = Number(e.le_phi) || 0, dl = exDeadline(e), dlx = daysTo(dl);
+  const lack = L.paid.filter(c => fee > 0 && Number(c.le_phi || 0) < fee);
+  const names = L.unpaid.map(c => (stu(c.ma) || {}).ho_ten).concat(lack.map(c => `${(stu(c.ma) || {}).ho_ten} (còn thiếu ${moneyK(fee - Number(c.le_phi || 0))})`)).filter(Boolean);
+  return `📣 NHẮC LỆ PHÍ THI THĂNG CẤP ĐAI\n${e.ten} · ${exWeekday(e)} ${dmy(e.ngay)}${e.dia_diem ? ' · ' + e.dia_diem : ''}\n` +
+    `Lệ phí: ${money(fee)}/bé · Hạn đóng: ${dmy(dl)}${dlx != null && dlx >= 0 ? (dlx === 0 ? ' (hôm nay)' : ` (còn ${dlx} ngày)`) : ''}\n` +
+    `Các bé chưa đóng đủ (${names.length}):\n${names.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n` +
+    `Hết hạn mà chưa đóng đủ, bé sẽ tự bị bỏ đăng ký thi. Phụ huynh có thể đóng qua link tra cứu của bé. Cảm ơn quý phụ huynh!`;
 }
 async function exPayMany(btn){
   const e = examById(EX.id), ids = [...EX.psel].filter(id => S.cands.some(c => c.id === id && !KP.truthy(c.da_dong))), amt = exFee(e);
@@ -4137,11 +4426,15 @@ function openSettings(){
       <input class="inp num" id="s-${b.code}-to" inputmode="numeric" value="${b.to}" aria-label="Hạn đóng đến ngày, ${esc(b.name)}" placeholder="Đến ngày"></div>
       <input class="inp" id="s-${b.code}-group" value="${esc(b.group)}" placeholder="Link nhóm Zalo, dạng zalo.me/g/…" aria-label="Link nhóm Zalo ${esc(b.name)}">
       <input class="inp" id="s-${b.code}-clb" value="${esc(b.clb || '')}" placeholder="Mã CLB liên đoàn cấp, ví dụ CLB_00888" aria-label="Mã CLB ${esc(b.name)}" autocapitalize="characters">
+      <div class="bankbox"><span class="flabel">${ic('cal', 13)} LỊCH DẠY CỐ ĐỊNH ${esc(b.name.toUpperCase())}</span>
+        <div class="chips chipwrap" id="s-${b.code}-days">${['T2','T3','T4','T5','T6','T7','CN'].map(d => `<button type="button" class="chip" data-act="setday" data-k="${d}" aria-pressed="${String((b.lich || {}).days || '').split(',').map(x => x.trim()).includes(d)}">${d === 'CN' ? 'Chủ nhật' : 'Thứ ' + d.slice(1)}</button>`).join('')}</div>
+        <input class="inp" id="s-${b.code}-gio" value="${esc((b.lich || {}).gio || '')}" placeholder="Giờ dạy, ví dụ 17:30-19:00" aria-label="Giờ dạy ${esc(b.name)}"></div>
       <div class="bankbox"><span class="flabel">${ic('coin', 13)} TÀI KHOẢN NHẬN HỌC PHÍ ${esc(b.name.toUpperCase())}</span>
         <div class="grid2"><select class="inp" id="s-${b.code}-bid" aria-label="Ngân hàng ${esc(b.name)}">${BANKS.map(([id, nm]) => `<option value="${id}" ${(b.bank || {}).id === id ? 'selected' : ''}>${nm}</option>`).join('')}${BANKS.some(x => x[0] === (b.bank || {}).id) ? '' : `<option value="${esc((b.bank || {}).id)}" selected>${esc((b.bank || {}).name)}</option>`}</select>
           <input class="inp num" id="s-${b.code}-acc" value="${esc((b.bank || {}).acc || '')}" placeholder="Số tài khoản" inputmode="numeric" aria-label="Số tài khoản ${esc(b.name)}"></div>
         <input class="inp" id="s-${b.code}-holder" value="${esc((b.bank || {}).holder || '')}" placeholder="Chủ tài khoản (viết hoa không dấu)" autocapitalize="characters" aria-label="Chủ tài khoản ${esc(b.name)}">
         <input class="inp" id="s-${b.code}-place" value="${esc(b.place || 'Kiên Lương')}" placeholder="Địa danh trên thông báo, ví dụ Kiên Lương" aria-label="Địa danh ${esc(b.name)}"></div></div>`).join('')}
+    <div class="field"><label for="s-exd">Hạn đăng ký &amp; đóng lệ phí thi (trước ngày thi, số ngày)</label><input class="inp num" id="s-exd" inputmode="numeric" value="${S.cfg.examDays != null ? S.cfg.examDays : 10}"></div>
     <div class="field"><label for="s-signer">Chủ nhiệm ký thông báo</label><input class="inp" id="s-signer" value="${esc(S.cfg.signer || 'Phan Huy Khánh')}" autocapitalize="words"></div>
     <div class="note info">${I.info}<div>Số tài khoản dùng cho mã QR, tin nhắn, email nhắc phí và thông báo hàng tháng của từng cơ sở.</div></div>
     <div id="setErr" class="note bad" hidden></div>
@@ -4450,6 +4743,23 @@ document.addEventListener('click', async e => {
     case 'exnew': openExamForm(); break;
     case 'exedit': openExamForm(EX.id); break;
     case 'exopen': if (el.dataset.id) openExam(el.dataset.id, el.dataset.k); else openExams(); break;
+    case 'sched': openSched(); break;
+    case 'setday': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true'); break;
+    case 'schb': SC.b = k; SC.day = null; refreshSched(); break;
+    case 'schm': { const t = KP.fromYm(KP.ym(SC.y, SC.m) + Number(k)); SC.y = t.y; SC.m = t.m; SC.day = null; refreshSched(); break; }
+    case 'schday': SC.day = k; SC.reason = 'Mưa bão'; SC.bu = null; SC.msg = ''; refreshSched(true); break;
+    case 'schback': SC.day = null; SC.msg = ''; refreshSched(true); break;
+    case 'schr': SC.reason = k; refreshSched(); break;
+    case 'schbu': SC.bu = k; refreshSched(); break;
+    case 'schoff': { const off = SC.day; await schedDo(el, 'off', {date:off, reason:SC.reason, bu:SC.bu || 'auto'}, M => schedChangeText(SC.b, off, M)); break; }
+    case 'schundo': await schedDo(el, 'undo', {date:k}); break;
+    case 'schlday': await schedDo(el, 'day', {date:SC.day}); break;
+    case 'schthem': await schedDo(el, 'them', {date:SC.day, reason:'Tập thêm'}); break;
+    case 'schbufor': await schedDo(el, 'bu', {date:SC.day, for:k}); break;
+    case 'schcopy': { const txt = k === 'msg' ? SC.msg : schedMonthText(SC.b, schedOf(SC.b, SC.y, SC.m)); toast(await copyText(txt) ? 'Đã chép, dán vào nhóm Zalo phụ huynh.' : 'Máy không cho chép tự động.'); break; }
+    case 'extopup': { const e = examById(EX.id); await exDo(el, 'Đang thu…', 'examPay', {ky:e.id, ids:[el.dataset.id], amount:Number(e.le_phi) || 0, method:EX.method}); break; }
+    case 'exreadd': { const e = examById(EX.id); await exDo(el, 'Đang đăng ký…', 'examRegister', {ky:e.id, items:[{ma}], paid:true, amount:Number(e.le_phi) || 0, method:EX.method}); break; }
+    case 'exremind': { toast(await copyText(examRemindText(examById(EX.id))) ? 'Đã chép tin nhắc lệ phí, dán vào nhóm Zalo.' : 'Máy không cho chép tự động.'); break; }
     case 'extab': EX.tab = k; EX.ask = false; refreshExam(); break;
     case 'exsel': { if (EX.sel.has(ma)) EX.sel.delete(ma); else EX.sel.add(ma); refreshExam(); break; }
     case 'exall': { const L = examLists(examById(EX.id)); L.elig.forEach(o => el.dataset.v === 'all' ? EX.sel.add(o.x.ma) : EX.sel.delete(o.x.ma)); if (el.dataset.v !== 'all') EX.sel = new Set(); refreshExam(); break; }
@@ -4579,9 +4889,9 @@ document.addEventListener('submit', async e => {
   if (f.id === 'setForm') {
     const err = $('#setErr'), bases = {};
     Object.keys(S.cfg.bases).forEach(c => { let g = $('#s-' + c + '-group').value.trim(); if (g && !/^https?:/.test(g)) g = 'https:\/\/' + g.replace(/^\/+/, ''); bases[c] = {from: Number($('#s-' + c + '-from').value), to: Number($('#s-' + c + '-to').value), group: g, clb: ($('#s-' + c + '-clb') || {}).value || '',
-      place: $('#s-' + c + '-place').value.trim(), bank: {id: $('#s-' + c + '-bid').value, name: ($('#s-' + c + '-bid').selectedOptions[0] || {}).textContent || '', acc: $('#s-' + c + '-acc').value.trim(), holder: $('#s-' + c + '-holder').value.trim()}}; });
+      place: $('#s-' + c + '-place').value.trim(), lich: $$('#s-' + c + '-days [aria-pressed="true"]').map(x => x.dataset.k).join(','), gio: ($('#s-' + c + '-gio') || {}).value || '', bank: {id: $('#s-' + c + '-bid').value, name: ($('#s-' + c + '-bid').selectedOptions[0] || {}).textContent || '', acc: $('#s-' + c + '-acc').value.trim(), holder: $('#s-' + c + '-holder').value.trim()}}; });
     const b = busyBtn($('#setBtn'), 'Đang lưu…');
-    try { const d = await call('saveSettings', {fee: Number($('#s-fee').value.replace(/\D/g, '')), bases, signer: $('#s-signer').value.trim()}); merge(d); saveCache(); await b.done('Đã lưu'); closeSheet(); render(true); toast('Đã lưu cài đặt.'); }
+    try { const d = await call('saveSettings', {fee: Number($('#s-fee').value.replace(/\D/g, '')), bases, signer: $('#s-signer').value.trim(), examDays: Number(($('#s-exd') || {}).value)}); merge(d); saveCache(); await b.done('Đã lưu'); closeSheet(); render(true); toast('Đã lưu cài đặt.'); }
     catch(er){ b.fail(); err.hidden = false; err.textContent = er.message; }
   }
   if (f.id === 'accForm') {
