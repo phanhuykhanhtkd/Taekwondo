@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-l01XC4MEhkqH5fqbz1eeLtbrfSUYtIZk5Tr9+e/BtXM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-SqgWiA6YoQSEh6UiLOWhnRdpFBIVdaXGdWPE9vJFM3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2205,9 +2205,25 @@ async function doLogin(){
     if (r.device && !r.device.reused && (IOS || ANDROID) && !(WEB && isStandalone())) setTimeout(() => { if (S.user && $('#sheet').hidden) openInstall(true); }, 1400);
   } catch(e){ hideSplash(); err.hidden = false; err.textContent = e.message; }
 }
+/* So phiên bản app với máy chủ: máy chủ mới hơn thì app trên GitHub tự xoá bản lưu cũ và tải lại (mỗi phiên bản 1 lần),
+   để mọi máy luôn chạy cùng một bản. App mới hơn máy chủ: chỉ báo cho quản trị viên (máy chủ chưa được triển khai). */
+const verCmp = (a, b) => { const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+function verGuard(sv){
+  if (!sv) return;
+  S.srvVer = sv;
+  if (WEB && verCmp(sv, VERSION) > 0) {
+    const k = 'kp_upd_' + sv; let done = false; try { done = !!sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch(e){ done = true; }
+    if (!done) { const go = () => location.reload(); try { caches.keys().then(ks => Promise.all(ks.filter(x => /^kp-app-/.test(x)).map(x => caches.delete(x)))).then(go, go); } catch(e){ go(); } return; }
+  }
+  if (WEB && verCmp(sv, VERSION) < 0 && S.user && S.user.perms && S.user.perms.admin && !S.verNote) {
+    S.verNote = true;
+    setTimeout(() => toastX({msg:`Máy chủ Google đang chạy bản ${sv}, app bản ${VERSION}. Cần triển khai: Apps Script → Triển khai → Quản lý bản triển khai → bút chì → Phiên bản mới → Triển khai.`, err:true, ms:15000, actions:[]}), 1200);
+  }
+}
 async function enterApp(d, fromLogin, fromCache){
   if (!S.user || !d.user || S.user.username !== d.user.username) S.ver = null;
   applyBoot(d);
+  if (!fromCache) verGuard(d.version);
   if (fromCache) { const n = new Date(); S.today = {y:n.getFullYear(), m:n.getMonth() + 1, d:n.getDate()}; }
   reindex(); saveCache();
   setTimeout(outboxFlush, 1500);
@@ -4365,7 +4381,7 @@ function openAccount(){
       <input class="inp" id="pw-new" type="password" placeholder="Mật khẩu mới (ít nhất 6 ký tự)" autocomplete="new-password">
       <button class="btn" type="submit" id="pwBtn">Đổi mật khẩu</button></form>
     <button class="btn danger block" data-act="logout">Đăng xuất trên máy này</button>
-    <div class="small muted">Phiên bản ${VERSION}${IS_GAS ? ' · chạy trên Google' : WEB ? ' · chạy trên GitHub, máy chủ Google' : ' · chế độ demo, dữ liệu giả, tải lại trang sẽ tạo lại từ đầu'}.</div>
+    <div class="small muted">Phiên bản ${VERSION}${S.srvVer ? ` · máy chủ ${esc(S.srvVer)}` : ''}${IS_GAS ? ' · chạy trên Google' : WEB ? ' · chạy trên GitHub, máy chủ Google' : ' · chế độ demo, dữ liệu giả, tải lại trang sẽ tạo lại từ đầu'}.</div>
   </div>`);
   loadDevices();
 }
