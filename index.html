@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-Sfgyckl2lBj6ytSmF1pOR75TdPKHJuYlJTvDYGU3zWU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-2IGzyJaTtSN44DEoouGKBu3bPF+x1Q0sS+malXMl8TE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -858,6 +858,10 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .attsum b{display:block;font-size:20px;line-height:1.15;font-weight:800}.attsum small{font-size:11.5px;color:var(--ink-3);font-weight:600}
 .attsum .c b{color:var(--ok-ink)}.attsum .v b{color:var(--late-ink)}.attsum .p b{color:var(--part-ink)}
 .attsearch{position:relative;margin:8px 0 4px}.attsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-3)}.attsearch .inp{padding-left:38px}
+.attctl{display:flex;gap:8px;align-items:center;margin:8px 0 4px}.attctl .attsearch{flex:1;margin:0;min-width:0}.attby{flex:none}.attby button{padding:0 12px}
+.attgl.bt{display:flex;align-items:center;gap:8px;letter-spacing:0;font-size:13px;color:var(--ink);margin-top:16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.attgn{font-weight:600;color:var(--ink-3);font-size:12.5px}.attgn em{font-style:normal;font-weight:800}.attgn em.v{color:var(--late-ink)}.attgn em.p{color:var(--part-ink)}
+.attabc.belts button{display:inline-flex;align-items:center;gap:5px;padding:0 9px}
 .attabc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.attabc button{min-width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12.5px;cursor:pointer}
 .attlist{margin-top:-6px}.attgl{font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--ink-3);margin:12px 2px 6px;scroll-margin-top:84px}.attgl:first-child{margin-top:0}
 .attg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
@@ -4000,7 +4004,7 @@ function attRoster(b, iso){
 }
 let AT = null;
 function openAtt(b, iso, from){
-  AT = {b, iso, marks:{}, q:'', from:from || null, view:'day'};
+  AT = {b, iso, marks:{}, q:'', from:from || null, view:'day', by:LS.get('kp_attby') === 'ten' ? 'ten' : 'dai'};
   openSheet(attHtml(), true);
 }
 function openAttMonth(b, y, m, from){ AT = {b, y, m, view:'month', from:from || null}; openSheet(attHtml(), true); }
@@ -4013,16 +4017,24 @@ function attDayHtml(){
   const nV = list.filter(x => stt[x.ma] === 'V').length, nP = list.filter(x => stt[x.ma] === 'P').length, nC = list.length - nV - nP;
   const dirty = Object.keys(AT.marks).length > 0, q = KP.noAccent(KP.norm(AT.q || ''));
   const shown = q ? list.filter(x => KP.noAccent(KP.norm(x.ho_ten)).includes(q)) : list;
-  const groups = []; shown.forEach(x => { const L = letterOf(x); const g = groups[groups.length - 1]; if (g && g.L === L) g.items.push(x); else groups.push({L, items:[x]}); });
+  /* Nhóm theo cấp đai (đai cao trước, như hàng võ sinh xếp trên sàn tập) hoặc theo chữ cái đầu tên gọi */
+  const by = AT.by || 'dai', groups = [];
+  if (by === 'dai') {
+    const bi = x => Math.max(0, BELTS.indexOf(String(x.cap_dai || 'Cấp 10').trim())), G = {};
+    shown.forEach(x => { const i = bi(x); (G[i] = G[i] || []).push(x); });
+    Object.keys(G).map(Number).sort((a, c) => c - a).forEach(i => groups.push({L:'b' + i, belt:BELTS[i], items:G[i]}));
+  } else shown.forEach(x => { const L = letterOf(x); const g = groups[groups.length - 1]; if (g && g.L === L) g.items.push(x); else groups.push({L, items:[x]}); });
+  const gHead = g => { if (!g.belt) return esc(g.L); const v = g.items.filter(x => stt[x.ma] === 'V').length, pp = g.items.filter(x => stt[x.ma] === 'P').length; return `${beltChip(g.belt)}<span class="attgn num">${g.items.length} bé${v ? ` · <em class="v">vắng ${v}</em>` : ''}${pp ? ` · <em class="p">phép ${pp}</em>` : ''}</span>`; };
   const tile = x => { const v = stt[x.ma]; return `<button class="attt ${v === 'V' ? 'v' : v === 'P' ? 'p' : ''}" data-act="${can ? 'attt' : 'none'}" data-ma="${esc(x.ma)}" aria-pressed="${v !== 'C'}" aria-label="${esc(x.ho_ten)}: ${v === 'V' ? 'vắng' : v === 'P' ? 'vắng có phép' : 'có mặt'}"><b>${esc(givenOf(x))}</b><small>${esc(restOf(x))}</small><i>${v === 'V' ? 'Vắng' : v === 'P' ? 'Có phép' : ''}</i></button>`; };
   const lab = c.extra === 'bu' ? 'buổi dạy bù' : c.extra === 'them' ? 'buổi tập thêm' : c.n ? `buổi ${c.n}/${M.total}` : '';
   return `<div class="grab"></div><div class="sh-head">${AT.from ? `<button class="x" data-act="attback" aria-label="Quay lại" style="margin-left:0">${I.back}</button>` : `<span class="iic green" style="width:42px;height:42px">${I.check}</span>`}<div class="grow"><h3>Điểm danh · ${esc(dayLbl(iso))}</h3><div class="sub">${esc(name)}${lab ? ' · ' + lab : ''}${row ? ` · đã lưu ${tsShort(row.sua_luc || row.luc)}${row.sua_boi ? ' · ' + esc(shortName(row.sua_boi)) : ''}` : ' · chưa điểm danh'}</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
   <div class="sh-body attbody">
     <div class="attsum num" role="status"><div class="c"><b>${nC}</b><small>Có mặt</small></div><div class="v"><b>${nV}</b><small>Vắng</small></div><div class="p"><b>${nP}</b><small>Có phép</small></div><div><b>${list.length}</b><small>Sĩ số</small></div></div>
     ${can ? `<div class="small muted">Mặc định cả lớp có mặt. Bấm vào bé vắng: 1 lần là <b style="color:var(--late-ink)">vắng</b>, 2 lần là <b style="color:#b7791f">có phép</b>, 3 lần là có mặt lại.</div>` : ''}
-    <div class="attsearch">${I.search}<input id="attq" class="inp" type="search" placeholder="Tìm tên bé…" value="${esc(AT.q || '')}" autocomplete="off" aria-label="Tìm tên bé"></div>
-    ${!q && groups.length > 6 ? `<div class="attabc">${groups.map(g => `<button data-act="attjump" data-k="${esc(g.L)}">${esc(g.L)}</button>`).join('')}</div>` : ''}
-    <div class="attlist">${groups.map(g => `<div class="attgl" id="attL-${esc(g.L)}">${esc(g.L)}</div><div class="attg">${g.items.map(tile).join('')}</div>`).join('') || `<div class="empty"><span>${q ? 'Không có bé nào khớp tên.' : 'Cơ sở chưa có võ sinh đang tập.'}</span></div>`}</div>
+    <div class="attctl"><div class="seg light attby" role="group" aria-label="Sắp xếp"><button data-act="attby" data-k="dai" aria-pressed="${by === 'dai'}">Theo đai</button><button data-act="attby" data-k="ten" aria-pressed="${by === 'ten'}">Theo tên</button></div>
+      <div class="attsearch">${I.search}<input id="attq" class="inp" type="search" placeholder="Tìm tên bé…" value="${esc(AT.q || '')}" autocomplete="off" aria-label="Tìm tên bé"></div></div>
+    ${!q && (by === 'dai' ? groups.length > 3 : groups.length > 6) ? `<div class="attabc ${by === 'dai' ? 'belts' : ''}">${groups.map(g => `<button data-act="attjump" data-k="${esc(g.L)}" aria-label="${g.belt ? esc(beltName(g.belt)) : esc(g.L)}">${g.belt ? beltDot(g.belt) + esc((m => m ? 'Cấp ' + m[1] : g.belt.replace(/^Đai đen (\d) đẳng$/, 'Đen $1'))(g.belt.match(/cấp\s*(\d+)/i))) : esc(g.L)}</button>`).join('')}</div>` : ''}
+    <div class="attlist">${groups.map(g => `<div class="attgl ${g.belt ? 'bt' : ''}" id="attL-${esc(g.L)}">${gHead(g)}</div><div class="attg">${g.items.map(tile).join('')}</div>`).join('') || `<div class="empty"><span>${q ? 'Không có bé nào khớp tên.' : 'Cơ sở chưa có võ sinh đang tập.'}</span></div>`}</div>
     ${can ? `<div class="attfoot"><button class="btn lg primary block" data-act="attsave" ${!dirty && row ? 'disabled' : ''}>${I.check} ${row ? (dirty ? 'Lưu thay đổi' : 'Đã lưu điểm danh') : 'Lưu điểm danh'} · vắng ${nV}${nP ? ', có phép ' + nP : ''}</button>${dirty ? `<button class="btn ghost block" data-act="attreset">Bỏ thay đổi</button>` : ''}</div>` : ''}
   </div>`;
 }
@@ -4939,6 +4951,7 @@ document.addEventListener('click', async e => {
       if (nx === base) delete AT.marks[ma]; else AT.marks[ma] = nx; refreshAtt(); break; }
     case 'attsave': attSave(el); break;
     case 'attreset': AT.marks = {}; refreshAtt(); break;
+    case 'attby': AT.by = k === 'ten' ? 'ten' : 'dai'; LS.set('kp_attby', AT.by); refreshAtt(false); break;
     case 'attjump': { const g = $('#attL-' + k); if (g) g.scrollIntoView({block:'start', behavior:'smooth'}); break; }
     case 'attmonth': openAttMonth(SC.b, SC.y, SC.m, {kind:'sched'}); break;
     case 'attkid': openAttMonth(el.dataset.b, S.today.y, S.today.m, null); break;
