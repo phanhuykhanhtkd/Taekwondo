@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#7d0a0e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-xKGjOqkwVclCjborvCekVTARFu8BcHfvmcZRqivVAXk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-XoizA/rJO+mnGv7oxD4OF+79Jq/pcv6UB1Yki2ingBI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="format-detection" content="telephone=no">
 <title>Tra cứu học phí · CLB Taekwondo</title>
 <link rel="icon" href="icon-192.png">
@@ -302,6 +302,17 @@
   .cd.tet{background:repeating-linear-gradient(135deg,var(--offbg),var(--offbg) 5px,transparent 5px,transparent 9px);color:var(--bar)}
   .cd.past:not(.off){opacity:.55}.cd.today{box-shadow:0 0 0 2px var(--gold2)}
   .cd i{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--bar)}
+  .cd.past.at{opacity:1}
+  em.ad{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:9.5px;font-weight:900;line-height:1;color:#fff;background:var(--ok)}
+  .cd em.ad{position:absolute;bottom:-4px;right:-3px;box-shadow:0 0 0 2px var(--card)}
+  em.ad.v{background:var(--bad)}em.ad.p{background:#c99a12}
+  .legend em.ad{margin-right:5px;vertical-align:-3px}
+  .atl{border-radius:14px;padding:10px 12px;background:var(--okbg);margin-bottom:10px}
+  .atl.has{background:var(--soft);border:1px solid var(--line)}
+  .atl-t{display:flex;align-items:baseline;gap:8px}.atl-t b{font-size:22px;font-weight:800;color:var(--ok);letter-spacing:-.01em}.atl-t span{font-size:13px;color:var(--ink2)}
+  .atl-bar{height:6px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:6px}.atl-bar i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+  .atl small{display:block;margin-top:5px;font-size:12.5px;color:var(--ink2)}
+  .atl-prev{margin:-4px 2px 10px;font-size:13px;color:var(--ink2)}
   .chl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
   .chl div{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
   .chl div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pkg);margin-top:6px;flex:none}
@@ -565,19 +576,26 @@
         var iso = MM.y + '-' + ('0' + MM.m).slice(-2) + '-' + ('0' + dd).slice(-2), c = C[iso];
         var cls = !c ? '' : c.off === 'tet' ? 'tet' : c.off ? 'off' : c.bu ? 'bu' : c.them ? 'them' : 'on';
         var lab = !c ? '' : c.off === 'tet' ? 'Tết' : c.off ? 'Nghỉ' : c.bu ? 'Bù' : c.them ? 'Thêm' : '';
-        cells += '<div class="cd ' + cls + (iso === tIso ? ' today' : '') + (iso < tIso ? ' past' : '') + '"><b class="num">' + dd + '</b><small>' + lab + '</small>' + (exD[iso] ? '<i title="Ngày thi"></i>' : '') + '</div>';
+        var av = (SD.att || {})[iso] || '';
+        cells += '<div class="cd ' + cls + (iso === tIso ? ' today' : '') + (iso < tIso ? ' past' : '') + (av ? ' at' : '') + '"' + (av ? ' title="' + (av === 'C' ? 'Bé đi học' : av === 'V' ? 'Bé vắng' : 'Bé vắng có phép') + '"' : '') + '><b class="num">' + dd + '</b><small>' + lab + '</small>' + (exD[iso] ? '<i title="Ngày thi"></i>' : '') + (av ? '<em class="ad ' + av.toLowerCase() + '">' + (av === 'C' ? '✓' : av === 'V' ? '✕' : 'P') + '</em>' : '') + '</div>';
       }
       var chg = MM.days.filter(function (c) { return c.off && c.off !== 'tet'; }).map(function (c) { return '<div class="off"><span><b>Nghỉ ' + wdName(c.iso) + ' ' + dmy(c.iso).slice(0, 5) + '</b> (' + esc(String(c.reason || 'nghỉ').toLowerCase()) + ')' + (c.buBy ? ' → dạy bù <b>' + wdName(c.buBy) + ' ' + dmy(c.buBy).slice(0, 5) + '</b>' : '') + '</span></div>'; })
         .concat(MM.days.filter(function (c) { return c.them && c.on; }).map(function (c) { return '<div><span>Tập thêm <b>' + wdName(c.iso) + ' ' + dmy(c.iso).slice(0, 5) + '</b></span></div>'; }));
+      /* Điểm danh của bé trong tháng đang xem */
+      var AS = (SD.attSum || []).filter(function (o) { return o.y === MM.y && o.m === MM.m; })[0];
+      var attLine = AS ? '<div class="atl ' + (AS.vang ? 'has' : 'ok') + '"><div class="atl-t"><b class="num">' + AS.co + '/' + AS.tong + '</b><span>' + (AS.co === AS.tong ? 'Bé đi học đầy đủ các buổi đã điểm danh' : 'buổi bé đi học (trong các buổi đã điểm danh)') + '</span></div>' +
+        '<div class="atl-bar"><i style="width:' + Math.round(100 * AS.co / Math.max(1, AS.tong)) + '%"></i></div>' + (AS.vang || AS.phep ? '<small>' + (AS.vang ? 'Vắng ' + AS.vang + ' buổi' : '') + (AS.vang && AS.phep ? ' · ' : '') + (AS.phep ? 'có phép ' + AS.phep + ' buổi' : '') + '</small>' : '') + '</div>' : '';
+      var PS = MM === SD.cur ? (SD.attSum || []).filter(function (o) { return o.y * 12 + o.m === MM.y * 12 + MM.m - 1; })[0] : null;
+      if (PS) attLine += '<p class="atl-prev">Tháng ' + PS.m + ': bé đi học <b class="num">' + PS.co + '/' + PS.tong + '</b> buổi' + (PS.vang ? ' · vắng ' + PS.vang : '') + (PS.phep ? ' · có phép ' + PS.phep : '') + '</p>';
       var wds = String(SD.days || '').split(',').map(function (x) { return x.trim().replace('T', ''); }).join(', ');
       var sb = (SD.next ? '<div class="mseg"><button class="yr" data-sm="0" aria-pressed="' + (MM === SD.cur) + '">Tháng ' + SD.cur.m + '</button><button class="yr" data-sm="1" aria-pressed="' + (MM === SD.next) + '">Tháng ' + SD.next.m + '</button></div>' : '') +
-        '<div class="ssum"><div><small>Số buổi</small><b class="num">' + MM.total + '</b></div><div><small>Đã tập</small><b class="num">' + MM.done + '</b></div><div><small>Còn lại</small><b class="num">' + (MM.total - MM.done) + '</b></div></div>' +
+        attLine + '<div class="ssum"><div><small>Số buổi</small><b class="num">' + MM.total + '</b></div><div><small>Đã tập</small><b class="num">' + MM.done + '</b></div><div><small>Còn lại</small><b class="num">' + (MM.total - MM.done) + '</b></div></div>' +
         '<div class="cal7"><span class="wh">T2</span><span class="wh">T3</span><span class="wh">T4</span><span class="wh">T5</span><span class="wh">T6</span><span class="wh">T7</span><span class="wh">CN</span>' + cells + '</div>' +
-        '<div class="legend"><span><i style="background:var(--ok)"></i>Buổi tập</span><span><i style="background:var(--pkg)"></i>Dạy bù</span><span><i style="background:var(--bad)"></i>Nghỉ</span>' + (MM.tet ? '<span><i style="background:var(--bar);opacity:.5"></i>Nghỉ Tết</span>' : '') + ((SD.exams || []).length ? '<span><i style="background:var(--bar);border-radius:50%"></i>Ngày thi</span>' : '') + '</div>' +
+        '<div class="legend"><span><i style="background:var(--ok)"></i>Buổi tập</span><span><i style="background:var(--pkg)"></i>Dạy bù</span><span><i style="background:var(--bad)"></i>Nghỉ</span>' + (MM.tet ? '<span><i style="background:var(--bar);opacity:.5"></i>Nghỉ Tết</span>' : '') + ((SD.exams || []).length ? '<span><i style="background:var(--bar);border-radius:50%"></i>Ngày thi</span>' : '') + (Object.keys(SD.att || {}).length ? '<span><em class="ad c">✓</em>Đi học</span><span><em class="ad v">✕</em>Vắng</span><span><em class="ad p">P</em>Có phép</span>' : '') + '</div>' +
         (chg.length ? '<div class="chl">' + chg.join('') + '</div>' : '') +
         '<p class="hint">Lịch cố định: Thứ ' + esc(wds) + (SD.gio ? ' · ' + esc(SD.gio) : '') + '. Buổi nghỉ được dạy bù trong tháng' + (MM.tet ? '; tháng có Tết thì nghỉ Tết, không dạy bù' : '') + '.</p>';
       var upChg = SD.cur.days.concat(SD.next ? SD.next.days : []).some(function (c) { return c.off && c.off !== 'tet' && c.iso >= tIso && c.iso <= addD(tIso, 7); });
-      h += secHtml('sched', IC.cal, 'Lịch tập', 'Tháng ' + MM.m + ': ' + MM.total + ' buổi' + (chg.length ? ' · ' + chg.length + ' thay đổi' : ''), sb, upChg);
+      h += secHtml('sched', IC.cal, 'Lịch tập', 'Tháng ' + MM.m + ': ' + MM.total + ' buổi' + (AS ? ' · bé đi học ' + AS.co + '/' + AS.tong : '') + (chg.length ? ' · ' + chg.length + ' thay đổi' : ''), sb, upChg);
     }
 
     /* Kỳ thi */

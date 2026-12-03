@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-SqgWiA6YoQSEh6UiLOWhnRdpFBIVdaXGdWPE9vJFM3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-Sfgyckl2lBj6ytSmF1pOR75TdPKHJuYlJTvDYGU3zWU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -842,6 +842,37 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .schlg span{display:inline-flex;align-items:center;gap:5px}
 .schlg i{width:11px;height:11px;border-radius:4px;display:inline-block}
 .schlg i.on{background:var(--ok-ink)}.schlg i.bu{background:var(--gold)}.schlg i.off{background:var(--late-ink)}.schlg i.tet{background:var(--brand);opacity:.45}.schlg i.ex{background:var(--brand);border-radius:50%}
+/* Điểm danh */
+.schwrap{display:flex;gap:8px;align-items:stretch}.schwrap .schstrip{flex:1;min-width:0}.schwrap .schatt~*{display:none}.schwrap:has(.schatt) .sch-go{display:none}
+.schatt{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:16px;border:0;background:linear-gradient(150deg,var(--brand-hover),var(--brand));color:#fff;box-shadow:var(--shadow-sm);padding:8px 6px;cursor:pointer;transition:transform .15s}
+.schatt:active{transform:scale(.96)}.schatt svg{width:22px;height:22px}.schatt b{font-size:13px;line-height:1.2}.schatt small{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.schatt.done{background:var(--ok-bg);color:var(--ok-ink);box-shadow:none;border:1px solid color-mix(in srgb,var(--ok-ink) 30%,transparent)}
+.cd .attdot{position:absolute;bottom:4px;right:5px;width:7px;height:7px;border-radius:2px;background:var(--ok-ink);box-shadow:0 0 0 1.5px var(--surface)}
+.schlg i.att{background:var(--ok-ink);border-radius:2px}
+.attday{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;margin:10px 0 4px;cursor:pointer}
+.attday b{display:block;font-size:14px}.attday small{display:block;color:var(--ink-3);font-size:12.5px}.attday .sch-go{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+.attday.done{border-color:color-mix(in srgb,var(--ok-ink) 30%,var(--line))}
+.attbody{padding-bottom:0}
+.attsum{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0;background:var(--bg)}
+.attsum>div{border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:center;padding:6px 4px}
+.attsum b{display:block;font-size:20px;line-height:1.15;font-weight:800}.attsum small{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.attsum .c b{color:var(--ok-ink)}.attsum .v b{color:var(--late-ink)}.attsum .p b{color:var(--part-ink)}
+.attsearch{position:relative;margin:8px 0 4px}.attsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-3)}.attsearch .inp{padding-left:38px}
+.attabc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.attabc button{min-width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12.5px;cursor:pointer}
+.attlist{margin-top:-6px}.attgl{font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--ink-3);margin:12px 2px 6px;scroll-margin-top:84px}.attgl:first-child{margin-top:0}
+.attg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.attt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:58px;padding:8px 9px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:transform .08s,background .12s;-webkit-tap-highlight-color:transparent;user-select:none}
+.attt:active{transform:scale(.96)}
+.attt b{font-size:15px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attt small{font-size:11px;color:var(--ink-3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attt i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.attt.v{background:var(--new-bg);border-color:var(--late-ink)}.attt.v i,.attt.v b{color:var(--late-ink)}
+.attt.p{background:var(--part-bg);border-color:var(--part-cell)}.attt.p i,.attt.p b{color:var(--part-ink)}
+.attfoot{position:sticky;bottom:0;z-index:3;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:12px;background:linear-gradient(to top,var(--bg) 78%,transparent);display:flex;flex-direction:column;gap:6px}
+.attbar{height:5px;border-radius:9px;background:var(--surface-3);overflow:hidden;margin-top:5px;max-width:220px}.attbar i{display:block;height:100%;background:var(--ok-ink);border-radius:9px}
+.attcnt{font-size:13px;color:var(--ink-2);white-space:nowrap;text-align:right}.attcnt b{font-size:15px;color:var(--ink)}.attcnt em{font-style:normal;font-weight:700}.attcnt em.v{color:var(--late-ink)}.attcnt em.p{color:var(--part-ink)}
+.attwarn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.attsess{width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer}
 .schlist{padding:4px 12px}
 .schch{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .schch:first-child{border-top:0}
@@ -1631,7 +1662,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.6';
+const VERSION = '1.8.7';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -1659,7 +1690,7 @@ const S = {
   base:null, y:null, m:null, tab:'thu', filter:'due', q:'', vsFilter:(LS.get('kp_vsf') || 'active'), beltOpen:LS.get('kp_beltlg') === '1', vsQ:'', vsSort:'name', gridSort:(['group','name','ma'].includes(LS.get('kp_gsort')) ? LS.get('kp_gsort') : 'group'), gridShut:new Set(),
   loading:false, busy:0, pending:0, flash:null, stamp:null, dir:'', rcMap:{}, lastSync:0, justPaid:{},
   dev:null, urlKey:'', appUrl:'', devices:null, wrapped:false, wrapSa:false, ver:null, payFrom:0, oldOwed:{}, histBusy:false, outbox:[], exBase:'*', logQ:null,
-  exams:[], cands:[], exps:[], belts:[], excut:[], sched:[], notices:[], jobs:null
+  exams:[], cands:[], exps:[], belts:[], excut:[], sched:[], att:[], notices:[], jobs:null
 };
 const fee = () => S.cfg.fee;
 const B = () => S.cfg.bases[S.base];
@@ -1835,13 +1866,14 @@ function merge(d){
   if (Array.isArray(d.students)) d.students.forEach(st2 => { const i = S.students.findIndex(x => x.ma === st2.ma); if (i >= 0) S.students[i] = st2; });
   if (d.sched) S.sched = d.sched;
   if (Array.isArray(d.excut)) S.excut = d.excut;
+  if (Array.isArray(d.att)) d.att.forEach(r => { const i = S.att.findIndex(o => o.co_so === r.co_so && o.ngay === r.ngay); if (i >= 0) S.att[i] = r; else S.att.push(r); });
   if (d.log) S.logs.unshift(d.log);
   reindex();
 }
 /* ---------- Dữ liệu từ máy chủ ----------
    Máy chủ chỉ gửi nhóm dữ liệu nào đã đổi (so phiên bản với máy); nhóm không đổi nằm trong "same" và giữ nguyên trên máy.
    Thu phí gửi dạng bảng gọn {c: tên cột, r: các dòng}. */
-const DSETS = {stu:['students'], evt:['events'], pay:['payments'], lock:['locks'], log:['logs'], rem:['reminders'], acc:['accounts'], exam:['exams', 'cands', 'exps', 'belts', 'excut'], notice:['notices'], sched:['sched']};
+const DSETS = {stu:['students'], evt:['events'], pay:['payments'], lock:['locks'], log:['logs'], rem:['reminders'], acc:['accounts'], exam:['exams', 'cands', 'exps', 'belts', 'excut'], notice:['notices'], sched:['sched'], att:['att']};
 function unpack(t){
   if (Array.isArray(t)) return t;
   if (!t || !Array.isArray(t.c) || !Array.isArray(t.r)) return [];
@@ -1869,7 +1901,7 @@ const cacheKey = () => 'kp_cache_' + (S.user ? S.user.username : '');
 function saveCache(){
   if (!S.user || !LS.get('kp_token')) return;
   const snap = {user:S.user, cfg:S.cfg, today:S.today, students:S.students, events:S.events.filter(e => !String(e.id).startsWith('tmp_')),
-    payments:S.payments.filter(p => !p._tmp), payFrom:S.payFrom, oldOwed:S.oldOwed, locks:S.locks, logs:S.logs.slice(0, 80), reminders:S.reminders, accounts:S.accounts, exams:S.exams, cands:S.cands, exps:S.exps, belts:S.belts, excut:S.excut, sched:S.sched, notices:S.notices, jobs:S.jobs, v:S.ver || {}, at:Date.now()};
+    payments:S.payments.filter(p => !p._tmp), payFrom:S.payFrom, oldOwed:S.oldOwed, locks:S.locks, logs:S.logs.slice(0, 80), reminders:S.reminders, accounts:S.accounts, exams:S.exams, cands:S.cands, exps:S.exps, belts:S.belts, excut:S.excut, att:S.att, sched:S.sched, notices:S.notices, jobs:S.jobs, v:S.ver || {}, at:Date.now()};
   if (!LS.set(cacheKey(), JSON.stringify(snap))) { LS.del(cacheKey()); snap.logs = []; snap.reminders = []; if (!LS.set(cacheKey(), JSON.stringify(snap))) LS.del(cacheKey()); }
 }
 
@@ -2226,7 +2258,7 @@ async function enterApp(d, fromLogin, fromCache){
   if (!fromCache) verGuard(d.version);
   if (fromCache) { const n = new Date(); S.today = {y:n.getFullYear(), m:n.getMonth() + 1, d:n.getDate()}; }
   reindex(); saveCache();
-  setTimeout(outboxFlush, 1500);
+  setTimeout(outboxFlush, 1500); setTimeout(atqFlush, 2200);
   /* Chữ ký chủ nhiệm (in trên thông báo) chỉ tải sau khi đăng nhập */
   if (!S.brand.sign) setTimeout(() => call('brandFull', {}, true, {tries:2}).then(b => { if (b && (b.logo || b.sign)) setBrand(b); }).catch(() => {}), 2500);
   const savedBase = LS.get('kp_base');
@@ -3461,6 +3493,10 @@ function profileHtml(){
       ${infoRow(I.belt, 'dark', 'Cấp đai', beltChip(x.cap_dai) + (lastBeltUp(ma) ? ` <span class="muted small">· ${lastBeltUp(ma).ky_thi ? 'lên cấp' : 'sửa'} ${dmy(lastBeltUp(ma).ngay)}</span>` : ''), `<button class="ibtn" data-act="pftab" data-k="hist" aria-label="Xem lịch sử đai">${I.clock}</button>`)}
       ${infoRow(I.cake, 'pink', 'Ngày sinh', a ? `<span class="num">${a.text}</span> · ${a.age} tuổi <span class="muted small">· sinh nhật ${a.days === 0 ? '<b style="color:var(--gold)">hôm nay</b>' : 'còn ' + a.days + ' ngày'}</span>` : (x.ngay_sinh ? esc(x.ngay_sinh) : muted('Chưa có')))}
       ${infoRow(I.cal, 'green', 'Ngày vào CLB', `${startTxt}${F.studied ? ` <span class="muted small">· đã tập ${F.studied} tháng</span>` : ''}`)}
+      ${(() => { const A1 = attKid(ma, S.today.y, S.today.m), pm = S.today.m === 1 ? [S.today.y - 1, 12] : [S.today.y, S.today.m - 1], A0 = attKid(ma, pm[0], pm[1]);
+        if (!A1.tot && !A0.tot) return '';
+        const f = (A, m) => `<span class="num"><b>${A.C}/${A.tot}</b> buổi tháng ${m}</span>${A.V ? ` · <span style="color:var(--late-ink)">vắng ${A.V}</span>` : ''}${A.P ? ` · có phép ${A.P}` : ''}`;
+        return infoRow(I.check, 'green', 'Đi học (điểm danh)', (A1.tot ? f(A1, S.today.m) : '') + (A0.tot ? `<div class="small muted">${f(A0, pm[1])}</div>` : ''), `<button class="ibtn" data-act="attkid" data-b="${esc(x.co_so)}" aria-label="Xem điểm danh tháng">${I.chev}</button>`); })()}
       ${infoRow(I.coin, 'gold', 'Mức học phí', rNow.mode === 'hoc' ? `<span class="num">${money(rNow.fee)}</span>/tháng${rNow.fee !== fee() ? ' <span class="pill paidOther">mức riêng</span>' : ''}` : rNow.mode === 'free' ? '<span class="pill free">Được miễn học phí</span>' : rNow.mode === 'off' ? muted('Đang nghỉ học') : rNow.mode === 'new' ? `<span class="num">${money(KP.normalFee(S.idx, ma, S.today.y, S.today.m, fee()))}</span>/tháng ${muted('· từ tháng sau')}` : '—')}
     </section>
     <section class="icard"><h4>${I.user} Phụ huynh &amp; liên hệ</h4>
@@ -3824,7 +3860,12 @@ function schedStripHtml(){
     main = nx ? `Buổi tới: ${dayLbl(nx)}` : 'Chưa có lịch dạy';
     sub = `${gio && nx ? esc(gio) + ' · ' : ''}tháng ${M.m} đã dạy ${M.done}/${M.total} buổi`;
   }
-  return `<button class="schstrip ${tone}" data-act="sched" aria-label="Lịch dạy ${esc(B().name)}"><span class="sch-ic">${I.cal}</span><span class="grow"><b>${main}</b><small>${sub}${M.short ? ` · <em>thiếu ${M.short} buổi</em>` : ''}</small></span><span class="sch-go">Lịch dạy</span><span class="chev">${I.chev}</span></button>`;
+  /* Nút điểm danh: buổi hôm nay, hoặc buổi gần nhất còn trong hạn mà chưa điểm danh */
+  let aIso = c && c.on ? t : '';
+  if (!aIso) { const pv = M.days.filter(x => x.on && x.iso < t && attCan(x.iso) && !attRow(b, x.iso)).pop(); if (pv) aIso = pv.iso; }
+  const ar = aIso ? attRow(b, aIso) : null, am = attMap(ar), av = Object.values(am).filter(z => z !== 'C').length;
+  const attBtn = aIso && (attCan(aIso) || ar) ? `<button class="schatt ${ar ? 'done' : ''}" data-act="attopen" data-k="${aIso}" data-b="${b}" aria-label="Điểm danh ${dayLbl(aIso)}">${ar ? I.check : I.users}<b>${ar ? 'Đã điểm danh' : 'Điểm danh'}</b><small>${ar ? (av ? `vắng ${av}` : 'đủ lớp') : aIso === t ? 'hôm nay' : dayLbl(aIso)}</small></button>` : '';
+  return `<div class="schwrap"><button class="schstrip ${tone}" data-act="sched" aria-label="Lịch dạy ${esc(B().name)}"><span class="sch-ic">${I.cal}</span><span class="grow"><b>${main}</b><small>${sub}${M.short ? ` · <em>thiếu ${M.short} buổi</em>` : ''}</small></span><span class="sch-go">Lịch dạy</span><span class="chev">${I.chev}</span></button>${attBtn}</div>`;
 }
 let SC = null;
 function openSched(b, y, m){
@@ -3868,7 +3909,7 @@ function schedHtml(){
     const iso = `${SC.y}-${pad(SC.m)}-${pad(d)}`, c = C[iso];
     const cls = !c ? 'free' : c.off === 'tet' ? 'tet' : c.off ? 'off' : c.extra === 'bu' ? 'bu' + (c.auto ? ' auto' : '') : c.extra === 'them' ? 'them' : 'on';
     const lab = !c ? '' : c.off === 'tet' ? 'Tết' : c.off === 'le' ? 'Lễ' : c.off ? 'Nghỉ' : c.extra === 'bu' ? 'Bù' : c.extra === 'them' ? 'Thêm' : `B${c.n}`;
-    cells += `<button class="cd ${cls}${iso === t ? ' today' : ''}${iso < t ? ' past' : ''}" data-act="schday" data-k="${iso}" aria-label="${dayLbl(iso)}${lab ? ': ' + lab : ''}"><b class="num">${d}</b><small>${lab}</small>${exDays.has(iso) ? '<i class="exdot"></i>' : ''}</button>`;
+    cells += `<button class="cd ${cls}${iso === t ? ' today' : ''}${iso < t ? ' past' : ''}" data-act="schday" data-k="${iso}" aria-label="${dayLbl(iso)}${lab ? ': ' + lab : ''}"><b class="num">${d}</b><small>${lab}</small>${exDays.has(iso) ? '<i class="exdot"></i>' : ''}${c && c.on && attRow(b, iso) ? '<i class="attdot" title="Đã điểm danh"></i>' : ''}</button>`;
   }
   const ch = M.days.filter(c => (c.off && c.off !== 'tet') || c.extra);
   const chRow = c => {
@@ -3887,9 +3928,10 @@ function schedHtml(){
     <div class="schkpi num"><div><small>Theo lịch</small><b>${M.target}</b></div><div><small>Đã dạy</small><b>${M.done}</b></div><div><small>Còn lại</small><b>${M.left}</b></div><div class="st">${status}</div></div>
     ${M.tet ? `<div class="note info">${I.info}<div>Tháng có Tết: lớp nghỉ Tết, không dạy bù, không tính thiếu buổi.</div></div>` : ''}
     <div class="cal7"><span class="wh">T2</span><span class="wh">T3</span><span class="wh">T4</span><span class="wh">T5</span><span class="wh">T6</span><span class="wh">T7</span><span class="wh">CN</span>${cells}</div>
-    <div class="schlg"><span><i class="on"></i>Buổi tập</span><span><i class="bu"></i>Dạy bù</span><span><i class="off"></i>Nghỉ</span><span><i class="tet"></i>Tết</span><span><i class="ex"></i>Ngày thi</span></div>
+    <div class="schlg"><span><i class="att"></i>Đã điểm danh</span><span><i class="on"></i>Buổi tập</span><span><i class="bu"></i>Dạy bù</span><span><i class="off"></i>Nghỉ</span><span><i class="tet"></i>Tết</span><span><i class="ex"></i>Ngày thi</span></div>
     <div class="small muted">Bấm vào một ngày để báo nghỉ, xếp bù hoặc thêm buổi tập.</div>
     ${ch.length ? `<h2 class="sec">Thay đổi trong tháng (${ch.length})</h2><div class="card schlist">${ch.map(chRow).join('')}</div>` : ''}
+    <button class="btn block" data-act="attmonth">${I.users} Điểm danh tháng ${SC.m}: ${M.days.filter(c => c.on && c.iso <= t && attRow(b, c.iso)).length}/${M.days.filter(c => c.on && c.iso <= t).length} buổi</button>
     <div class="row2b"><button class="btn" data-act="schcopy" data-k="month">${I.copy} Chép lịch tháng gửi Zalo</button>${(S.cfg.bases[b] || {}).group ? `<a class="btn" href="${esc(S.cfg.bases[b].group)}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
   </div>`;
 }
@@ -3903,6 +3945,10 @@ function schedDayHtml(){
   let body = '';
   const st = !c ? 'Không có lịch dạy' : c.off === 'tet' ? 'Nghỉ Tết (không dạy bù)' : c.off === 'le' ? 'Nghỉ lễ' : c.off ? 'Đã báo nghỉ · ' + esc(c.reason) : c.extra === 'bu' ? `Buổi dạy bù${c.buFor ? ' cho ' + dayLbl(c.buFor) : ''}${c.auto ? ' (app tự xếp)' : ''}` : c.extra === 'them' ? 'Buổi tập thêm' : `Buổi dạy chính · buổi ${c.n}/${M.total}`;
   body += `<div class="schday ${!c ? 'free' : c.off ? 'off' : c.extra ? 'bu' : 'on'}"><b>${st}</b>${gio && c && c.on ? `<small>${esc(gio)}</small>` : ''}${c && c.buBy ? `<small>Dạy bù: ${dayLbl(c.buBy)}</small>` : ''}</div>`;
+  if (c && c.on && iso <= isoToday()) {
+    const ar = attRow(b, iso), am = attMap(ar), vv = Object.values(am).filter(z => z === 'V').length, pp = Object.values(am).filter(z => z === 'P').length, cc = Object.values(am).filter(z => z === 'C').length, can = attCan(iso);
+    if (ar || can) body += `<button class="attday ${ar ? 'done' : ''}" data-act="attopen" data-k="${iso}" data-b="${b}"><span class="iic ${ar ? 'green' : 'gold'}">${ar ? I.check : I.users}</span><span class="grow"><b>${ar ? `Đã điểm danh · có mặt ${cc}/${cc + vv + pp}` : 'Chưa điểm danh buổi này'}</b><small>${ar ? `${vv ? 'vắng ' + vv : 'không ai vắng'}${pp ? ' · có phép ' + pp : ''}${ar.sua_boi ? ' · ' + esc(shortName(ar.sua_boi)) : ''}` : 'Bấm để điểm danh'}</small></span><span class="sch-go">${ar ? (can ? 'Xem / sửa' : 'Xem') : 'Điểm danh'}</span><span class="chev">${I.chev}</span></button>`;
+  }
   if (c && c.on) {
     const fr = freeDaysFor(M, iso), sug = fr[0] || '';
     if (SC.bu == null) SC.bu = sug || 'auto';
@@ -3933,6 +3979,114 @@ async function schedDo(btn, op, p, msgFn){
     if (!SC.msg) SC.day = null;
     refreshSched(true); toast('Đã lưu lịch dạy.');
   } catch(e){ bz.fail(); toast(e.message, null, null, true); }
+}
+
+/* ---------- Điểm danh ----------
+   Mặc định mọi bé có mặt, chỉ bấm bé vắng: 1 lần = vắng, 2 lần = vắng có phép, 3 lần = có mặt lại.
+   Chỉ điểm danh vào buổi có trong lịch dạy. Thư ký: buổi hôm nay hoặc trễ tối đa attLate ngày; quản trị: mọi buổi đã qua.
+   Mất sóng: lưu tạm trên máy, có mạng tự gửi. Máy chủ gộp thay đổi của nhiều người cùng điểm danh một buổi. */
+const attLate = () => (S.cfg && S.cfg.attLate != null ? Number(S.cfg.attLate) : 2);
+const attRow = (b, iso) => (S.att || []).find(r => r.co_so === b && r.ngay === iso) || null;
+const attMap = r => { const o = {}; if (!r) return o; [['co_mat', 'C'], ['vang', 'V'], ['phep', 'P']].forEach(([f, v]) => String(r[f] || '').split(',').filter(Boolean).forEach(c => { o[c] = v; })); return o; };
+const attKid = (ma, y, m) => { const x = stu(ma), pre = `${y}-${pad(m)}-`, o = {C:0, V:0, P:0, tot:0}; if (!x) return o; (S.att || []).forEach(r => { if (r.co_so !== x.co_so || !String(r.ngay).startsWith(pre)) return; const v = attMap(r)[ma]; if (v) { o[v]++; o.tot++; } }); return o; };
+const attCan = iso => { const t = isoToday(); if (!iso || iso > t) return false; return perms().admin || iso >= KP.addDays(t, -attLate()); };
+const givenOf = x => String(x.ho_ten || '').trim().split(/\s+/).pop();
+const restOf = x => String(x.ho_ten || '').trim().split(/\s+/).slice(0, -1).join(' ');
+const letterOf = x => (KP.nameKey(x)[0] || '#').toUpperCase();
+/* Danh sách điểm danh của một buổi: bé đang tập / mới / miễn phí trong tháng đó, cộng các bé đã có trong buổi (nếu sửa lại) */
+function attRoster(b, iso){
+  const p = KP.isoParts(iso), have = attMap(attRow(b, iso));
+  return S.students.filter(x => x.co_so === b && !KP.truthy(x.da_xoa) && (have[x.ma] || ['new', 'hoc', 'free'].includes(st(x.ma, p.y, p.m).mode))).sort(KP.byName);
+}
+let AT = null;
+function openAtt(b, iso, from){
+  AT = {b, iso, marks:{}, q:'', from:from || null, view:'day'};
+  openSheet(attHtml(), true);
+}
+function openAttMonth(b, y, m, from){ AT = {b, y, m, view:'month', from:from || null}; openSheet(attHtml(), true); }
+function refreshAtt(keep){ if (!AT || $('#sheet').hidden) return; const sh = $('#sheet'), sc = sh.scrollTop, q = $('#attq'), foc = q && document.activeElement === q; sh.innerHTML = attHtml(); sh.scrollTop = keep === false ? 0 : sc; if (foc) { const n = $('#attq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+function attState(){ const base = attMap(attRow(AT.b, AT.iso)), o = {}; attRoster(AT.b, AT.iso).forEach(x => { o[x.ma] = AT.marks[x.ma] || base[x.ma] || 'C'; }); return o; }
+function attHtml(){ return AT.view === 'month' ? attMonthHtml() : attDayHtml(); }
+function attDayHtml(){
+  const b = AT.b, iso = AT.iso, name = (S.cfg.bases[b] || {}).name || b, row = attRow(b, iso), list = attRoster(b, iso), stt = attState(), can = attCan(iso);
+  const p = KP.isoParts(iso), M = schedOf(b, p.y, p.m), c = M.days.find(x => x.iso === iso) || {};
+  const nV = list.filter(x => stt[x.ma] === 'V').length, nP = list.filter(x => stt[x.ma] === 'P').length, nC = list.length - nV - nP;
+  const dirty = Object.keys(AT.marks).length > 0, q = KP.noAccent(KP.norm(AT.q || ''));
+  const shown = q ? list.filter(x => KP.noAccent(KP.norm(x.ho_ten)).includes(q)) : list;
+  const groups = []; shown.forEach(x => { const L = letterOf(x); const g = groups[groups.length - 1]; if (g && g.L === L) g.items.push(x); else groups.push({L, items:[x]}); });
+  const tile = x => { const v = stt[x.ma]; return `<button class="attt ${v === 'V' ? 'v' : v === 'P' ? 'p' : ''}" data-act="${can ? 'attt' : 'none'}" data-ma="${esc(x.ma)}" aria-pressed="${v !== 'C'}" aria-label="${esc(x.ho_ten)}: ${v === 'V' ? 'vắng' : v === 'P' ? 'vắng có phép' : 'có mặt'}"><b>${esc(givenOf(x))}</b><small>${esc(restOf(x))}</small><i>${v === 'V' ? 'Vắng' : v === 'P' ? 'Có phép' : ''}</i></button>`; };
+  const lab = c.extra === 'bu' ? 'buổi dạy bù' : c.extra === 'them' ? 'buổi tập thêm' : c.n ? `buổi ${c.n}/${M.total}` : '';
+  return `<div class="grab"></div><div class="sh-head">${AT.from ? `<button class="x" data-act="attback" aria-label="Quay lại" style="margin-left:0">${I.back}</button>` : `<span class="iic green" style="width:42px;height:42px">${I.check}</span>`}<div class="grow"><h3>Điểm danh · ${esc(dayLbl(iso))}</h3><div class="sub">${esc(name)}${lab ? ' · ' + lab : ''}${row ? ` · đã lưu ${tsShort(row.sua_luc || row.luc)}${row.sua_boi ? ' · ' + esc(shortName(row.sua_boi)) : ''}` : ' · chưa điểm danh'}</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
+  <div class="sh-body attbody">
+    <div class="attsum num" role="status"><div class="c"><b>${nC}</b><small>Có mặt</small></div><div class="v"><b>${nV}</b><small>Vắng</small></div><div class="p"><b>${nP}</b><small>Có phép</small></div><div><b>${list.length}</b><small>Sĩ số</small></div></div>
+    ${can ? `<div class="small muted">Mặc định cả lớp có mặt. Bấm vào bé vắng: 1 lần là <b style="color:var(--late-ink)">vắng</b>, 2 lần là <b style="color:#b7791f">có phép</b>, 3 lần là có mặt lại.</div>` : ''}
+    <div class="attsearch">${I.search}<input id="attq" class="inp" type="search" placeholder="Tìm tên bé…" value="${esc(AT.q || '')}" autocomplete="off" aria-label="Tìm tên bé"></div>
+    ${!q && groups.length > 6 ? `<div class="attabc">${groups.map(g => `<button data-act="attjump" data-k="${esc(g.L)}">${esc(g.L)}</button>`).join('')}</div>` : ''}
+    <div class="attlist">${groups.map(g => `<div class="attgl" id="attL-${esc(g.L)}">${esc(g.L)}</div><div class="attg">${g.items.map(tile).join('')}</div>`).join('') || `<div class="empty"><span>${q ? 'Không có bé nào khớp tên.' : 'Cơ sở chưa có võ sinh đang tập.'}</span></div>`}</div>
+    ${can ? `<div class="attfoot"><button class="btn lg primary block" data-act="attsave" ${!dirty && row ? 'disabled' : ''}>${I.check} ${row ? (dirty ? 'Lưu thay đổi' : 'Đã lưu điểm danh') : 'Lưu điểm danh'} · vắng ${nV}${nP ? ', có phép ' + nP : ''}</button>${dirty ? `<button class="btn ghost block" data-act="attreset">Bỏ thay đổi</button>` : ''}</div>` : ''}
+  </div>`;
+}
+/* Tổng hợp tháng: từng bé đi mấy buổi, các buổi chưa điểm danh, bé vắng 3 buổi liền */
+function attMonthHtml(){
+  const b = AT.b, y = AT.y, m = AT.m, name = (S.cfg.bases[b] || {}).name || b, M = schedOf(b, y, m), t = isoToday();
+  const sess = M.days.filter(c => c.on && c.iso <= t), rows = sess.map(c => ({c, r:attRow(b, c.iso)}));
+  const done = rows.filter(o => o.r), miss = rows.filter(o => !o.r);
+  const stat = {}; done.forEach(o => { const mp = attMap(o.r); Object.keys(mp).forEach(k => { const s2 = stat[k] = stat[k] || {C:0, V:0, P:0}; s2[mp[k]]++; }); });
+  /* vắng liền: xét các buổi đã điểm danh gần nhất (cả tháng trước) */
+  const all = (S.att || []).filter(r => r.co_so === b && r.ngay <= t).sort((a, c) => String(c.ngay).localeCompare(String(a.ngay)));
+  const streak = {}; const stop = {};
+  all.forEach(r => { const mp = attMap(r); Object.keys(mp).forEach(k => { if (stop[k]) return; if (mp[k] === 'C') { stop[k] = true; return; } const s2 = streak[k] = streak[k] || {n:0, p:0, last:r.ngay}; s2.n++; if (mp[k] === 'P') s2.p++; }); });
+  const warn = Object.keys(streak).filter(k => streak[k].n >= 3 && stu(k) && !KP.truthy(stu(k).da_xoa)).sort((a, c) => streak[c].n - streak[a].n);
+  const kids = Object.keys(stat).filter(k => stu(k)).map(k => ({x:stu(k), s:stat[k]})).sort((a, c) => (c.s.V + c.s.P) - (a.s.V + a.s.P) || KP.byName(a.x, c.x));
+  const nav = `<div class="schnav"><button class="ibtn" data-act="attmm" data-k="-1" aria-label="Tháng trước">${I.back}</button><b>Tháng ${m}/${y}</b><button class="ibtn" data-act="attmm" data-k="1" aria-label="Tháng sau">${I.chev}</button></div>`;
+  return `<div class="grab"></div><div class="sh-head">${AT.from ? `<button class="x" data-act="attback" aria-label="Quay lại" style="margin-left:0">${I.back}</button>` : ''}<div class="grow"><h3>Điểm danh · ${esc(name)}</h3><div class="sub">${done.length}/${sess.length} buổi đã điểm danh trong tháng ${m}</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
+  <div class="sh-body">
+    ${nav}
+    ${warn.length ? `<div class="note warn">${I.warn}<div><b>Vắng 3 buổi liền trở lên (${warn.length} bé)</b> · nên hỏi thăm phụ huynh<div class="attwarn">${warn.map(k => `<button class="chip" data-act="profile" data-ma="${esc(k)}">${esc(stu(k).ho_ten)} · ${streak[k].n} buổi${streak[k].p ? ` (${streak[k].p} có phép)` : ''}</button>`).join('')}</div></div></div>` : ''}
+    ${miss.length ? `<h2 class="sec">Chưa điểm danh (${miss.length})</h2><div class="chips chipwrap">${miss.map(o => `<button class="chip" data-act="${attCan(o.c.iso) ? 'attopen' : 'none'}" data-k="${o.c.iso}" ${attCan(o.c.iso) ? '' : 'disabled'}>${dayLbl(o.c.iso)}</button>`).join('')}</div>` : ''}
+    ${done.length ? `<h2 class="sec">Các buổi đã điểm danh (${done.length})</h2><div class="card list">${done.slice().reverse().map(o => { const mp = attMap(o.r), v = Object.values(mp).filter(z => z === 'V').length, pp = Object.values(mp).filter(z => z === 'P').length, cc = Object.values(mp).filter(z => z === 'C').length;
+      return `<button class="item attsess" data-act="attopen" data-k="${o.c.iso}"><div class="grow"><div class="nm">${dayLbl(o.c.iso)}${o.c.extra === 'bu' ? ' · bù' : o.c.extra === 'them' ? ' · thêm' : ''}</div><div class="sub"><span class="num">có mặt ${cc}/${cc + v + pp}</span>${o.r.sua_boi ? `<span>${esc(shortName(o.r.sua_boi))}</span>` : ''}</div></div>${v ? `<span class="pill late num">vắng ${v}</span>` : ''}${pp ? `<span class="pill partial num" style="color:var(--part-ink)">phép ${pp}</span>` : ''}<span class="chev">${I.chev}</span></button>`; }).join('')}</div>` : ''}
+    ${kids.length ? `<h2 class="sec">Từng bé trong tháng</h2><div class="card list">${kids.map(o => { const tot = o.s.C + o.s.V + o.s.P;
+      return `<button class="item" data-act="profile" data-ma="${esc(o.x.ma)}">${avatar(o.x)}<div class="grow"><div class="nm">${esc(o.x.ho_ten)}</div><div class="attbar"><i style="width:${tot ? Math.round(100 * o.s.C / tot) : 0}%"></i></div></div><span class="num attcnt"><b>${o.s.C}</b>/${tot}${o.s.V ? ` · <em class="v">vắng ${o.s.V}</em>` : ''}${o.s.P ? ` · <em class="p">phép ${o.s.P}</em>` : ''}</span></button>`; }).join('')}</div>` : ''}
+    ${!sess.length ? `<div class="empty"><span>Tháng ${m} chưa có buổi dạy nào đã qua.</span></div>` : ''}
+  </div>`;
+}
+/* Hàng chờ điểm danh lúc mất sóng */
+const atqKey = () => 'kp_attq_' + (S.user ? S.user.username : '');
+function atqLoad(){ try { return JSON.parse(LS.get(atqKey()) || '[]') || []; } catch(e){ return []; } }
+function atqSave(q){ if (q.length) LS.set(atqKey(), JSON.stringify(q)); else LS.del(atqKey()); }
+function attLocal(p){
+  const base = attMap(attRow(p.base, p.date)); p.roster.forEach(c => { if (!base[c]) base[c] = 'C'; }); Object.assign(base, p.marks);
+  const L = {C:[], V:[], P:[]}; Object.keys(base).sort().forEach(c => L[base[c]].push(c));
+  merge({att:[Object.assign({}, attRow(p.base, p.date) || {id:'tmp_' + Date.now(), co_so:p.base, ngay:p.date}, {co_mat:L.C.join(','), vang:L.V.join(','), phep:L.P.join(','), sua_boi:S.user.name + ' (chờ gửi)', sua_luc:''})]});
+}
+let ATQ_BUSY = false;
+async function atqFlush(){
+  if (ATQ_BUSY || !S.user || navigator.onLine === false) return;
+  let q = atqLoad(); if (!q.length) return;
+  ATQ_BUSY = true; let sent = 0;
+  try {
+    while (q.length) {
+      try { const d = await call('attSave', q[0], true, {tries:2, noWait:true}); merge(d); sent++; }
+      catch(e){ if (e.net || e.code === 'AUTH' || e.code === 'KICKED') break; toast(`Điểm danh ${dayLbl(q[0].date)} lúc mất sóng không lưu được: ${e.message}`, null, null, true); }
+      q.shift(); atqSave(q);
+    }
+  } finally { ATQ_BUSY = false; }
+  if (sent) { saveCache(); render(true); if (AT) refreshAtt(); toast(`Đã gửi ${sent} buổi điểm danh lúc mất sóng lên máy chủ.`); }
+}
+addEventListener('online', () => setTimeout(atqFlush, 1000));
+setInterval(() => { if (S.user && atqLoad().length) atqFlush(); }, 45000);
+async function attSave(btn){
+  const list = attRoster(AT.b, AT.iso), p = {base:AT.b, date:AT.iso, roster:list.map(x => x.ma), marks:Object.assign({}, AT.marks)};
+  const bz = busyBtn(btn, 'Đang lưu…');
+  try {
+    const d = await call('attSave', p, false, {tries:2, noWait:true}); merge(d); saveCache(); AT.marks = {}; await bz.done('Đã lưu'); render(true); refreshAtt();
+    const mp = attMap(attRow(AT.b, AT.iso)), v = Object.values(mp).filter(z => z === 'V').length, pp = Object.values(mp).filter(z => z === 'P').length;
+    toast(`Đã lưu điểm danh ${dayLbl(AT.iso)}: có mặt ${Object.values(mp).filter(z => z === 'C').length}, vắng ${v}${pp ? ', có phép ' + pp : ''}.`);
+  } catch(e){
+    if (e.net) { const q = atqLoad(); q.push(p); atqSave(q); attLocal(p); AT.marks = {}; bz.fail(); saveCache(); render(true); refreshAtt(); toast('Mất sóng: đã lưu điểm danh trên máy, có mạng app tự gửi lên.'); return; }
+    bz.fail(); toast(e.message, null, null, true);
+  }
 }
 
 let EX = null;
@@ -4074,7 +4228,7 @@ function examHtml(){
     const canCx = exCanCancel(e);
     const active = new Set(examCands(e.id).map(c => c.ma));
     const cut = (S.excut || []).filter(c => c.ky_thi === e.id && exBaseOk(c.co_so, EX.base) && stu(c.ma) && !active.has(c.ma));
-    const lvSel = c => open ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
+    const lvSel = c => open && exCanCancel(e) ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
     const paidRow = c => { const x = stu(c.ma);
       return `<div class="item expaid" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div>
         <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
@@ -4778,6 +4932,18 @@ document.addEventListener('click', async e => {
     case 'exedit': openExamForm(EX.id); break;
     case 'exopen': if (el.dataset.id) openExam(el.dataset.id, el.dataset.k); else openExams(); break;
     case 'sched': openSched(); break;
+    case 'attopen': { const b = el.dataset.b || (AT && AT.view === 'month' ? AT.b : SC && !$('#sheet').hidden ? SC.b : S.base);
+      const from = AT && AT.view === 'month' && !$('#sheet').hidden ? {kind:'month', y:AT.y, m:AT.m, prev:AT.from} : SC && !$('#sheet').hidden && SC.b === b ? {kind:'sched'} : null;
+      openAtt(b, k, from); break; }
+    case 'attt': { const ma = el.dataset.ma, base = attMap(attRow(AT.b, AT.iso))[ma] || 'C', cur = AT.marks[ma] || base, nx = cur === 'C' ? 'V' : cur === 'V' ? 'P' : 'C';
+      if (nx === base) delete AT.marks[ma]; else AT.marks[ma] = nx; refreshAtt(); break; }
+    case 'attsave': attSave(el); break;
+    case 'attreset': AT.marks = {}; refreshAtt(); break;
+    case 'attjump': { const g = $('#attL-' + k); if (g) g.scrollIntoView({block:'start', behavior:'smooth'}); break; }
+    case 'attmonth': openAttMonth(SC.b, SC.y, SC.m, {kind:'sched'}); break;
+    case 'attkid': openAttMonth(el.dataset.b, S.today.y, S.today.m, null); break;
+    case 'attmm': { let y = AT.y, m = AT.m + Number(k); if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } AT.y = y; AT.m = m; refreshAtt(false); break; }
+    case 'attback': { const f = AT && AT.from; if (f && f.kind === 'month') openAttMonth(AT.b, f.y, f.m, f.prev); else if (f && f.kind === 'sched' && SC) { AT = null; openSheet(SC_html(), true); } else closeSheet(true); break; }
     case 'setday': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true'); break;
     case 'schb': SC.b = k; SC.day = null; refreshSched(); break;
     case 'schm': { const t = KP.fromYm(KP.ym(SC.y, SC.m) + Number(k)); SC.y = t.y; SC.m = t.m; SC.day = null; refreshSched(); break; }
@@ -4876,6 +5042,7 @@ document.addEventListener('input', e => {
     S[t.id === 'q' ? 'q' : 'vsQ'] = t.value; clearTimeout(qTimer);
     qTimer = setTimeout(softList, 160);
   }
+  if (t.id === 'attq' && AT) { AT.q = t.value; clearTimeout(qTimer); qTimer = setTimeout(() => refreshAtt(), 140); }
   if (t.id === 'qq') { Q.q = t.value; Q.focus = true; clearTimeout(qTimer); qTimer = setTimeout(refreshQuick, 120); }
   if (t.id === 'customAmt') {
     P.custom = t.value.replace(/\D/g, ''); t.value = P.custom;
