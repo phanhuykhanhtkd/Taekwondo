@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-2IGzyJaTtSN44DEoouGKBu3bPF+x1Q0sS+malXMl8TE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-3Np18zLt7OTrxocTy/80tQTg48W+nig0dsvLSVQd1Vs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1666,7 +1666,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.7';
+const VERSION = '1.8.8';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -3591,13 +3591,15 @@ function bfHint(regs){
 }
 async function saveBeltFix(btn){
   const x = stu(BF.ma), err = $('#bfErr');
-  if (BF.belt === (x.cap_dai || 'Cấp 10')) return toast('Cấp đai chưa thay đổi.');
+  /* Cùng cấp với hồ sơ nhưng đăng ký thi còn lệch (đăng ký từ trước) → vẫn cho lưu để đồng bộ */
+  const same = BF.belt === (x.cap_dai || 'Cấp 10'), stale = (S.cands || []).some(c => c.ma === BF.ma && c.cap_hien_tai !== BF.belt && (examById(c.ky_thi) || {}).trang_thai === 'MO');
+  if (same && !stale) return toast('Cấp đai chưa thay đổi.');
   const payload = Object.assign({}, x, {cap_dai:BF.belt}); delete payload.da_xoa;
   const b = busyBtn(btn, 'Đang lưu…');
   try {
     const d = await call('saveStudent', payload); merge(d); saveCache(); await b.done('Đã lưu'); render(true);
     const n = lvOf(BF.belt), back = BF.back;
-    toast(`Đã sửa cấp đai ${x.ho_ten} thành ${BF.belt}.${(d.examNotes || []).length ? ' ' + d.examNotes.join('; ') + '.' : ''}`);
+    toast(same ? `Đã đồng bộ kỳ thi của ${x.ho_ten} theo ${BF.belt}.${(d.examNotes || []).length ? ' ' + d.examNotes.join('; ') + '.' : ''}` : `Đã sửa cấp đai ${x.ho_ten} thành ${BF.belt}.${(d.examNotes || []).length ? ' ' + d.examNotes.join('; ') + '.' : ''}`);
     if (back && examById(back.id)) {
       openExam(back.id, back.tab);
       /* Mở sẵn nhóm cấp mới và cuộn tới bé vừa sửa */
