@@ -2,12 +2,12 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="kp-build" content="2b00fd3bdf5d">
+<meta name="kp-build" content="ec03849b2df7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7d0a0e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-XoizA/rJO+mnGv7oxD4OF+79Jq/pcv6UB1Yki2ingBI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FrB0W9MZB+3/fZBsY8Zxk0rJLfBmbvZu270Ewc/nVPM=' 'sha256-RSTtTMnE4o+Opv8dJehTQDtt6qeFf+xUSMz/5lv+W14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://*.googleusercontent.com https://img.vietqr.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="format-detection" content="telephone=no">
 <title>Tra cứu học phí · CLB Taekwondo</title>
 <link rel="icon" href="icon-192.png">
@@ -224,6 +224,20 @@
   .stamp{transform:rotate(-10deg);flex:none;border:3px solid var(--ok);color:var(--ok);border-radius:10px;padding:2px 10px;font-weight:800;font-size:15px;letter-spacing:.1em;opacity:.85}
   .pnote{font-size:12px;color:var(--ink3);text-align:center;padding:0 16px 14px}
   /* Thẻ võ sinh: họ tên + học phí là thứ nổi bật nhất */
+  .kids{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:none}
+  .kids::-webkit-scrollbar{display:none}
+  .kid{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px 5px 5px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);position:relative;box-shadow:var(--sh);transition:transform .15s,background .2s}
+  .kid:active{transform:scale(.97)}
+  .kid.on{background:var(--bar);border-color:var(--bar);color:#fff}
+  .kid .ka{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--soft);color:var(--ink2);box-shadow:inset 0 -4px 0 var(--belt)}
+  .kid.on .ka{background:#ffffff26;color:#fff}
+  .kid .kd{position:absolute;top:3px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--card)}
+  .fseg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:3px;margin:0 0 10px}
+  .fseg button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:13px;color:var(--ink2);padding:8px 6px;border-radius:9px;min-height:38px}
+  .fseg button[aria-pressed="true"]{background:var(--bad);color:#fff}
+  .famowe{padding:0 14px 14px;display:grid;gap:6px}
+  .famowe button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--badbg);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;text-align:left}
+  .famowe button span{flex:1}.famowe button b.num{color:var(--bad)}.famowe svg{width:16px;height:16px}
   .greet{margin:2px 4px -2px;font-size:13.5px;color:var(--ink2)}.greet b{color:var(--ink)}
   .idc{border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 2px 4px rgba(60,10,12,.06),0 14px 34px rgba(60,10,12,.12);border:1px solid var(--line)}
   .idtop{position:relative;padding:16px 16px 14px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(240,205,127,.22),transparent 55%),linear-gradient(140deg,#a3121a,var(--bar) 52%,var(--bar2));overflow:hidden}
@@ -402,7 +416,14 @@
   }
 
   /* ---------- Nạp dữ liệu: hiện ngay bản đã lưu trên máy, rồi cập nhật bản mới từ câu lạc bộ ---------- */
-  var D = null, UI = { year: 0, open: {}, rcAll: false, sm: 0 };
+  var D = null, ROOT = null, FAM = null, UI = { year: 0, open: {}, rcAll: false, sm: 0, kid: 0, famPay: true };
+  /* Gộp anh chị em: link của 1 bé xem được cả nhà. ROOT là dữ liệu máy chủ trả về, D là bé đang xem */
+  function setData(r) {
+    ROOT = r; FAM = r && r.family && r.family.length > 1 ? [r].concat(r.family.slice(1)) : null;
+    if (!FAM || UI.kid >= FAM.length) UI.kid = 0;
+    D = FAM ? FAM[UI.kid] : r;
+  }
+  function famGroup(d) { var L = (ROOT && ROOT.famPay) || []; for (var i = 0; i < L.length; i++) if (L[i].base === d.base) return L[i]; return null; }
   try { UI.open = JSON.parse(ls('kp_pv_open') || '{}') || {}; } catch (e) { UI.open = {}; }
   var CK = 'kp_pv_' + TOK;
   (function () {
@@ -420,7 +441,7 @@
     return promise.then(function (r) {
       setBusy(false);
       if (!r || !r.ok) { if (!D) fail((r && r.error) || 'Có lỗi xảy ra, vui lòng thử lại.'); else toast((r && r.error) || 'Chưa cập nhật được, đang hiện dữ liệu đã lưu.'); if (r && /hết hiệu lực|không đúng/.test(r.error || '')) ls(CK, null); return; }
-      D = r.data; ls(CK, JSON.stringify(D)); render();
+      setData(r.data); ls(CK, JSON.stringify(ROOT)); render();
     }).catch(function () {
       setBusy(false);
       if (!D) fail('Không kết nối được máy chủ. Anh/chị kiểm tra mạng rồi tải lại trang.'); else toast('Mất kết nối, đang hiện dữ liệu đã lưu lúc ' + hm(D.at) + ' ' + dmy(D.at) + '.');
@@ -452,7 +473,11 @@
     var since = s.since != null ? 'T' + (s.since % 12 + 1) + '/' + Math.floor(s.since / 12) : '—';
     var dur = s.since != null ? (function (n) { n = Math.max(1, n); var y = Math.floor(n / 12), m = n % 12; return (y ? y + ' năm' : '') + (y && m ? ' ' : '') + (m ? m + ' tháng' : ''); })(now - s.since + 1) : '—';
     var first = String(s.ho_ten || '').trim().split(/\s+/).pop();
-    h += '<p class="greet">Kính chào quý phụ huynh của bé <b>' + esc(first) + '</b></p>';
+    if (FAM) {
+      h += '<nav class="kids" aria-label="Các bé trong gia đình">' + FAM.map(function (k, i) { var b2 = belt(k.student.cap_dai), nm = String(k.student.ho_ten || '').trim().split(/\s+/).slice(-2).join(' ');
+        return '<button class="kid' + (i === UI.kid ? ' on' : '') + '" data-kid="' + i + '" aria-pressed="' + (i === UI.kid) + '"><span class="ka" style="--belt:' + b2.c + '">' + esc(ini(k.student.ho_ten)) + '</span><span class="kn">' + esc(nm) + '</span>' + (k.owedTotal > 0 ? '<i class="kd" aria-label="còn học phí cần đóng"></i>' : '') + '</button>'; }).join('') + '</nav>';
+      h += '<p class="greet">Gia đình có <b>' + FAM.length + ' bé</b> cùng tập ở CLB · đang xem bé <b>' + esc(first) + '</b></p>';
+    } else h += '<p class="greet">Kính chào quý phụ huynh của bé <b>' + esc(first) + '</b></p>';
     h += '<section class="idc" aria-label="Thẻ võ sinh"><div class="idtop"><div class="idhd"><span>THẺ VÕ SINH</span><span>CƠ SỞ ' + esc(String(d.base).toUpperCase()) + '</span></div>' +
       '<div class="idrow"><div class="av" style="--belt:' + bl.c + '"><span>' + esc(ini(s.ho_ten)) + '</span></div><div class="idn"><h1>' + esc(s.ho_ten) + '</h1><div class="idtags">' +
       '<span class="tg"><i style="--belt:' + bl.c + '"></i>' + esc(bl.name) + '</span>' + (md ? '<span class="tg ' + md[0] + '">' + md[1] + '</span>' : '') + '</div></div></div>' +
@@ -460,14 +485,19 @@
 
     /* Trạng thái học phí: phần nổi bật thứ hai, ngay dưới họ tên */
     PAY = null;
+    var FG = famGroup(d), famOn = !!(FG && FG.n >= 2 && d.owed.length && UI.famPay);
     if (d.owed.length) {
-      var b = d.bank, memo = d.payMemo || (d.memo + ' ' + d.owed.map(function (o) { return 'T' + o.m; }).join(' '));
-      PAY = { acc: b.digits || String(b.acc || '').replace(/\D/g, ''), code: String(b.code || '').toLowerCase(), holder: b.holder || '', amount: d.owedTotal, memo: memo, bank: b.name || '', qr: '' };
-      PAY.qr = b.code && b.digits ? 'https://img.vietqr.io/image/' + encodeURIComponent(b.code) + '-' + encodeURIComponent(b.digits) + '-compact2.png?amount=' + d.owedTotal + '&addInfo=' + encodeURIComponent(memo) + '&accountName=' + encodeURIComponent(b.holder || '') : '';
+      var b = famOn ? FG.bank : d.bank, memo = famOn ? FG.memo : d.payMemo || (d.memo + ' ' + d.owed.map(function (o) { return 'T' + o.m; }).join(' '));
+      var amt = famOn ? FG.total : d.owedTotal;
+      PAY = { acc: b.digits || String(b.acc || '').replace(/\D/g, ''), code: String(b.code || '').toLowerCase(), holder: b.holder || '', amount: amt, memo: memo, bank: b.name || '', qr: '' };
+      PAY.qr = b.code && b.digits ? 'https://img.vietqr.io/image/' + encodeURIComponent(b.code) + '-' + encodeURIComponent(b.digits) + '-compact2.png?amount=' + amt + '&addInfo=' + encodeURIComponent(memo) + '&accountName=' + encodeURIComponent(b.holder || '') : '';
       var canPay = !!(PAY.acc && PAY.code);
-      var amtS = Number(d.owedTotal).toLocaleString('vi-VN');
-      h += '<div class="idfee bad"><span class="fk">Học phí cần đóng · ' + d.owed.length + ' tháng</span><b class="famt num">' + amtS + '<u>đ</u></b>' +
-        '<div class="mchips">' + d.owed.map(function (o) { return '<span class="num">T' + o.m + '/' + String(o.y).slice(2) + ' · ' + kk(o.remain) + '</span>'; }).join('') + '</div>' +
+      var amtS = Number(amt).toLocaleString('vi-VN');
+      var short1 = function (n) { return String(n || '').trim().split(/\s+/).slice(-2).join(' '); };
+      h += '<div class="idfee bad">' + (FG && FG.n >= 2 ? '<div class="fseg" role="group" aria-label="Đóng cho"><button data-fp="1" aria-pressed="' + famOn + '">Cả nhà · ' + FG.n + ' bé</button><button data-fp="0" aria-pressed="' + !famOn + '">Riêng bé ' + esc(first) + '</button></div>' : '') +
+        '<span class="fk">' + (famOn ? 'Cả nhà cần đóng · 1 lần chuyển khoản' : 'Học phí cần đóng · ' + d.owed.length + ' tháng') + '</span><b class="famt num">' + amtS + '<u>đ</u></b>' +
+        (famOn ? '<div class="mchips">' + FG.kids.map(function (k) { return '<span class="num">' + esc(short1(k.ho_ten)) + ' · ' + kk(k.total) + '</span>'; }).join('') + '</div>'
+          : '<div class="mchips">' + d.owed.map(function (o) { return '<span class="num">T' + o.m + '/' + String(o.y).slice(2) + ' · ' + kk(o.remain) + '</span>'; }).join('') + '</div>') +
         '<span class="fsub">Hạn đóng hằng tháng: từ ngày ' + d.due.from + ' đến ngày ' + d.due.to + '.</span>' +
         (canPay ? '<button class="paynow" id="payMain" data-pay="1">' + IC.bank + '<span>Đóng học phí ngay</span></button>' : '') +
         (canPay ? '<div class="xhd"><span>hoặc quét mã QR</span></div>' : '') +
@@ -476,10 +506,10 @@
         '<div class="kv"><div><span>Ngân hàng</span><b>' + esc(b.name) + '</b></div>' +
         '<div><span class="lb">Số tài khoản<button class="cp" data-c="' + esc(b.digits || b.acc) + '" aria-label="Chép số tài khoản">' + IC.copy + '<i class="t">Chép</i></button></span><b class="num acc">' + esc(b.acc) + '</b></div>' +
         '<div><span>Chủ tài khoản</span><b>' + esc(b.holder) + '</b></div>' +
-        '<div><span>Số tiền</span><b class="num">' + money(d.owedTotal) + '</b></div>' +
+        '<div><span>Số tiền</span><b class="num">' + money(amt) + '</b></div>' +
         '<div><span class="lb">Nội dung<button class="cp" data-c="' + esc(memo) + '" aria-label="Chép nội dung">' + IC.copy + '<i class="t">Chép</i></button></span><b>' + esc(memo) + '</b></div></div></div>' +
         '<p class="hint" style="margin-top:12px">Dùng chính điện thoại này: bấm <b>Lưu ảnh QR</b>, rồi trong app ngân hàng chọn Quét QR → chọn ảnh. Chuyển xong, câu lạc bộ xác nhận và trang tự cập nhật.</p></div></div>';
-      var pb = document.getElementById('paybar'); pb.querySelector('b').textContent = money(d.owedTotal);
+      var pb = document.getElementById('paybar'); pb.querySelector('b').textContent = money(amt);
     } else {
       var paidM = d.months.filter(function (m) { return m.st === 'paid' && ymk(m.y, m.m) <= now + 1; }).pop();
       var nx = d.months.filter(function (m) { return ymk(m.y, m.m) > now && m.st === 'due'; })[0];
@@ -490,6 +520,10 @@
         '<small>' + (cls === 'off' ? 'Không có khoản nào cần đóng.' : (paidM ? 'Đã đóng đến tháng ' + paidM.m + '/' + paidM.y + '. ' : '') + 'Cảm ơn quý phụ huynh!') + '</small></div></div>' +
         (cls === 'ok' && yH.length ? '<div class="fprog"><div class="bar"><i style="width:' + Math.round(100 * yP / yH.length) + '%"></i></div><span class="num"><span>Năm ' + today.y + '</span><span>' + yP + '/' + yH.length + ' tháng đã đóng</span></span></div>' : '') +
         (nx ? '<div class="ok-next"><span>Tháng tới · T' + nx.m + '/' + nx.y + '<br><small style="color:var(--ink3)">Hạn ngày ' + d.due.from + '–' + d.due.to + '/' + nx.m + '</small></span><b class="num">' + money(nx.fee) + '</b></div>' : '') + '</div>';
+    }
+    if (FAM && !d.owed.length) {
+      var oth = FAM.map(function (k, i) { return { k: k, i: i }; }).filter(function (o) { return o.i !== UI.kid && o.k.owedTotal > 0; });
+      if (oth.length) h += '<div class="famowe">' + oth.map(function (o) { return '<button data-kid="' + o.i + '"><span>Bé <b>' + esc(String(o.k.student.ho_ten).trim().split(/\s+/).pop()) + '</b> còn cần đóng</span><b class="num">' + money(o.k.owedTotal) + '</b>' + IC.cv + '</button>'; }).join('') + '</div>';
     }
     h += '</section>';
 
@@ -638,6 +672,8 @@
       else { var sc = document.getElementById('s-' + id), op2 = !sc.classList.contains('open'); sc.classList.toggle('open', op2); t.setAttribute('aria-expanded', op2); UI.open[id] = op2; }
       ls('kp_pv_open', JSON.stringify(UI.open)); return;
     }
+    if ((t = e.target.closest('[data-kid]'))) { UI.kid = Number(t.getAttribute('data-kid')) || 0; UI.year = 0; D = FAM ? FAM[UI.kid] : D; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if ((t = e.target.closest('[data-fp]'))) { UI.famPay = t.getAttribute('data-fp') === '1'; render(); return; }
     if ((t = e.target.closest('[data-yr]'))) { UI.year = Number(t.getAttribute('data-yr')); render(); return; }
     if ((t = e.target.closest('[data-rcall]'))) { UI.rcAll = !UI.rcAll; render(); if (!UI.rcAll) document.getElementById('s-rc').scrollIntoView({ block: 'start' }); return; }
     if ((t = e.target.closest('[data-rc]'))) { openRc(D.receipts[Number(t.getAttribute('data-rc'))]); return; }
@@ -670,7 +706,7 @@
     if (!btn.classList.contains('ask')) { btn.classList.add('ask'); btn.textContent = 'Bấm lần nữa để xoá thông tin trên máy này'; setTimeout(function () { if (btn.isConnected) { btn.classList.remove('ask'); btn.textContent = 'Dùng máy chung? Xoá thông tin đã lưu trên máy này'; } }, 4000); return; }
     ['kp_pt', CK, 'kp_pv_open', 'kp_lastbank'].forEach(function (k) { ls(k, null); });
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    D = null; LOAD = null; watchPay();
+    D = null; ROOT = null; FAM = null; LOAD = null; watchPay();
     document.getElementById('main').innerHTML = '<div class="card err"><b>Đã xoá thông tin trên máy này</b>Muốn xem lại, anh/chị mở lại link câu lạc bộ đã gửi.</div>';
   }
 
@@ -784,7 +820,7 @@
   /* Khởi động: hiện bản đã lưu (nếu có) ngay lập tức, đồng thời chờ bản mới đã gọi từ đầu trang */
   if (!LOAD) fail('Link tra cứu chưa đúng. Anh/chị vui lòng hỏi lại câu lạc bộ để nhận link.');
   else {
-    try { var c0 = JSON.parse(ls(CK) || 'null'); if (c0 && c0.student && c0.months) { D = c0; render(); } } catch (e) {}
+    try { var c0 = JSON.parse(ls(CK) || 'null'); if (c0 && c0.student && c0.months) { setData(c0); render(); } } catch (e) {}
     load(LOAD);
   }
   document.getElementById('rf').addEventListener('click', function () { if (LOAD) load(api('parent', { t: TOK })); });
