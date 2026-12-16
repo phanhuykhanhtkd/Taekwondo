@@ -1,7 +1,7 @@
 /* CLB Taekwondo – lưu giao diện app trên máy để mở tức thì (kể cả khi mất mạng).
    Dữ liệu học phí KHÔNG đi qua đây: app gọi thẳng máy chủ Google (script.google.com), không lưu ở bộ nhớ này.
-   Phiên bản: 1.8.8-b1e6db0e (đổi phiên bản là máy tự tải giao diện mới) */
-var VER = '1.8.8-b1e6db0e', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
+   Phiên bản: 1.8.8-d76e9ece (đổi phiên bản là máy tự tải giao diện mới) */
+var VER = '1.8.8-d76e9ece', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
 var SHELL = ['./', './index.html', './tra-cuu.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -20,6 +20,9 @@ function shellKey(url) {
   if (!file) file = 'index.html';
   return new URL('./' + file, self.registration.scope).href;
 }
+/* Mã bản dựng ghi trong trang (<meta name="kp-build">). Chỉ báo "Đã có bản cập nhật" khi mã này đổi:
+   không dựa vào ETag vì GitHub Pages phát trang từ nhiều máy chủ, ETag có thể khác nhau dù nội dung y hệt. */
+function buildOf(text) { var m = /<meta name="kp-build" content="([^"]+)"/.exec(text || ''); return m ? m[1] : ''; }
 function notifyUpdate() {
   self.clients.matchAll({ type: 'window' }).then(function (list) { list.forEach(function (c) { c.postMessage({ type: 'kp-update' }); }); });
 }
@@ -43,12 +46,17 @@ self.addEventListener('fetch', function (e) {
   /* Hiện bản đã lưu ngay, đồng thời tải bản mới ở nền; trang chính đổi thì báo "Đã có bản cập nhật" */
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(key).then(function (hit) {
+      var oldText = isPage && hit ? hit.clone().text().catch(function () { return ''; }) : null;
       var net = fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (res && res.ok && res.type === 'basic') {
-          var old = hit && (hit.headers.get('etag') || hit.headers.get('last-modified'));
-          var now = res.headers.get('etag') || res.headers.get('last-modified');
-          c.put(key, res.clone());
-          if (isPage && hit && old && now && old !== now) notifyUpdate();
+          var keep = c.put(key, res.clone());
+          if (oldText) {
+            return Promise.all([oldText, res.clone().text(), keep]).then(function (t) {
+              var a = buildOf(t[0]), b = buildOf(t[1]);
+              if (a && b && a !== b) notifyUpdate();
+              return res;
+            }, function () { return res; });
+          }
         }
         return res;
       }).catch(function () { return null; });

@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-3Np18zLt7OTrxocTy/80tQTg48W+nig0dsvLSVQd1Vs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="kp-build" content="6d2f71233dc4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UuFSApoaEUCCp1iPfEzojDc/TCL5MqJPKRPqPlusecw=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-FhFOBd9TscpPB5IKRAUuGUZvw11Gt4AIA19KRGmqR9s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3868,7 +3869,8 @@ function schedStripHtml(){
   }
   /* Nút điểm danh: buổi hôm nay, hoặc buổi gần nhất còn trong hạn mà chưa điểm danh */
   let aIso = c && c.on ? t : '';
-  if (!aIso) { const pv = M.days.filter(x => x.on && x.iso < t && attCan(x.iso) && !attRow(b, x.iso)).pop(); if (pv) aIso = pv.iso; }
+  /* Hôm nay không có lớp: nhắc buổi gần nhất còn trong hạn chưa điểm danh; đã điểm danh hết thì hiện buổi gần nhất để xem / sửa */
+  if (!aIso) { const rec = M.days.filter(x => x.on && x.iso < t && attCan(x.iso)), pv = rec.filter(x => !attRow(b, x.iso)).pop() || rec.pop(); if (pv) aIso = pv.iso; }
   const ar = aIso ? attRow(b, aIso) : null, am = attMap(ar), av = Object.values(am).filter(z => z !== 'C').length;
   const attBtn = aIso && (attCan(aIso) || ar) ? `<button class="schatt ${ar ? 'done' : ''}" data-act="attopen" data-k="${aIso}" data-b="${b}" aria-label="Điểm danh ${dayLbl(aIso)}">${ar ? I.check : I.users}<b>${ar ? 'Đã điểm danh' : 'Điểm danh'}</b><small>${ar ? (av ? `vắng ${av}` : 'đủ lớp') : aIso === t ? 'hôm nay' : dayLbl(aIso)}</small></button>` : '';
   return `<div class="schwrap"><button class="schstrip ${tone}" data-act="sched" aria-label="Lịch dạy ${esc(B().name)}"><span class="sch-ic">${I.cal}</span><span class="grow"><b>${main}</b><small>${sub}${M.short ? ` · <em>thiếu ${M.short} buổi</em>` : ''}</small></span><span class="sch-go">Lịch dạy</span><span class="chev">${I.chev}</span></button>${attBtn}</div>`;
