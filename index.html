@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="kp-build" content="3882eafa842d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-//+p4x/rO/tRlZKDgDrDmZo05f1SqIPoTaP3CPA5L0I=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-/Vu8jh6qcBVXuR6oH2pDMIRJxvo9i04weAR/o49VR24='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="kp-build" content="6438e6b28470">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-//+p4x/rO/tRlZKDgDrDmZo05f1SqIPoTaP3CPA5L0I=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-lxLSrI/kAc02WDHXkAlIQszTjYrIjBM7jx4bcx9ZVYI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,8 +17,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="dns-prefetch" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script>window.KP_API = "https://script.google.com/macros/s/AKfycbznMUtwucns3XhMAsjmZA__QfEyspcCEcSObDsKjeLlCIU0Rny49dMDHoGvB1xuw-J1/exec";</script>
 <title>CLB VÕ THUẬT TAEKWONDO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -119,12 +119,27 @@ button,label,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-acti
 @keyframes blink{50%{opacity:.25}}
 
 /* ---------- Màn chờ: Thái cực xoay ---------- */
-.splash{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 80% at 50% 30%,var(--hero-a),var(--hero-b));display:grid;place-items:center;transition:opacity .45s}
+/* Màn mở app: giống ngay khung app (đầu trang + khung xám chờ), không còn màn đỏ toàn màn hình */
+.splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;transition:opacity .18s ease}
 .splash.out{opacity:0;pointer-events:none}
-.splash-in{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;padding:0 24px;max-width:420px}
-.splash-brand{display:flex;align-items:center;gap:10px}
-.splash-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(240,205,127,.85);background:#8a0000}
-.splash-in b{font-family:var(--f-display);font-size:23px;letter-spacing:.16em;font-weight:600}
+.sp-top{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(var(--sat) + 14px) 16px 14px;background:linear-gradient(180deg,var(--bar),var(--bar-2));color:#fff}
+.sp-top b{font-family:var(--f-display);font-size:16px;letter-spacing:.12em;font-weight:600;white-space:nowrap}
+.splash-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(240,205,127,.85);background:#8a0000;display:block}
+.sp-bar{position:absolute;left:0;right:0;bottom:0;height:3px;overflow:hidden;background:rgba(255,255,255,.12)}
+.sp-bar::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,#f0cd7f,transparent);animation:spbar 1.1s ease-in-out infinite}
+@keyframes spbar{0%{left:-40%}100%{left:100%}}
+.sp-body{flex:1;width:100%;max-width:720px;margin:0 auto;padding:14px 14px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.sp-body .sk{border-radius:18px;background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);background-size:200% 100%;animation:sh 1.1s linear infinite;border:1px solid var(--line)}
+.sp-msg{animation:spIn .25s ease .7s both}@keyframes spIn{from{opacity:0}to{opacity:1}}
+.sp-hero{height:168px;border-radius:22px!important}
+.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp-two .sk{height:64px}
+.sp-card{height:118px}.sp-line{height:58px;border-radius:14px!important}
+.sp-msg{position:absolute;left:50%;top:calc(var(--sat) + 86px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(92vw,420px);text-align:center;z-index:1}
+.sp-msg #splashMsg{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.sp-msg #splashMsg:empty{display:none}
+.sp-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 14px calc(10px + var(--sab,0px));border-top:1px solid var(--line);background:var(--surface)}
+.sp-nav i{height:30px;border-radius:10px;background:var(--surface-2)}
+@media (min-width:900px){.sp-nav{display:none}}
 .tg-big{width:min(190px,52vw);height:auto;overflow:visible;margin-bottom:4px}
 .tg-core{transform-box:fill-box;transform-origin:center;animation:tgspin 2s cubic-bezier(.7,0,.3,1) infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .tg-halo{transform-box:fill-box;transform-origin:center;animation:rot 9s linear infinite reverse}
@@ -135,7 +150,7 @@ button,label,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-acti
 @keyframes tgpulse{0%{opacity:.55;transform:scale(.92)}100%{opacity:0;transform:scale(1.32)}}
 @keyframes trilit{0%,100%{opacity:.22}18%{opacity:1;filter:drop-shadow(0 0 6px rgba(240,205,127,.9))}45%{opacity:.35}}
 .tgs{flex:none;display:inline-block;vertical-align:middle;animation:rot .9s cubic-bezier(.6,0,.4,1) infinite;border-radius:50%}
-.splash-hint{font-size:12.5px;color:rgba(255,255,255,.75);min-height:18px;max-width:300px;line-height:1.45}
+.splash-hint{font-size:12.5px;color:var(--ink-3);max-width:300px;line-height:1.45}.splash-hint:empty{display:none}
 .loading-txt{font-family:var(--f-display);letter-spacing:.24em;font-size:13px;color:var(--gold-on-bar)}
 .loading-txt::after{content:"";display:inline-block;width:1.4em;text-align:left;animation:dots 1.2s steps(4) infinite}
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
@@ -1146,6 +1161,7 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 @media (prefers-reduced-motion:reduce){.chibi.live *{animation:none!important}}
 /* nút làm mới: vừa nhận dữ liệu mới từ máy khác */
 #refreshBtn{position:relative}
+#refreshBtn.sync svg{animation:rot .9s linear infinite}
 #refreshBtn.got::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px var(--bar);animation:gotDot 2.6s ease forwards}
 @keyframes gotDot{0%{transform:scale(0)}12%{transform:scale(1.3)}22%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
 /* danh sách dài: chỉ vẽ những dòng đang thấy trên màn hình (mượt hơn khi có trên 100 bé) */
@@ -1224,19 +1240,16 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 
 <div class="prog" id="prog" aria-hidden="true"><i></i></div>
 
-<div class="splash" id="splash" role="status" aria-label="Đang tải dữ liệu">
-  <div class="splash-in">
-    <svg class="tg-big" viewBox="0 0 200 200" aria-hidden="true">
-      <circle class="tg-halo" cx="100" cy="100" r="66" fill="none" stroke="#f0cd7f" stroke-width="1.4" stroke-dasharray="2 6" opacity=".7"/>
-      <circle class="tg-pulse" cx="100" cy="100" r="52" fill="none" stroke="#f0cd7f" stroke-width="2"/>
-      <g class="tg-tri"><g transform="rotate(-45 100 100) translate(100 0)"><rect x="-16" y="12" width="32" height="4.8" rx="1.2"/><rect x="-16" y="20" width="32" height="4.8" rx="1.2"/><rect x="-16" y="28" width="32" height="4.8" rx="1.2"/></g><g transform="rotate(45 100 100) translate(100 0)"><rect x="-16" y="12" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="12" width="13.5" height="4.8" rx="1.2"/><rect x="-16" y="20" width="32" height="4.8" rx="1.2"/><rect x="-16" y="28" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="28" width="13.5" height="4.8" rx="1.2"/></g><g transform="rotate(135 100 100) translate(100 0)"><rect x="-16" y="12" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="12" width="13.5" height="4.8" rx="1.2"/><rect x="-16" y="20" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="20" width="13.5" height="4.8" rx="1.2"/><rect x="-16" y="28" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="28" width="13.5" height="4.8" rx="1.2"/></g><g transform="rotate(-135 100 100) translate(100 0)"><rect x="-16" y="12" width="32" height="4.8" rx="1.2"/><rect x="-16" y="20" width="13.5" height="4.8" rx="1.2"/><rect x="2.5" y="20" width="13.5" height="4.8" rx="1.2"/><rect x="-16" y="28" width="32" height="4.8" rx="1.2"/></g></g>
-      <g class="tg-core"><use href="#tgSym" x="54" y="54" width="92" height="92"/></g>
-    </svg>
-    <div class="splash-brand"><span id="splashLogo"><svg class="splash-logo" viewBox="0 0 64 64"><use href="#kpEmblem"/></svg></span><b>CLB VÕ THUẬT TAEKWONDO</b></div>
-    <span class="loading-txt" id="splashMsg">ĐANG TẢI DỮ LIỆU</span>
-    <span class="splash-hint" id="splashHint"></span>
-    <span class="ver">ĐAM MÊ &amp; KỶ LUẬT</span>
+<div class="splash" id="splash" role="status" aria-label="Đang mở app">
+  <div class="sp-top"><span id="splashLogo"><svg class="splash-logo" viewBox="0 0 64 64"><use href="#kpEmblem"/></svg></span><b>CLB VÕ THUẬT TAEKWONDO</b><i class="sp-bar"></i></div>
+  <div class="sp-body" aria-hidden="true">
+    <div class="sk sp-hero"></div>
+    <div class="sp-two"><div class="sk"></div><div class="sk"></div></div>
+    <div class="sk sp-card"></div>
+    <div class="sk sp-line"></div><div class="sk sp-line"></div><div class="sk sp-line"></div><div class="sk sp-line"></div>
   </div>
+  <div class="sp-msg"><span id="splashMsg">Đang mở app</span><span class="splash-hint" id="splashHint"></span></div>
+  <div class="sp-nav" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="net" id="net" role="status" aria-live="polite" hidden></div>
 <textarea id="bootData" hidden aria-hidden="true"></textarea>
@@ -1762,7 +1775,7 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.8.9';
+const VERSION = '1.9.0';
 const UNDO_MS = 30000;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
@@ -2030,12 +2043,51 @@ function applyBoot(d){
 const haveMap = () => (S.user && S.ver ? Object.assign({}, S.ver) : {});
 /* Bộ nhớ đệm trên máy: mở app hiện ngay dữ liệu lần trước (kể cả khi mất mạng) */
 const cacheKey = () => 'kp_cache_' + (S.user ? S.user.username : '');
-function saveCache(){
+/* ---------- Dữ liệu lưu trên máy: IndexedDB (rộng chỗ, ghi nền không làm đứng màn hình), dự phòng localStorage ----------
+   Bản cũ lưu trong localStorage (giới hạn ~5 MB, mỗi lần lưu phải chuyển cả khối dữ liệu thành chữ → giật). */
+const IDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    try { const r = indexedDB.open('kp-app', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked')); }
+    catch(e){ rej(e); }
+  }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode), q = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error);
+  }));
+  /* Một số máy iPhone đôi khi treo IndexedDB lúc mở: quá 1,2 giây thì dùng localStorage */
+  const race = (p, v) => Promise.race([p, new Promise(r => setTimeout(() => r(v), 1200))]);
+  return {
+    get: k => race(tx('readonly', st => st.get(k)).catch(() => undefined), undefined),
+    set: (k, v) => race(tx('readwrite', st => st.put(v, k)).then(() => true, () => false), false),
+    del: k => tx('readwrite', st => st.delete(k)).catch(() => {}),
+    delPrefix: pre => tx('readwrite', st => { const q = st.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (String(c.key).indexOf(pre) === 0) c.delete(); c.continue(); }; return null; }).catch(() => {})
+  };
+})();
+async function loadCache(user){
+  if (!user) return null;
+  const k = 'kp_cache_' + user;
+  let c = await IDB.get(k);
+  if (c && c.user) return c;
+  try { c = JSON.parse(LS.get(k) || 'null'); } catch(e){ c = null; }
+  return c && c.user ? c : null;
+}
+let cacheT = 0;
+function saveCache(now){
   if (!S.user || !LS.get('kp_token')) return;
+  clearTimeout(cacheT);
+  if (!now) { cacheT = setTimeout(() => saveCache(true), 500); return; }
   const snap = {user:S.user, cfg:S.cfg, today:S.today, students:S.students, events:S.events.filter(e => !String(e.id).startsWith('tmp_')),
     payments:S.payments.filter(p => !p._tmp), payFrom:S.payFrom, oldOwed:S.oldOwed, locks:S.locks, logs:S.logs.slice(0, 80), reminders:S.reminders, accounts:S.accounts, exams:S.exams, cands:S.cands, exps:S.exps, belts:S.belts, excut:S.excut, att:S.att, sched:S.sched, notices:S.notices, jobs:S.jobs, v:S.ver || {}, at:Date.now()};
-  if (!LS.set(cacheKey(), JSON.stringify(snap))) { LS.del(cacheKey()); snap.logs = []; snap.reminders = []; if (!LS.set(cacheKey(), JSON.stringify(snap))) LS.del(cacheKey()); }
+  const key = cacheKey();
+  IDB.set(key, snap).then(ok => {
+    if (ok) { if (LS.get(key) != null) LS.del(key); return; }
+    if (!LS.set(key, JSON.stringify(snap))) { LS.del(key); snap.logs = []; snap.reminders = []; if (!LS.set(key, JSON.stringify(snap))) LS.del(key); }
+  });
 }
+/* Rời app / chuyển app khác: ghi ngay phần dữ liệu đang chờ lưu */
+addEventListener('pagehide', () => { if (cacheT) saveCache(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && cacheT) saveCache(true); });
 
 /* ---------- Thu tiền khi mất sóng ----------
    Khoản thu ghi lúc không có mạng được lưu trên máy (hàng chờ) và hiện ngay trên app.
@@ -2269,7 +2321,7 @@ function veil(msg, hint){
            setTimeout(() => veilMsg(null, 'Vẫn đang kết nối. Nếu sóng yếu, thử bật Wi-Fi hoặc 4G mạnh hơn.'), 16000)];
 }
 function veilMsg(msg, hint){
-  const m = $('#splashMsg'); if (msg != null) { m.className = 'loading-txt'; m.textContent = msg; }
+  const m = $('#splashMsg'); if (msg != null) { m.className = ''; m.textContent = msg ? msg.charAt(0) + msg.slice(1).toLowerCase() : ''; }
   if (hint !== undefined) $('#splashHint').textContent = hint || '';
 }
 /* Bản GitHub: lưu giao diện trên máy (mở tức thì, mở được cả khi mất mạng); có bản mới thì báo tải lại */
@@ -2294,7 +2346,7 @@ async function boot(){
   if (emb && emb.token && !emb.data && emb.user) {
     S.token = emb.token; S.urlKey = emb.device.key; S.dev = emb.device; toTop({type:'key', key:S.urlKey});
     LS.set('kp_token', emb.token); LS.set('kp_user', emb.user.username); LS.set('kp_dev', JSON.stringify(emb.device));
-    let cached = null; try { cached = JSON.parse(LS.get('kp_cache_' + emb.user.username) || 'null'); } catch(e){}
+    const cached = await loadCache(emb.user.username);
     if (cached && cached.user) { await enterApp(cached, false, true); refresh(true); return; }
     try { veilMsg('ĐANG TẢI DỮ LIỆU'); const d = await call('bootstrap', {}, false, {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`)}); await enterApp(d); S.lastSync = Date.now(); return; }
     catch(e){ S.token = null; LS.del('kp_token'); note = e.message; }
@@ -2309,8 +2361,7 @@ async function boot(){
   const saved = LS.get('kp_token');
   if (saved) {
     S.token = saved;
-    let cached = null;
-    try { cached = JSON.parse(LS.get('kp_cache_' + (LS.get('kp_user') || '')) || 'null'); } catch(e){}
+    const cached = await loadCache(LS.get('kp_user') || '');
     if (cached && cached.user) { await enterApp(cached, false, true); refresh(true); return; }
     try { veilMsg('ĐANG TẢI DỮ LIỆU'); const d = await call('bootstrap', {}, false, {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`)}); await enterApp(d); return; }
     catch(e){ if (e.net && WEB) { veilMsg(null, ''); } S.token = null; LS.del('kp_token'); }
@@ -2324,12 +2375,11 @@ async function boot(){
       await enterApp(r.data); return;
     } catch(e){ note = e.net ? 'Không kết nối được máy chủ. Kiểm tra mạng rồi đăng nhập.' : e.message; rememberDev(null); }
   }
-  await wait(REDUCE ? 0 : 300);
   showLogin(note);
 }
 function hideSplash(){
   clearTimeout(window.KP_GUARD); veilT.forEach(clearTimeout); veilT = [];
-  const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => { if (sp.classList.contains('out')) sp.hidden = true; }, 460);
+  const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => { if (sp.classList.contains('out')) sp.hidden = true; }, 200);
 }
 function showLogin(msg){
   $('#appView').hidden = true;
@@ -2390,7 +2440,7 @@ async function enterApp(d, fromLogin, fromCache){
   applyBoot(d);
   if (!fromCache) verGuard(d.version);
   if (fromCache) { const n = new Date(); S.today = {y:n.getFullYear(), m:n.getMonth() + 1, d:n.getDate()}; }
-  reindex(); saveCache();
+  reindex(); if (!fromCache) saveCache();
   setTimeout(outboxFlush, 1500); setTimeout(atqFlush, 2200);
   /* Chữ ký chủ nhiệm (in trên thông báo) chỉ tải sau khi đăng nhập */
   if (!S.brand.sign) setTimeout(() => call('brandFull', {}, true, {tries:2}).then(b => { if (b && (b.logo || b.sign)) setBrand(b); }).catch(() => {}), 2500);
@@ -2405,7 +2455,7 @@ async function enterApp(d, fromLogin, fromCache){
 }
 function logout(expired, msg){
   if (!expired && S.token && S.dev) call('logout', {id:S.dev.id}, true, {tries:1}).catch(() => {});
-  if (S.user) LS.del(cacheKey());
+  if (S.user) { LS.del(cacheKey()); IDB.del(cacheKey()); }
   /* Chữ ký chủ nhiệm không để lại trên máy sau khi đăng xuất */
   if (S.brand && S.brand.sign) { S.brand.sign = ''; if (S.brand.logo) LS.set('kp_brand3', JSON.stringify(S.brand)); }
   S.token = null; LS.del('kp_token'); closeSheet(true);
@@ -2417,6 +2467,7 @@ function logout(expired, msg){
 function kicked(msg){
   if (!S.token && !S.user) return;
   try { Object.keys(localStorage).filter(k => k.indexOf('kp_cache_') === 0).forEach(k => LS.del(k)); } catch(e){}
+  IDB.delPrefix('kp_cache_');
   rememberDev(null); setUrlKey('');
   logout(true, msg || 'Tài khoản của bạn vừa đăng nhập trên một máy khác, nên máy này đã tự đăng xuất.');
 }
@@ -2434,7 +2485,15 @@ function frameGuard(){
   document.body.innerHTML = `<div style="font-family:system-ui,Arial;max-width:420px;margin:18vh auto;padding:20px;text-align:center;color:#3a0507"><b style="font-size:18px">CLB VÕ THUẬT TAEKWONDO</b><p style="line-height:1.6">Trang này đang mở app của CLB mà chưa được phép.${allow ? '' : ' Cần dán link trang ngoài vào dòng <b>LINK_TRANG_CHINH</b> trong tab CAU_HINH của file Sheets.'}</p><p style="font-size:13px;color:#777">${esc(top)}</p></div>`;
   return false;
 }
+let REF = null;
 async function refresh(silent){
+  /* Không gọi chồng: đang tải dở thì chờ lượt đang chạy */
+  if (REF) { if (!silent) toast('Đang tải dữ liệu mới…'); return REF; }
+  const rb = $('#refreshBtn'); if (rb) rb.classList.add('sync');
+  REF = refreshRun(silent).finally(() => { REF = null; if (rb) rb.classList.remove('sync'); });
+  return REF;
+}
+async function refreshRun(silent){
   try {
     await outboxFlush();
     const d = await call('bootstrap', {have:haveMap()}, silent);
