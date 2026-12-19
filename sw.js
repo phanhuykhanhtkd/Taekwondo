@@ -1,8 +1,8 @@
 /* CLB Taekwondo – lưu giao diện app trên máy để mở tức thì (kể cả khi mất mạng).
    Dữ liệu học phí KHÔNG đi qua đây: app gọi thẳng máy chủ Google (script.google.com), không lưu ở bộ nhớ này.
-   Phiên bản: 1.9.0-c9a8f1e7 (đổi phiên bản là máy tự tải giao diện mới) */
-var VER = '1.9.0-c9a8f1e7', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
-var SHELL = ['./', './index.html', './tra-cuu.html', './manifest.json', './icon-192.png', './icon-512.png'];
+   Phiên bản: 1.9.1-6cb993d7 (đổi phiên bản là máy tự tải giao diện mới) */
+var VER = '1.9.1-6cb993d7', CACHE = 'kp-app-' + VER, FONTS = 'kp-fonts';
+var SHELL = ['./index.html', './tra-cuu.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
@@ -23,8 +23,9 @@ function shellKey(url) {
 /* Mã bản dựng ghi trong trang (<meta name="kp-build">). Chỉ báo "Đã có bản cập nhật" khi mã này đổi:
    không dựa vào ETag vì GitHub Pages phát trang từ nhiều máy chủ, ETag có thể khác nhau dù nội dung y hệt. */
 function buildOf(text) { var m = /<meta name="kp-build" content="([^"]+)"/.exec(text || ''); return m ? m[1] : ''; }
-function notifyUpdate() {
-  self.clients.matchAll({ type: 'window' }).then(function (list) { list.forEach(function (c) { c.postMessage({ type: 'kp-update' }); }); });
+/* Chỉ báo cho cửa sổ đang mở đúng trang vừa đổi: app của thư ký và trang tra cứu của phụ huynh là hai trang riêng */
+function notifyUpdate(key) {
+  return self.clients.matchAll({ type: 'window' }).then(function (list) { list.forEach(function (c) { if (shellKey(c.url) === key) c.postMessage({ type: 'kp-update' }); }); });
 }
 
 self.addEventListener('fetch', function (e) {
@@ -53,7 +54,7 @@ self.addEventListener('fetch', function (e) {
           if (oldText) {
             return Promise.all([oldText, res.clone().text(), keep]).then(function (t) {
               var a = buildOf(t[0]), b = buildOf(t[1]);
-              if (a && b && a !== b) notifyUpdate();
+              if (a && b && a !== b) return notifyUpdate(key).then(function () { return res; });
               return res;
             }, function () { return res; });
           }

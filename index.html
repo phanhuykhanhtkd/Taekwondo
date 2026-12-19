@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="kp-build" content="6438e6b28470">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-//+p4x/rO/tRlZKDgDrDmZo05f1SqIPoTaP3CPA5L0I=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-lxLSrI/kAc02WDHXkAlIQszTjYrIjBM7jx4bcx9ZVYI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="kp-build" content="7ec31597fbbd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ICH/r85d9yDEVxQb4i9GQiHdd3LvyIEGmmrFz1ROP6Q=' 'sha256-1nXFWYpDGb7RDtdcW00FPcJaBCyCvNs4HE3306bBqbY=' 'sha256-UXwGcT9OCp72l5ZYxcYsEQ81K4dGdrRP4hs27Bqrqlo=' 'sha256-wFP8S1tBe3OUQnW6wttp2VVW6Qyg+PmuHcmNfp71UJE=' 'sha256-zaZVVk6TAOoWOFumzJ9E7WPgIsXQeSVNG1csjD5Lse0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -548,7 +548,10 @@ details.more .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:14px
 .strip button{border:0;border-radius:11px;height:50px;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:#1d1416;padding:0;transition:transform .15s cubic-bezier(.34,1.56,.64,1),filter .15s}
 .strip button:active{transform:scale(.94)}
 .strip .paid{background:var(--paid-cell)}.strip .paidOther,.strip .partial{background:var(--part-cell)}.strip .new{background:var(--new-cell);color:#fff}
-.strip .free{background:var(--free-cell);color:#fff}.strip .off{background:var(--off-cell)}.strip .due{background:var(--due-cell)}.strip .pre,.strip .fut{background:var(--surface-2);color:var(--ink-3)}
+.strip .free{background:var(--free-cell);color:#fff}.strip .off{background:var(--off-cell)}.strip .due{background:var(--due-cell)}.strip .pkg{background:var(--pkg-cell);color:#fff}.strip .khoa{box-shadow:inset 0 -3px 0 var(--gold)}
+:root[data-theme="dark"] .strip button{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .strip button{color:#fff}}
+:root .strip button.pre,:root .strip button.fut,:root[data-theme] .strip button.pre,:root[data-theme] .strip button.fut{background:var(--surface-2);color:var(--ink-3)}
 .timeline{display:flex;flex-direction:column;font-size:13.5px}
 .timeline div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
 .timeline div:first-child{border-top:0}
@@ -708,7 +711,8 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .cdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ink-3)}
 .cdot.ok{background:#2fae64}.cdot.free{background:#20b2aa}.cdot.new{background:var(--gold)}.cdot.off{background:#8a8a8a}.cdot.warn{background:#e0533d}
 .chip[aria-pressed="true"] .cdot{box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent)}
-.vsres{padding:0 4px}
+.vsres{padding:0 4px}.vsres[hidden]{display:none}
+.netbtn{border:0;background:none;color:inherit;font:inherit;display:flex;gap:8px;align-items:center;justify-content:center;width:100%;height:100%;padding:0 10px;text-decoration:underline;text-underline-offset:2px}.netbtn svg{width:15px;height:15px;flex:none}
 .beltsum{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer}
 .beltsum .flabel{margin:0}
 .bl-tog{display:inline-flex;align-items:center;gap:4px;color:var(--brand);font-weight:700;flex:none}
@@ -741,7 +745,7 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .pfsub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;font-size:13px;color:#ffe9c4;align-items:center}
 .pfsub .tag{background:rgba(255,255,255,.16);color:#fff}
 .pfst{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px}
-.pfacts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:-14px 0 4px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:11px 6px;box-shadow:0 8px 24px rgba(60,10,12,.1)}
+.pfacts{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:-14px 0 4px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:11px 6px;box-shadow:0 8px 24px rgba(60,10,12,.1)}
 .pfa{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:none;padding:4px 2px;border-radius:14px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .18s ease}
 .pfa:hover:not([disabled]){background:var(--surface-2);transform:translateY(-2px)}
 .pfa:active:not([disabled]){transform:scale(.93)}
@@ -975,8 +979,8 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 /* Danh sách thi theo cấp */
 .exsum{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .exsum>div{background:var(--surface);padding:9px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0}
-.exsum small{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.05em;white-space:nowrap}
-.exsum b{font-family:var(--f-display);font-size:20px;line-height:1.15}
+.exsum small{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.exsum b{font-family:var(--f-display);font-size:clamp(15px,4.6vw,20px);line-height:1.15;max-width:100%;overflow-wrap:anywhere}
 .exsum span{font-size:11px;color:var(--ink-3)}
 .exsum .over b,.exsum .over span{color:var(--late-ink)}
 .exsearch{margin:0}
@@ -1019,7 +1023,7 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 .collap:not(.open) .xtra{display:none}
 .morebtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--brand);font-weight:700;font-size:14px;padding:12px;transition:background .15s}
 .morebtn:hover{background:var(--surface-2)}
-.card.pad .morebtn{margin:8px -16px -14px;width:calc(100% + 32px)}
+.card.pad .morebtn{margin:8px -14px -14px;width:calc(100% + 28px)}
 .morebtn svg{transform:rotate(90deg);transition:transform .2s}
 .collap.open .morebtn svg{transform:rotate(-90deg)}
 .collap:not(.open) .morebtn .m2,.collap.open .morebtn .m1{display:none}
@@ -1054,7 +1058,7 @@ html.netbar .top{padding-top:38px}html.netbar .login{padding-top:calc(68px + var
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* ---------- 1.7.0: Gói ưu đãi, đóng khoá, nhóm trong Bảng năm ---------- */
+/* ---------- 1.7.0: Gói ưu đãi, đóng khóa, nhóm trong Bảng năm ---------- */
 .yr td.c.pkg button{background:var(--pkg-cell);color:#fff}
 .yr td.c.khoa button{box-shadow:inset 0 -3px 0 var(--gold)}
 .pill.pkg{background:var(--pkg-bg);color:var(--pkg-ink)}
@@ -1517,12 +1521,12 @@ var KP = (function () {
     var sd = sd0 || { y: y, m: m, d: from };
     var o = { place: c.place || 'Kiên Lương', y: y, m: m, fee: Number(c.fee) || DEF_FEE, signDate: sd,
       from: { y: y, m: m, d: from }, to: { y: y, m: m, d: to }, days: to - from + 1,
-      bank: c.bank || {}, signer: c.signer || 'Phan Huy Khánh', sign: c.sign || '', exam: null };
+      bank: c.bank || {}, signer: c.signer || 'Phan Huy Khánh', sign: /^data:image[/](png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(String(c.sign || '')) ? String(c.sign) : '', exam: null };
     if (c.exam) {
       var e = c.exam, p = isoParts(e.ngay);
       if (p) {
         var dl = isoParts(e.han_dk);
-        if (!dl) { var t = new Date(p.y, p.m - 1, p.d - 8); dl = { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
+        if (!dl) { var t = new Date(p.y, p.m - 1, p.d - (c.examDays != null && Number(c.examDays) >= 0 ? Number(c.examDays) : 10)); dl = { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
         var q = quarterOf(p.m);
         o.exam = { date: p, weekday: WEEKDAY[new Date(p.y, p.m - 1, p.d).getDay()], time: hourText(e.gio), place: String(e.dia_diem || '').trim(),
           fee: Number(e.le_phi) || 0, deadline: dl, q: q, roman: ROMAN[q - 1], year: p.y };
@@ -1530,7 +1534,7 @@ var KP = (function () {
     }
     var ex = o.exam;
     o.subject = 'V/v Thu học phí tháng ' + m + (ex ? (ex.year !== y ? ' năm ' + y : '') + ' và Kỳ thi thăng cấp đai quý ' + ex.roman + ' năm ' + ex.year : ' năm ' + y);
-    o.fileName = 'Thong bao hoc phi T' + m + '-' + y + (ex ? ' va thi thang cap quy ' + ex.q : '');
+    o.fileName = 'Thong bao hoc phi T' + m + '-' + y + (ex ? ' va thi thang cap quy ' + ex.roman : '');
     return o;
   }
   var NOTICE_CSS =
@@ -1552,20 +1556,20 @@ var KP = (function () {
     '.ntp.cmp{font-size:12.3pt;line-height:1.24;padding:11mm 14mm 8mm 22mm}.ntp.cmp .dt{margin:10px 0 8px}.ntp.cmp .kg{margin:8px 0 6px 28mm}.ntp.cmp .gap{margin-top:7px}.ntp.cmp .ln{margin-top:4px}.ntp.cmp .tr{margin-top:8px}.ntp.cmp .sg{margin-top:4px}.ntp.cmp .sg .r2{margin-top:4px}.ntp.cmp .sg .im{height:22mm}.ntp.cmp .sg .im img{max-height:22mm}';
   function noticeBody(o) {
     var ex = o.exam, n = 0, b = o.bank || {};
-    var feeWords = docSo(o.fee).replace('ngàn', 'nghìn');
+    var feeWords = docSo(o.fee).replace(/ngàn/g, 'nghìn');
     var h = '<div class="qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><span class="mt">Độc Lập – Tự Do – Hạnh Phúc</span></div>' +
       '<div class="dt">' + esc(o.place) + ', ngày ' + pad(o.signDate.d) + ' tháng ' + o.signDate.m + ' năm ' + o.signDate.y + '</div>' +
       '<div class="tt">THÔNG BÁO<br>' + esc(o.subject) + '</div>' +
       '<div class="kg"><b>Kính gửi</b>: Phụ huynh và võ sinh</div>';
     h += '<div class="it"><span class="n">' + (++n) + '.</span><div class="c">Câu lạc bộ võ thuật Taekwondo xin thông báo đến quý phụ huynh và võ sinh tiền học phí tháng ' + o.m + ' năm ' + o.y + ' là <b>' + moneyDot(o.fee) + '</b> (' + esc(feeWords) + '/1 tháng)' +
       '<div class="dl"><span class="mk">-</span><div class="c"><b>Thời gian đóng học phí</b>: ' + o.days + ' ngày bắt đầu từ ' + dShort(o.from) + ' đến hết ngày ' + dShort(o.to) + '.</div></div>' +
-      '<div class="dl"><span class="mk">-</span><div class="c">Câu lạc bộ kính đề nghị phụ huynh/võ sinh hoàn thành học phí trước ngày ' + o.to.d + ' hàng tháng. Trường hợp phụ huynh/võ sinh chưa hoàn thành học phí quá thời gian CLB đề ra thì võ sinh sẽ tạm ngưng tập luyện cho đến khi hoàn tất nghĩa vụ học phí.</div></div></div></div>';
+      '<div class="dl"><span class="mk">-</span><div class="c">Câu lạc bộ kính đề nghị phụ huynh/võ sinh hoàn thành học phí chậm nhất hết ngày ' + o.to.d + ' hàng tháng. Trường hợp phụ huynh/võ sinh chưa hoàn thành học phí quá thời gian CLB đề ra thì võ sinh sẽ tạm ngưng tập luyện cho đến khi hoàn tất nghĩa vụ học phí.</div></div></div></div>';
     if (ex) {
       var t = ex.time;
-      h += '<div class="it gap"><span class="n">' + (++n) + '.</span><div class="c">Nhằm giúp võ sinh đánh giá lại quá trình rèn luyện trong thời gian qua. CLB tổ chức kỳ thi lên cấp định kỳ, đây không chỉ là một kỳ thi, mà là dịp để các em: Tự tin thể hiện kỹ thuật đã học, rèn bản lĩnh trước tập thể, ghi nhận sự tiến bộ của bản thân của các em. CLB xin nhấn mạnh, việc tham gia là hoàn toàn tự nguyện, dựa trên sự sẵn sàng của võ sinh và sự đồng thuận của phụ huynh. Tuy nhiên, với những võ sinh đã đủ thời gian và đạt yêu cầu chuyên môn. Ban huấn luyện khuyến khích nên tham gia để không bị gián đoạn lộ trình phát triển, nâng cao kỹ thuật chuyên môn. Câu lạc bộ thông báo đến quý phụ huynh, các bạn võ sinh kỳ thi thăng cấp đai quý ' + ex.q + ' năm ' + ex.year + ' cụ thể như sau:' +
+      h += '<div class="it gap"><span class="n">' + (++n) + '.</span><div class="c">Nhằm giúp võ sinh đánh giá lại quá trình rèn luyện trong thời gian qua. CLB tổ chức kỳ thi lên cấp định kỳ, đây không chỉ là một kỳ thi, mà là dịp để các em: Tự tin thể hiện kỹ thuật đã học, rèn bản lĩnh trước tập thể, ghi nhận sự tiến bộ của bản thân các em. CLB xin nhấn mạnh, việc tham gia là hoàn toàn tự nguyện, dựa trên sự sẵn sàng của võ sinh và sự đồng thuận của phụ huynh. Tuy nhiên, với những võ sinh đã đủ thời gian và đạt yêu cầu chuyên môn. Ban huấn luyện khuyến khích nên tham gia để không bị gián đoạn lộ trình phát triển, nâng cao kỹ thuật chuyên môn. Câu lạc bộ thông báo đến quý phụ huynh, các bạn võ sinh kỳ thi thăng cấp đai quý ' + ex.q + ' năm ' + ex.year + ' cụ thể như sau:' +
         '<div class="dl"><span class="mk">-</span><div class="c"><b>Thời gian thi:</b> ' + ex.weekday + ', ngày <b>' + dShort(ex.date) + '</b> vào lúc <b>' + t.h + '</b> giờ ' + (t.mi ? '<b>' + t.mi + '</b> phút ' : '') + t.buoi + '.</div></div>' +
         (ex.place ? '<div class="dl"><span class="mk">-</span><div class="c"><b>Địa điểm thi:</b> ' + esc(ex.place.replace(/\.+$/, '')) + '.</div></div>' : '') +
-        '<div class="dl"><span class="mk">-</span><div class="c"><b>Lệ phí thi:</b> ' + moneyDot(ex.fee) + ' (<b>' + esc(docSo(ex.fee)) + '</b>). Khoản lệ phí này được sử dụng để phục vụ công tác tổ chức kỳ thi (cơ sở vật chất, giám khảo, hồ sơ và các chi phí liên quan), nhằm đảm bảo kỳ thi diễn ra nghiêm túc, đúng quy định. Đặc biệt, CLB tặng miễn phí đai mới cho các võ sinh đạt kết quả và nước uống trong kỳ thi.</div></div>' +
+        '<div class="dl"><span class="mk">-</span><div class="c"><b>Lệ phí thi:</b> ' + moneyDot(ex.fee) + ' (<b>' + esc(docSo(ex.fee).replace(/ngàn/g, 'nghìn')) + '</b>). Khoản lệ phí này được sử dụng để phục vụ công tác tổ chức kỳ thi (cơ sở vật chất, giám khảo, hồ sơ và các chi phí liên quan), nhằm đảm bảo kỳ thi diễn ra nghiêm túc, đúng quy định. Đặc biệt, CLB tặng miễn phí đai mới cho các võ sinh đạt kết quả và nước uống trong kỳ thi.</div></div>' +
         '<div class="dl"><span class="mk">-</span><div class="c"><b>Hạn chót đăng ký và nộp lệ phí thi</b>: <b>' + dShort(ex.deadline) + '</b>. (Lưu ý, sau ngày này các võ sinh đăng ký mà không nộp lệ phí thi theo thời gian trên thì chờ đến kỳ thi thăng cấp đai tiếp theo)</div></div></div></div>';
     }
     h += '<div class="it' + (ex ? '' : ' gap') + '"><span class="n">' + (++n) + '.</span><div class="c">Phụ huynh/võ sinh có thể đóng học phí Tháng ' + o.m + (ex ? ' và Lệ phí thi' : '') + ' bằng hình thức Chuyển khoản hoặc đóng trực tiếp tại Câu lạc bộ.' +
@@ -1604,13 +1608,13 @@ var KP = (function () {
   }
 
   /* Nhóm võ sinh của bảng năm theo tình trạng tháng m/y:
-     đã đóng (mức cao → thấp) → đóng thiếu → chưa đóng → đóng khoá → gói ưu đãi → võ sinh mới → miễn → nghỉ → chưa nhập học */
+     đã đóng (mức cao → thấp) → đóng thiếu → chưa đóng → đóng khóa → gói ưu đãi → võ sinh mới → miễn → nghỉ → chưa nhập học */
   function gridGroups(idx, list, y, m, defFee) {
     var map = {};
     list.forEach(function (s) {
       var r = status(idx, s.ma, y, m, defFee), key, ord, label, cls;
       if (r.st === 'paid' && r.pkg) { key = 'pkg'; ord = 40; label = 'Đóng theo gói'; cls = 'pkg'; }
-      else if (r.st === 'paid' && r.khoa) { key = 'khoa'; ord = 35; label = 'Đóng khoá nhiều tháng'; cls = 'khoa'; }
+      else if (r.st === 'paid' && r.khoa) { key = 'khoa'; ord = 35; label = 'Đóng khóa nhiều tháng'; cls = 'khoa'; }
       else if (r.st === 'paid') { key = 'paid_' + r.paid; ord = 10 + (1 - Math.min(r.paid, 99e6) / 1e8); label = 'Đã đóng ' + moneyK(r.paid); cls = 'paid'; }
       else if (r.st === 'partial') { key = 'partial'; ord = 20; label = 'Đóng thiếu'; cls = 'partial'; }
       else if (r.st === 'due') { key = 'due'; ord = 25; label = 'Chưa đóng'; cls = 'due'; }
@@ -1775,8 +1779,9 @@ var KP = (function () {
    LƯU Ý: Google cắt mọi thứ sau hai dấu gạch chéo liền nhau trong mã,
    nên địa chỉ web phải viết dạng https:\/\/ và ghi chú chỉ dùng kiểu khối.
    ===================================================================== */
-const VERSION = '1.9.0';
+const VERSION = '1.9.1';
 const UNDO_MS = 30000;
+const MIN_PW = 10;
 const IS_GAS = !!(window.google && google.script && google.script.run);
 /* Bản đặt trên GitHub Pages: gọi thẳng máy chủ Google qua link /exec (biến KP_API do trang gốc đặt) */
 const API = !IS_GAS && /^https:[/][/]script[.]google[.]com[/]macros[/]s[/][\w-]+[/]exec$/.test(String(window.KP_API || '')) ? String(window.KP_API) : '';
@@ -1878,6 +1883,10 @@ const tgMini = (n = 16) => `<svg class="tgs" width="${n}" height="${n}" viewBox=
 const hvTag = (x, showNone) => x.ma_hoi_vien ? `<span class="tag hv num">${ic('medal', 11)}HV ${esc(x.ma_hoi_vien)}</span>` : (showNone ? '<span class="tag nohv">Chưa có mã HV</span>' : '');
 const clbCode = base => ((S.cfg.bases[base || S.base] || {}).clb || '').trim();
 const ZALO = 'https:\/\/zalo.me';
+/* Chỉ dựng link từ dữ liệu đúng dạng: nhóm Zalo, file trên Google Drive, số điện thoại toàn chữ số */
+const zaloUrl = u => /^https:[/][/]zalo[.]me[/][\w/.?=&%-]+$/.test(String(u || '')) ? String(u) : '';
+const gUrl = u => /^https:[/][/](drive|docs)[.]google[.]com[/]/.test(String(u || '')) ? String(u) : '';
+const telOf = p => { const d = String(p || '').replace(/\D/g, ''); return /^0\d{9}$/.test(d) ? d : ''; };
 const VIETQR = 'https:\/\/img.vietqr.io/image/';
 
 /* ---------- Kết nối máy chủ ---------- */
@@ -1899,16 +1908,22 @@ const SLOW_ACTIONS = new Set(['exportGrid', 'sendReminderEmails', 'makePdf', 'sa
 const NET = {retrying:0};
 function netBanner(){
   const el = $('#net'); if (!el) return;
-  const off = navigator.onLine === false, nq = (S.outbox || []).length;
-  el.hidden = !(off || NET.retrying > 0 || nq);
+  const off = navigator.onLine === false, all = S.outbox || [], nb = all.filter(obAsk).length, nq = all.filter(o => !obAsk(o) && !o.undo).length;
+  el.hidden = !(off || NET.retrying > 0 || nq || nb);
   document.documentElement.classList.toggle('netbar', !el.hidden);
-  if (!el.hidden) el.innerHTML = `${tgMini(18)}<span>${off ? 'Mất mạng · vẫn thu được' : NET.retrying > 0 ? 'Mạng chập chờn · đang thử lại…' : 'Đang gửi khoản thu lúc mất sóng…'}${nq ? ` · <b class="num">${nq}</b> khoản chờ gửi` : off ? ', có mạng tự gửi' : ''}</span>`;
+  if (el.hidden) return;
+  if (nb && S.user && !off) { el.innerHTML = `<button type="button" class="netbtn" data-act="outbox">${I.warn}<span><b class="num">${nb}</b> khoản thu chưa ghi được · bấm để xem lại</span></button>`; return; }
+  el.innerHTML = `${tgMini(18)}<span>${off ? 'Mất mạng · vẫn thu được' : NET.retrying > 0 ? 'Mạng chập chờn · đang thử lại…' : 'Đang gửi khoản thu đã lưu trên máy…'}${nq ? ` · <b class="num">${nq}</b> khoản chờ gửi` : off ? ', có mạng tự gửi' : ''}</span>`;
 }
 addEventListener('online', netBanner); addEventListener('offline', netBanner);
 function waitOnline(max){
   if (navigator.onLine !== false) return Promise.resolve();
   return new Promise(res => { const done = () => { clearTimeout(t); removeEventListener('online', done); setTimeout(res, 600); }; const t = setTimeout(done, max || 120000); addEventListener('online', done); });
 }
+/* Lỗi tạm thời (mạng, máy chủ bận, phiên hết hạn): thao tác CHƯA bị từ chối nên phải giữ lại để gửi tiếp, không được xóa.
+   Máy chủ bản cũ chưa gửi mã lỗi thì nhận biết theo câu báo. */
+const isTemp = e => !!e && (!!e.net || ['AUTH', 'KICKED', 'BUSY', 'SYS'].includes(e.code) || (!e.code && /Hệ thống đang bận|Lỗi hệ thống|Thao tác quá nhiều/.test(String(e.message || ''))));
+const isBusy = e => !!e && (e.code === 'BUSY' || (!e.code && /Hệ thống đang bận/.test(String(e.message || ''))));
 function callOnce(action, payload, token){
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -1932,10 +1947,7 @@ async function apiFetch(token, action, payload){
   const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({t:token, a:action, p:payload}), redirect:'follow', credentials:'omit', cache:'no-store'});
   const text = await r.text();
   try { return JSON.parse(text); }
-  catch(e){
-    if (/doPost/i.test(text)) return {ok:false, error:'Máy chủ chưa được cập nhật bản mới. Vui lòng thử lại sau.'};
-    throw new Error('bad');
-  }
+  catch(e){ throw new Error('bad'); } /* Google trả trang báo lỗi thay vì dữ liệu: coi như lỗi kết nối, giữ thao tác để gửi lại */
 }
 async function call(action, payload, quiet, opt){
   opt = opt || {};
@@ -1946,7 +1958,7 @@ async function call(action, payload, quiet, opt){
   if (!quiet) setBusy(1);
   try {
     for (let i = 0; ; i++) {
-      if (navigator.onLine === false) { if (opt.noWait) { const e0 = new Error('Đang mất mạng.'); e0.net = true; throw e0; } netBanner(); opt.onWait && opt.onWait(); await waitOnline(); }
+      if (navigator.onLine === false) { if (opt.noWait) { const e0 = new Error('Đang mất mạng.'); e0.net = true; e0.unsent = i === 0; throw e0; } netBanner(); opt.onWait && opt.onWait(); await waitOnline(); }
       try { return await callOnce(action, payload, token); }
       catch (e) {
         if (e.code === 'KICKED') { kicked(e.message); throw e; }
@@ -1954,12 +1966,13 @@ async function call(action, payload, quiet, opt){
           /* Phiên hết hạn nhưng máy đã được ghi nhớ: tự lấy phiên mới, người dùng không phải làm gì */
           if (!reauth && S.dev && S.dev.key) {
             reauth = true;
-            try { const r = await callOnce('resume', {key:S.dev.key}, null); S.token = token = r.token; if (LS.get('kp_token')) LS.set('kp_token', r.token); i--; continue; } catch(_){}
+            try { const r = await callOnce('resume', {key:S.dev.key}, null); S.token = token = r.token; if (LS.get('kp_token')) LS.set('kp_token', r.token); i--; continue; }
+            catch(e2){ if (e2.code === 'KICKED') { kicked(e2.message); throw e2; } if (isTemp(e2)) throw e2; } /* chưa hỏi được máy chủ: giữ ghi nhớ, không đăng xuất */
           }
           logout(true); throw e;
         }
-        if (!e.net || i >= tries - 1 || (opt.noWait && navigator.onLine === false)) throw e;
-        if (!retried) { retried = true; NET.retrying++; netBanner(); }
+        if (!(e.net || isBusy(e)) || i >= tries - 1 || (opt.noWait && navigator.onLine === false)) throw e;
+        if (!retried && e.net) { retried = true; NET.retrying++; netBanner(); }
         opt.onRetry && opt.onRetry(i + 1);
         await wait(gaps[i] || 6000);
       }
@@ -2093,46 +2106,109 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
    Khoản thu ghi lúc không có mạng được lưu trên máy (hàng chờ) và hiện ngay trên app.
    Có mạng lại là tự gửi lên máy chủ theo thứ tự; mỗi khoản có mã riêng (cid) nên gửi lại bao nhiêu lần cũng không ghi trùng. */
 const obKey = () => 'kp_outbox_' + (S.user ? S.user.username : LS.get('kp_user') || '');
-function outboxLoad(){ try { S.outbox = JSON.parse(LS.get(obKey()) || '[]') || []; } catch(e){ S.outbox = []; } }
-function outboxSave(){ if (S.outbox.length) LS.set(obKey(), JSON.stringify(S.outbox)); else LS.del(obKey()); netBanner(); }
-/* Hiện lại các khoản đang chờ gửi trên dữ liệu vừa tải */
+/* Mỗi khoản: {cid, payload, rows, evs, tmpNo, at, name, total, sent?, undo?, err?, ask?}
+   sent: đã từng gửi đi nhưng chưa rõ kết quả · undo: người dùng đã hoàn tác, chờ hủy trên máy chủ
+   err: máy chủ từ chối · ask: tháng đã ghi nhận đủ, chờ người dùng quyết định. Khoản err/ask KHÔNG bao giờ tự mất. */
+const obAsk = o => !!(o && (o.err || o.ask) && !o.undo);
+const OB_MEM = {}; /* dự phòng khi máy hết chỗ lưu: giữ trong bộ nhớ app */
+function obRead(key){ if (OB_MEM[key]) return OB_MEM[key]; try { const v = JSON.parse(LS.get(key) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function obWrite(key, list){
+  let ok = true; delete OB_MEM[key];
+  if (!list.length) LS.del(key);
+  else {
+    const t = JSON.stringify(list); ok = LS.set(key, t);
+    /* Hết chỗ: bỏ bớt ảnh logo và dữ liệu đệm (tải lại được) để nhường chỗ cho khoản thu */
+    if (!ok) { try { Object.keys(localStorage).filter(k => k.indexOf('kp_cache_') === 0 || k === 'kp_brand3').forEach(k => LS.del(k)); } catch(e){} ok = LS.set(key, t); }
+    if (!ok) OB_MEM[key] = list;
+  }
+  if (key === obKey()) { S.outbox = list; netBanner(); }
+  return ok;
+}
+function obPatch(key, cid, patch){ obWrite(key, obRead(key).map(o => o.cid === cid ? Object.assign({}, o, patch) : o)); }
+function obRemove(key, cid){ obWrite(key, obRead(key).filter(o => o.cid !== cid)); }
+function outboxLoad(){ S.outbox = obRead(obKey()); }
+/* Hiện lại các khoản đang chờ gửi trên dữ liệu vừa tải (khoản cần xem lại hoặc đã hoàn tác thì không tính vào bảng) */
 function outboxApply(){
   if (!S.user) return;
   outboxLoad();
-  S.outbox.forEach(it => {
+  S.outbox.filter(it => !obAsk(it) && !it.undo).forEach(it => {
     if (!S.payments.some(p => p.so_bien_nhan === it.tmpNo)) S.payments.push(...it.rows.map(r => Object.assign({}, r)));
     (it.evs || []).forEach(e => { if (!S.events.some(x => x.id === e.id)) S.events.push(Object.assign({}, e)); });
   });
+  netBanner();
 }
-let OB_BUSY = false;
+let OB_BUSY = false, OB_NOW = '';
+const OB_DONE = {}; /* cid → kết quả đã ghi trên máy chủ, để nút Hoàn tác dùng đúng biên nhận */
+/* Gửi từng khoản theo mã riêng (cid). Sau mỗi lần chờ máy chủ đều đọc lại hàng chờ, vì người dùng có thể vừa hoàn tác hoặc thu thêm */
 async function outboxFlush(){
   if (OB_BUSY || !S.user || !S.token || navigator.onLine === false) return;
-  outboxLoad(); if (!S.outbox.length) return;
-  OB_BUSY = true; let sent = 0;
+  const key = obKey(), tried = new Set(), mine = () => !!S.user && obKey() === key;
+  outboxLoad(); if (!S.outbox.some(o => !obAsk(o))) return;
+  OB_BUSY = true; let sent = 0, undone = 0;
+  const stop = e => e.net || e.code === 'AUTH' || e.code === 'KICKED';
   try {
-    while (S.outbox.length) {
-      const it = S.outbox[0];
-      let d;
+    while (mine()) {
+      const it = obRead(key).find(o => !obAsk(o) && !tried.has(o.cid)); if (!it) break;
+      tried.add(it.cid); OB_NOW = it.cid;
+      let d = null, err = null;
       try { d = await call('savePayment', Object.assign({}, it.payload, {cid:it.cid, offline:it.at}), true, {tries:2, noWait:true}); }
-      catch(e){
-        if (e.net || e.code === 'AUTH' || e.code === 'KICKED') break;
-        /* Máy chủ từ chối (ví dụ tháng đã khóa sổ): bỏ khỏi hàng chờ và báo rõ */
-        S.outbox.shift(); outboxSave(); outboxDrop(it); reindex(); render(true);
-        toast(`Khoản thu lúc mất sóng của ${it.name} (${money(it.total)}) không ghi được: ${e.message}`, null, null, true);
+      catch(e){ err = e; }
+      const cur = obRead(key).find(o => o.cid === it.cid); if (!cur) continue;
+      if (err && isTemp(err)) {
+        if (!err.unsent) obPatch(key, it.cid, {sent:true});
+        if (stop(err)) break;
         continue;
       }
-      S.outbox.shift(); outboxSave(); outboxDrop(it);
-      merge(d); S.rcMap[it.tmpNo] = d.receipt; sent++;
+      if (cur.undo) {
+        /* Đã hoàn tác trong lúc chờ: máy chủ từng ghi khoản này thì hủy đúng biên nhận đó, chưa ghi thì thôi */
+        if (d && d.receipt) {
+          try { const u = await call('undo', {receipt:d.receipt, events:(d.events || []).map(e => e.id)}, true, {tries:2, noWait:true}); obRemove(key, it.cid); if (mine()) merge({log:u.log}); undone++; }
+          catch(e){
+            if (isTemp(e)) { obPatch(key, it.cid, {sent:true}); if (stop(e)) break; continue; }
+            obRemove(key, it.cid);
+            if (mine()) { merge(d); render(true); toast(`Không hoàn tác được khoản thu của ${it.name}: ${e.message}`, null, null, true); }
+          }
+        } else obRemove(key, it.cid);
+        continue;
+      }
+      if (err || d.needConfirm) {
+        /* Máy chủ từ chối hoặc hỏi lại: giữ khoản thu trong mục "cần xem lại", không tự xóa */
+        obPatch(key, it.cid, err ? {err:err.message, sent:false} : {ask:d.message, sent:false});
+        if (!mine()) continue;
+        outboxDrop(it); reindex(); render(true);
+        toast(`Khoản thu của ${it.name} (${money(it.total)}) chưa ghi được: ${err ? err.message : d.message}`, 'Xem lại', openOutbox, true);
+        continue;
+      }
+      obRemove(key, it.cid); OB_DONE[it.cid] = d;
+      if (mine()) { outboxDrop(it); merge(d); S.rcMap[it.tmpNo] = d.receipt; }
+      sent++;
     }
-  } finally { OB_BUSY = false; }
-  if (sent) { reindex(); saveCache(); render(true); toast(`Đã gửi ${sent} khoản thu ghi lúc mất sóng lên máy chủ.`); }
+  } finally { OB_BUSY = false; OB_NOW = ''; }
+  if ((sent || undone) && mine()) { reindex(); saveCache(); render(true); if (sent) toast(`Đã gửi ${sent} khoản thu lưu trên máy lên máy chủ.`); if ($('#obBox')) openOutbox(); }
 }
 function outboxDrop(it){
   const ids = new Set(it.rows.map(r => r.id).concat((it.evs || []).map(e => e.id)));
   S.payments = S.payments.filter(p => !ids.has(p.id)); S.events = S.events.filter(e => !ids.has(e.id));
 }
+/* Khung xem lại các khoản thu chưa ghi được */
+function openOutbox(){
+  if (!S.user) return;
+  closeToast(); outboxLoad(); const list = S.outbox.filter(o => !o.undo);
+  openSheet(`<div class="grab"></div><div class="sh-head"><div class="grow"><h3>Khoản thu chưa ghi lên máy chủ</h3><div class="sub">Vẫn lưu trên máy này cho tới khi xử lý xong</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
+  <div class="sh-body" id="obBox">${list.length ? list.map(o => `<section class="icard stack"><div class="row"><div class="grow"><div class="nm">${esc(o.name)}</div><div class="small muted num">${money(o.total)} · T${KP.monthsLabel(o.rows)} · ${o.payload.method === 'CK' ? 'Chuyển khoản' : 'Tiền mặt'} · ${tsShort(o.at)}</div></div>${obAsk(o) ? '<span class="pill late">Cần xem lại</span>' : '<span class="pill due">Chờ gửi</span>'}</div>
+      ${obAsk(o) ? `<div class="note ${o.ask ? 'warn' : 'bad'}">${I.warn}<div>${esc(o.ask || o.err)}</div></div>
+      <div class="grid2"><button class="btn primary" data-act="obgo" data-k="${esc(o.cid)}">${o.ask ? 'Vẫn ghi thêm' : 'Gửi lại'}</button><button class="btn danger" data-act="obdel" data-k="${esc(o.cid)}">Bỏ khoản này</button></div>` : ''}</section>`).join('') : '<div class="empty"><span>Mọi khoản thu đã được ghi lên máy chủ.</span></div>'}</div>`);
+}
+function obRetry(cid){
+  const key = obKey(), it = obRead(key).find(o => o.cid === cid); if (!it) return;
+  const n = Object.assign({}, it, {payload:Object.assign({}, it.payload, it.ask ? {confirmDup:true} : {})}); delete n.err; delete n.ask;
+  obWrite(key, obRead(key).map(o => o.cid === cid ? n : o));
+  outboxApply(); reindex(); render(true); if ($('#obBox')) openOutbox();
+  if (navigator.onLine === false) toast('Đang mất mạng: có mạng app sẽ tự gửi.');
+  else outboxFlush().then(() => { if ($('#obBox')) openOutbox(); });
+}
 addEventListener('online', () => setTimeout(outboxFlush, 800));
-setInterval(() => { if (S.outbox.length) outboxFlush(); }, 45000);
+setInterval(() => { if (S.outbox.some(o => !obAsk(o))) outboxFlush(); }, 45000);
 
 /* Thu phí các năm cũ hơn năm trước: chỉ tải khi xem tới */
 async function loadHistory(){
@@ -2177,7 +2253,7 @@ const I = {
   download: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
   undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>', 2.4),
   share: svg('<path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/>'),
-  home: svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+  addhome: svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
   shield: svg('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
   eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   image: svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
@@ -2276,7 +2352,13 @@ function devName(){
 function urlKey(){
   return new Promise(res => {
     /* Bản GitHub: chìa khóa trên link biểu tượng (?k=), hoặc chìa khóa trang ngoài cũ đã lưu trên máy (kp_k) → vào thẳng, không phải đăng nhập lại */
-    if (!IS_GAS) { try { const k = new URLSearchParams(location.search).get('k') || LS.get('kp_k') || ''; return res(/^[a-z0-9]{40}$/.test(k) ? k : ''); } catch(e){ return res(''); } }
+    /* Đọc xong là gỡ ngay khỏi thanh địa chỉ để không lọt vào ảnh chụp màn hình, lịch sử duyệt hay link chia sẻ */
+    if (!IS_GAS) {
+      try {
+        const q = new URLSearchParams(location.search).get('k'), h = (String(location.hash).match(/[#&]k=([a-z0-9]{40})(?:&|$)/) || [])[1], k = h || q || LS.get('kp_k') || '';
+        S.fromKey = !!(h || q); return res(/^[a-z0-9]{40}$/.test(k) ? k : '');
+      } catch(e){ return res(''); } finally { keyUrl(false); }
+    }
     const t = setTimeout(() => res(''), 1500);
     try { google.script.url.getLocation(l => { clearTimeout(t); res((l && l.parameter && l.parameter.k) || ''); }); } catch(e){ clearTimeout(t); res(''); }
   });
@@ -2298,10 +2380,24 @@ function detectWrap(){
 }
 function toTop(msg){ if (!S.wrapped) return; try { window.top.postMessage(Object.assign({kp:1}, msg), '*'); } catch(e){} }
 function syncTop(){ toTop({type:'key', key:S.urlKey || ''}); if (S.brand && S.brand.logo) toTop({type:'brand', logo:S.brand.logo}); sendTheme(); }
+/* Bản GitHub: gắn chìa khóa dạng #k=… (phần sau dấu # trình duyệt không gửi lên máy chủ nào) chỉ trong lúc mở hướng dẫn cài app, đóng là gỡ.
+   iPhone: tạm gỡ manifest để "Thêm vào MH chính" lấy đúng link đang mở (có manifest thì Safari dùng link gốc, mất chìa khóa). */
+let KEY_ON = false, MANI = null;
+function keyUrl(on){
+  if (!WEB) return;
+  try {
+    const u = new URL(location.href), key = on && S.dev && S.dev.key;
+    u.searchParams.delete('k');
+    u.hash = key ? 'k=' + key : u.hash.replace(/([#&])k=[^&]*/i, '$1').replace(/[#&]+$/, '');
+    if (u.href !== location.href) history.replaceState(null, '', u.pathname + u.search + u.hash);
+    if (IOS) { if (key) { MANI = MANI || document.querySelector('link[rel="manifest"]'); if (MANI) MANI.remove(); } else if (MANI && !MANI.isConnected) document.head.appendChild(MANI); }
+    KEY_ON = !!key;
+  } catch(e){}
+}
 function setUrlKey(key){
   S.urlKey = key || ''; toTop({type:'key', key:S.urlKey});
-  /* Bản GitHub: ghi chìa khóa lên thanh địa chỉ để "Thêm vào MH chính" (iPhone) mở thẳng vào app */
-  if (WEB) { try { const u = new URL(location.href); if (key) u.searchParams.set('k', key); else u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch(e){} return; }
+  /* Bản GitHub: chìa khóa KHÔNG nằm trên thanh địa chỉ, chỉ hiện trong lúc mở hướng dẫn cài app (keyUrl) */
+  if (WEB) { keyUrl(false); return; }
   if (!IS_GAS) return;
   try { google.script.history.replace(null, key ? {k:key} : {}, ''); } catch(e){}
 }
@@ -2334,6 +2430,7 @@ function swSetup(){
     });
   } catch(e){}
 }
+const tempNote = e => e.net ? 'Chưa kết nối được máy chủ. Máy này vẫn được ghi nhớ: kiểm tra mạng rồi bấm Thử lại, không cần nhập mật khẩu.' : 'Máy chủ đang bận. Máy này vẫn được ghi nhớ: chờ một chút rồi bấm Thử lại.';
 async function boot(){
   applyTheme(themeMode()); safeTop(); makeChibiB(); swSetup();
   $('#modeLbl').textContent = IS_GAS || WEB ? 'Xin Chào Bạn' : 'Xin Chào Bạn · Demo';
@@ -2349,7 +2446,7 @@ async function boot(){
     const cached = await loadCache(emb.user.username);
     if (cached && cached.user) { await enterApp(cached, false, true); refresh(true); return; }
     try { veilMsg('ĐANG TẢI DỮ LIỆU'); const d = await call('bootstrap', {}, false, {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`)}); await enterApp(d); S.lastSync = Date.now(); return; }
-    catch(e){ S.token = null; LS.del('kp_token'); note = e.message; }
+    catch(e){ if (e.code === 'KICKED') return; S.token = null; if (isTemp(e) && e.code !== 'AUTH') return showLogin(tempNote(e), true); LS.del('kp_token'); note = e.message; }
   }
   else if (emb && emb.token && emb.data) {
     S.token = emb.token; S.urlKey = emb.device.key; S.dev = emb.device; toTop({type:'key', key:S.urlKey});
@@ -2364,7 +2461,7 @@ async function boot(){
     const cached = await loadCache(LS.get('kp_user') || '');
     if (cached && cached.user) { await enterApp(cached, false, true); refresh(true); return; }
     try { veilMsg('ĐANG TẢI DỮ LIỆU'); const d = await call('bootstrap', {}, false, {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`)}); await enterApp(d); return; }
-    catch(e){ if (e.net && WEB) { veilMsg(null, ''); } S.token = null; LS.del('kp_token'); }
+    catch(e){ if (e.code === 'KICKED') return; S.token = null; if (isTemp(e) && e.code !== 'AUTH') return showLogin(tempNote(e), true); LS.del('kp_token'); }
   }
   const key = (S.dev && S.dev.key) || (!emb && S.urlKey);
   if (key && !(emb && key === emb.k)) {
@@ -2372,8 +2469,15 @@ async function boot(){
       veilMsg('ĐANG XÁC NHẬN');
       const r = await call('resume', {key}, true, {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`)});
       S.token = r.token; LS.set('kp_token', r.token); LS.set('kp_user', r.data.user.username); rememberDev(r.device);
-      await enterApp(r.data); return;
-    } catch(e){ note = e.net ? 'Không kết nối được máy chủ. Kiểm tra mạng rồi đăng nhập.' : e.message; rememberDev(null); }
+      await enterApp(r.data);
+      /* iPhone vừa mở bằng link cài đặt trong Safari: hiện luôn bước thêm ra màn hình chính */
+      if (WEB && IOS && S.fromKey && !isStandalone()) setTimeout(() => { if (S.user && $('#sheet').hidden) openInstall(true); }, 900);
+      return;
+    } catch(e){
+      /* Mạng yếu hoặc máy chủ bận: giữ nguyên ghi nhớ trên máy, chỉ cần thử lại. Chỉ bỏ ghi nhớ khi máy chủ từ chối thật */
+      if (isTemp(e) && e.code !== 'AUTH' && e.code !== 'KICKED') { if (!S.dev && WEB) LS.set('kp_k', key); return showLogin(tempNote(e), true); }
+      note = e.message; rememberDev(null); setUrlKey('');
+    }
   }
   showLogin(note);
 }
@@ -2381,7 +2485,7 @@ function hideSplash(){
   clearTimeout(window.KP_GUARD); veilT.forEach(clearTimeout); veilT = [];
   const sp = $('#splash'); sp.classList.add('out'); setTimeout(() => { if (sp.classList.contains('out')) sp.hidden = true; }, 200);
 }
-function showLogin(msg){
+function showLogin(msg, retry){
   $('#appView').hidden = true;
   const v = $('#loginView'); v.hidden = false;
   const lastU = LS.get('kp_user') || '';
@@ -2390,15 +2494,16 @@ function showLogin(msg){
     <h1>CLB VÕ THUẬT TAEKWONDO</h1>
     <div class="sub2">Bình An &amp; Ba Hòn</div>
     ${msg ? `<div class="note info">${I.info}<div>${esc(msg)}</div></div>` : ''}
+    ${retry ? `<button class="btn primary lg block" type="button" data-act="bootretry">${I.refresh} Thử lại</button>` : ''}
     <div class="field"><label for="lg-u">Tên đăng nhập</label><input class="inp" id="lg-u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(lastU)}" required></div>
     <div class="field"><label for="lg-p">Mật khẩu</label><input class="inp" id="lg-p" type="password" autocomplete="current-password" required></div>
     <label class="small row" style="gap:8px;align-items:flex-start"><input type="checkbox" id="lg-r" checked style="margin-top:3px"> <span>Ghi nhớ trên máy này</span></label>
     <div id="lg-err" class="note bad" hidden></div>
     <button class="btn primary lg block" type="submit" id="lg-btn">Đăng nhập</button>
     ${IS_GAS || WEB ? '' : `<div class="demo-acc"><b>Bản demo, bấm để điền sẵn:</b>
-      <button type="button" data-act="demofill" data-u="khanh">Thầy Khánh · Quản trị <span class="muted">khanh</span></button>
-      <button type="button" data-act="demofill" data-u="thuky.binhan">Thư ký Bình An <span class="muted">thuky.binhan</span></button>
-      <button type="button" data-act="demofill" data-u="thuky.bahon">Thư ký Ba Hòn <span class="muted">thuky.bahon</span></button>
+      <button type="button" data-act="demofill" data-u="demo.quantri">Quản trị viên mẫu <span class="muted">demo.quantri</span></button>
+      <button type="button" data-act="demofill" data-u="demo.thuky1">Thư ký mẫu, cơ sở 1 <span class="muted">demo.thuky1</span></button>
+      <button type="button" data-act="demofill" data-u="demo.thuky2">Thư ký mẫu, cơ sở 2 <span class="muted">demo.thuky2</span></button>
       <span class="muted">Mật khẩu demo: 123456</span></div>`}
   </form>`;
   applyBrand(); hideSplash();
@@ -2411,7 +2516,7 @@ async function doLogin(){
   document.activeElement && document.activeElement.blur && document.activeElement.blur();
   veil('ĐANG XÁC THỰC', '');
   try {
-    const r = await call('login', {username, password, remember, device:devName(), k:S.urlKey || '', kind:devKind()}, true,
+    const r = await call('login', {username, password, remember, device:devName(), k:(S.dev && S.dev.key) || S.urlKey || '', kind:devKind()}, true,
       {onRetry: n => veilMsg(null, `Mạng chập chờn · đang thử lại lần ${n + 1}…`), onWait: () => veilMsg('ĐANG CHỜ CÓ MẠNG', 'Máy đang mất mạng. Có mạng lại là tự đăng nhập tiếp.')});
     S.token = r.token; LS.set('kp_user', r.data.user.username);
     if (remember) { LS.set('kp_token', r.token); rememberDev(r.device); } else { LS.del('kp_token'); rememberDev(null); }
@@ -2420,13 +2525,15 @@ async function doLogin(){
     if (r.device && !r.device.reused && (IOS || ANDROID) && !(WEB && isStandalone())) setTimeout(() => { if (S.user && $('#sheet').hidden) openInstall(true); }, 1400);
   } catch(e){ hideSplash(); err.hidden = false; err.textContent = e.message; }
 }
-/* So phiên bản app với máy chủ: máy chủ mới hơn thì app trên GitHub tự xoá bản lưu cũ và tải lại (mỗi phiên bản 1 lần),
+/* So phiên bản app với máy chủ: máy chủ mới hơn thì app trên GitHub tự xóa bản lưu cũ và tải lại (mỗi phiên bản 1 lần),
    để mọi máy luôn chạy cùng một bản. App mới hơn máy chủ: chỉ báo cho quản trị viên (máy chủ chưa được triển khai). */
 const verCmp = (a, b) => { const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
-function verGuard(sv){
+function verGuard(sv, soft){
   if (!sv) return;
   S.srvVer = sv;
   if (WEB && verCmp(sv, VERSION) > 0) {
+    /* Đang nhập dở hoặc đang gửi dữ liệu: để lần đồng bộ sau mới tải lại */
+    if (soft && (!$('#sheet').hidden || busyTyping() || S.pending > 0 || OB_BUSY || ATQ_BUSY)) return;
     const k = 'kp_upd_' + sv; let done = false; try { done = !!sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch(e){ done = true; }
     if (!done) { const go = () => location.reload(); try { caches.keys().then(ks => Promise.all(ks.filter(x => /^kp-app-/.test(x)).map(x => caches.delete(x)))).then(go, go); } catch(e){ go(); } return; }
   }
@@ -2454,12 +2561,12 @@ async function enterApp(d, fromLogin, fromCache){
   if (fromLogin) toast(`Xin chào ${S.user.name}.`);
 }
 function logout(expired, msg){
-  if (!expired && S.token && S.dev) call('logout', {id:S.dev.id}, true, {tries:1}).catch(() => {});
+  if (!expired && S.token) call('logout', {id:S.dev ? S.dev.id : ''}, true, {tries:3}).catch(() => {});
   if (S.user) { LS.del(cacheKey()); IDB.del(cacheKey()); }
   /* Chữ ký chủ nhiệm không để lại trên máy sau khi đăng xuất */
   if (S.brand && S.brand.sign) { S.brand.sign = ''; if (S.brand.logo) LS.set('kp_brand3', JSON.stringify(S.brand)); }
   S.token = null; LS.del('kp_token'); closeSheet(true);
-  if (!expired) rememberDev(null);
+  if (!expired) { rememberDev(null); setUrlKey(''); }
   Object.assign(S, {user:null, tab:'thu', filter:'due', q:'', vsQ:'', y:null, m:null, devices:null, ver:null, payFrom:0, oldOwed:{}, outbox:[]});
   showLogin(msg || (expired ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' : ''));
 }
@@ -2499,7 +2606,7 @@ async function refreshRun(silent){
     const d = await call('bootstrap', {have:haveMap()}, silent);
     if (S.pending > 0) return;
     const same = new Set(d.same || []), changed = Object.keys(d.v || {}).filter(k => !same.has(k));
-    applyBoot(d); S.lastSync = Date.now();
+    applyBoot(d); S.lastSync = Date.now(); verGuard(d.version, true);
     /* Tự đồng bộ nền: không có gì mới thì không vẽ lại (không giật, không mất chỗ đang xem) */
     if (silent && !changed.length) return;
     reindex(); saveCache(); render(true);
@@ -2808,7 +2915,8 @@ let P = null;
 function openPay(ma, y, m){
   y = +y || S.y; m = +m || S.m;
   const px = stu(ma);
-  if (px && !canTouch(px)) return toast(`${shortName(px.ho_ten)} đã chuyển sang cơ sở khác, ở đây chỉ xem lại các tháng cũ.`);
+  if (!px) return toast('Không tìm thấy hồ sơ võ sinh này. Bấm làm mới rồi thử lại.', null, null, true);
+  if (!canTouch(px)) return toast(`${shortName(px.ho_ten)} đã chuyển sang cơ sở khác, ở đây chỉ xem lại các tháng cũ.`);
   const r = st(ma, y, m), nf = KP.normalFee(S.idx, ma, y, m, fee());
   P = { ma, y, m, amt: r.st === 'partial' ? r.remain : (r.mode === 'hoc' ? r.fee : nf), custom:'', n:1, method:'TM', note:'',
         confirm:null, more:false, cancel:null, undo:false, rFee:nf, rCustom:'', rNext:true, nFee:null, nCustom:'', cFee:null, cCustom:'' };
@@ -2978,22 +3086,37 @@ function payNow(o){
   S.flash = o.ma; S.stamp = o.ma; S.justPaid[o.ma] = Date.now() + 1900;
   setTimeout(() => { if (S.user && S.tab === 'thu' && $('#sheet').hidden) render(true); }, 2000);
   const res = {tmpNo, ma:o.ma, total:amts.reduce((a, v) => a + v, 0), result:null, cid:rid() + rid()};
-  const payload = {ma:o.ma, y:o.y, m:o.m, perMonth:o.perMonth || 0, n:months.length, pkg:o.pkg || null, method:o.method, note:o.note || '', resume:o.resume || null, confirmDup:true};
-  /* Mất sóng: lưu vào hàng chờ trên máy, có mạng tự gửi (không mất khoản thu, không ghi trùng) */
-  const queue = () => {
-    rows.forEach(r => { r._q = true; }); outboxLoad();
-    S.outbox.push({cid:res.cid, payload, rows, evs, tmpNo, at:nowTs(), name:x.ho_ten, total:res.total});
-    outboxSave(); res.queued = true; reindex(); render(true);
-    toast(`Đang mất sóng: đã lưu khoản thu của ${x.ho_ten} trên máy, có mạng sẽ tự gửi.`);
+  const payload = {ma:o.ma, y:o.y, m:o.m, perMonth:o.perMonth || 0, n:months.length, pkg:o.pkg || null, method:o.method, note:o.note || '', resume:o.resume || null, confirmDup:!!o.force};
+  const key = obKey();
+  /* Chưa ghi được ngay (mất sóng, máy chủ bận, phiên hết hạn): lưu vào hàng chờ trên máy rồi tự gửi sau. Không mất khoản thu, không ghi trùng */
+  const queue = (e, extra) => {
+    rows.forEach(r => { r._q = true; });
+    const item = Object.assign({cid:res.cid, payload, rows, evs, tmpNo, at:t0, name:x.ho_ten, total:res.total, sent:!!e && !e.unsent}, extra || {});
+    const ok = obWrite(key, obRead(key).filter(i => i.cid !== res.cid).concat([item]));
+    res.queued = true; if (S.user) { reindex(); render(true); }
+    if (!extra) toast(!ok ? `Máy đã hết chỗ lưu. Khoản thu của ${x.ho_ten} đang giữ tạm, đừng đóng app cho tới khi gửi xong.`
+      : !e || e.net ? `Đang mất sóng: đã lưu khoản thu của ${x.ho_ten} trên máy, có mạng sẽ tự gửi.`
+      : e.code === 'AUTH' || e.code === 'KICKED' ? `Khoản thu của ${x.ho_ten} đã lưu trên máy. Đăng nhập lại bằng tài khoản này, app sẽ tự gửi.`
+      : `Máy chủ đang bận: đã lưu khoản thu của ${x.ho_ten} trên máy, app sẽ tự gửi lại.`, null, null, !ok);
     return null;
   };
   S.payments.push(...rows); S.events.push(...evs); reindex(); render(true);
-  if (navigator.onLine === false) { res.promise = Promise.resolve(queue()); return res; }
+  if (navigator.onLine === false) { res.promise = Promise.resolve(queue(null)); return res; }
   setPending(1);
   res.promise = call('savePayment', Object.assign({cid:res.cid}, payload), true, {tries:3, noWait:true})
-    .then(d => { drop(); merge(d); S.rcMap[tmpNo] = d.receipt; res.result = d; reindex(); saveCache(); render(true); return d; })
+    .then(d => {
+      drop();
+      if (d.needConfirm) {
+        /* Người khác vừa thu tháng này (máy này chưa kịp biết): giữ khoản thu lại và hỏi, không tự ghi chồng */
+        queue(null, {ask:d.message});
+        toastX({msg:`${x.ho_ten}: ${d.message}`, err:true, ms:15000, actions:[{label:'Vẫn ghi thêm', fn:() => obRetry(res.cid)}, {label:'Không ghi', fn:() => { obRemove(key, res.cid); toast('Đã bỏ khoản thu vừa nhập.'); }}]});
+        setTimeout(() => refresh(true), 0); const e = new Error(d.message); e.handled = true; throw e;
+      }
+      merge(d); S.rcMap[tmpNo] = d.receipt; res.result = d; reindex(); saveCache(); render(true); return d;
+    })
     .catch(e => {
-      if (e.net) return queue();
+      if (e.handled) throw e;
+      if (isTemp(e)) return queue(e);
       drop(); reindex(); render(true); toast(e.message, null, null, true); throw e;
     })
     .finally(() => setPending(-1));
@@ -3004,9 +3127,13 @@ function payNow(o){
 async function undoPay(res){
   try { await res.promise; } catch(e){ return false; }
   if (res.queued) {
-    /* Khoản còn trong hàng chờ: bỏ khỏi hàng chờ là xong, chưa gửi gì lên máy chủ */
-    outboxLoad(); const it = S.outbox.find(o => o.cid === res.cid);
-    if (it) { S.outbox = S.outbox.filter(o => o.cid !== res.cid); outboxSave(); outboxDrop(it); reindex(); render(true); return true; }
+    const key = obKey(), it = obRead(key).find(o => o.cid === res.cid);
+    if (it) {
+      /* Chưa gửi đi lần nào: bỏ khỏi hàng chờ là xong. Đang gửi hoặc có thể đã tới máy chủ: đánh dấu để app hủy đúng biên nhận đó */
+      if (!it.sent && OB_NOW !== it.cid) obRemove(key, it.cid); else obPatch(key, it.cid, {undo:true});
+      outboxDrop(it); reindex(); render(true); setTimeout(outboxFlush, 300); return true;
+    }
+    res.result = res.result || OB_DONE[res.cid] || null;
   }
   const d = res.result; if (!d || !d.receipt) return false;
   const no = d.receipt, evIds = (d.events || []).map(e => e.id);
@@ -3047,7 +3174,7 @@ function confirmPay(force){
     const dup = Array.from({length: P.n}, (_, i) => KP.fromYm(KP.ym(P.y, P.m) + i)).filter(t => st(P.ma, t.y, t.m).st === 'paid');
     if (dup.length) { P.confirm = `Tháng ${dup.map(t => t.m).join(', ')} đã ghi nhận đủ rồi. Vẫn ghi thêm khoản thu nữa?`; refreshPay(); return; }
   }
-  const x = stu(P.ma), o = {ma:P.ma, y:P.y, m:P.m, perMonth:amt, n:P.n, method:P.method, note:P.note};
+  const x = stu(P.ma), o = {ma:P.ma, y:P.y, m:P.m, perMonth:amt, n:P.n, method:P.method, note:P.note, force:!!force};
   closeSheet();
   afterPayToast(x, payNow(o));
 }
@@ -3061,7 +3188,7 @@ function confirmPkg(force){
     const dup = ms.filter(t => { const x = st(P.ma, t.y, t.m); return x.st === 'paid' || x.st === 'partial'; });
     if (dup.length) { P.confirm = `Tháng ${dup.map(t => t.m).join(', ')} đã có khoản thu. Vẫn ghi gói chồng lên?`; refreshPay(); return; }
   }
-  const x = stu(P.ma), o = {ma:P.ma, y:P.y, m:P.m, pkg:{n:P.pkN, total:tot}, method:P.method, note:P.note};
+  const x = stu(P.ma), o = {ma:P.ma, y:P.y, m:P.m, pkg:{n:P.pkN, total:tot}, method:P.method, note:P.note, force:!!force};
   closeSheet();
   afterPayToast(x, payNow(o), `Đã ghi nhận gói ${o.pkg.n} tháng ${money(tot)} · ${x.ho_ten}`);
 }
@@ -3069,6 +3196,8 @@ function resume(withPay){
   const f = P.rCustom ? Number(P.rCustom) : P.rFee, nf = KP.normalFee(S.idx, P.ma, P.y, P.m, fee());
   if (!f || f < 1000) return toast('Học phí tháng quay lại chưa hợp lệ.', null, null, true);
   const box = $('#rNext'), nextFee = box && box.checked && f !== nf ? nf : null;
+  const nx = KP.fromYm(KP.ym(P.y, P.m) + 1);
+  if (nextFee && !canEdit(nx.y, nx.m)) return toast(`Tháng ${nx.m}/${nx.y} bạn không sửa được nên chưa đặt lại được mức phí. Bỏ tích "Từ tháng sau thu lại mức ${money(nf)}" rồi bấm lại.`, null, null, true);
   const x = stu(P.ma), ma = P.ma, y = P.y, m = P.m;
   closeSheet();
   if (withPay) { afterPayToast(x, payNow({ma, y, m, perMonth:f, n:1, method:P.method, resume:{fee:f, nextFee}}), `${x.ho_ten} đi học lại. Đã ghi nhận ${money(f)}.`); return; }
@@ -3094,6 +3223,8 @@ function setStatus(btn){
   }
   let restore = null;
   if (only) restore = r.mode === 'free' ? {type:'MIEN'} : r.mode === 'off' ? {type:'NGHI'} : {type:'HOC', fee: r.mode === 'hoc' ? r.fee : nf};
+  const nx = KP.fromYm(KP.ym(P.y, P.m) + 1);
+  if (restore && !canEdit(nx.y, nx.m)) return toast(`Không chọn "chỉ tháng này" được: tháng ${nx.m}/${nx.y} ${isLocked(nx.y, nx.m) ? 'đã khóa sổ' : 'ngoài phạm vi được sửa'} nên app không tự trở lại được. Nhờ quản trị viên đổi giúp.`, null, null, true);
   const x = stu(P.ma), m = P.m;
   const what = type === 'NGHI' ? (only ? `nghỉ riêng tháng ${m}` : `nghỉ từ tháng ${m}, các tháng sau tự nghỉ`)
     : type === 'MIEN' ? (only ? `miễn riêng tháng ${m}` : `miễn học phí từ tháng ${m}, các tháng sau tự miễn`)
@@ -3196,14 +3327,14 @@ async function shareReceiptImg(btn){
     const file = new File([blob], r.name, {type:'image/png'});
     if (navigator.canShare && navigator.canShare({files:[file]})) {
       await b.done('Đã tạo ảnh');
-      try { await navigator.share({files:[file], title:'Biên nhận học phí'}); } catch(e){ /* phụ huynh bấm huỷ */ }
+      try { await navigator.share({files:[file], title:'Biên nhận học phí'}); } catch(e){ /* phụ huynh bấm hủy */ }
       return;
     }
     await b.done('Đã tạo ảnh');
     const url = URL.createObjectURL(blob);
     openSheet(`<div class="grab"></div><div class="sh-head"><h3>Ảnh biên nhận</h3><button class="x" data-act="receipt" data-no="${esc(no)}" aria-label="Quay lại">${I.x}</button></div>
     <div class="sh-body"><img src="${url}" alt="Ảnh biên nhận học phí" style="width:100%;max-width:420px;margin:0 auto;display:block;border-radius:12px;box-shadow:var(--shadow-sm)">
-      <a class="btn primary block" href="${url}" download="${esc(r.name)}">${I.down || I.receipt} Tải ảnh về máy</a>
+      <a class="btn primary block" href="${url}" download="${esc(r.name)}">${I.download} Tải ảnh về máy</a>
       <div class="small muted" style="text-align:center">Trên điện thoại: nhấn giữ vào ảnh → Lưu ảnh, rồi gửi qua Zalo cho phụ huynh${r.x.phu_huynh ? ' ' + esc(r.x.phu_huynh) : ''}.</div></div>`);
   } catch(e){ b.fail(); toast(e.message || 'Không tạo được ảnh biên nhận.', null, null, true); }
 }
@@ -3312,7 +3443,7 @@ function viewGrid(){
   const tot = Array.from({length:12}, (_, i) => KP.stats(S.idx, list, y, i + 1, fee()).money);
   const cell = (x, m) => {
     const r = st(x.ma, y, m), pi = r.pkg ? pkgInfo(r) : null;
-    const lab = `${esc(x.ho_ten)} tháng ${m}: ${pi ? `gói ${pi.n} tháng ${money(pi.total)}` : r.khoa ? 'đóng khoá ' + money(r.paid) : KP.LABEL[r.st]}`;
+    const lab = `${esc(x.ho_ten)} tháng ${m}: ${pi ? `gói ${pi.n} tháng ${money(pi.total)}` : r.khoa ? 'đóng khóa ' + money(r.paid) : KP.LABEL[r.st]}`;
     return `<td class="c ${cellClass(r, y, m)} ${r.ret ? 'ret' : ''} ${m === S.m ? 'cur' : ''}"><button data-act="${r.st === 'pre' ? 'none' : 'pay'}" data-ma="${x.ma}" data-y="${y}" data-m="${m}" aria-label="${lab}" title="${lab}">${cellText(r)}</button></td>`;
   };
   const rowHtml = x => `<tr><td class="nmcol"><span class="idc">${x.ma_hoi_vien ? 'HV ' + esc(x.ma_hoi_vien) + ' · ' : ''}${esc(x.cap_dai)}</span>${esc(x.ho_ten)}</td>${Array.from({length:12}, (_, i) => cell(x, i + 1)).join('')}</tr>`;
@@ -3330,7 +3461,7 @@ function viewGrid(){
   <div class="row wrapr"><div class="grow small muted gdesc">${esc(B().name)} · bấm vào ô để thu phí hoặc đổi trạng thái${mRange() ? ` · <span class="rtag">${ic('lock', 12)} được sửa ${rangeText()}, các tháng khác chỉ xem</span>` : ''}</div>
     <div class="gtools"><div class="seg light" role="group" aria-label="Sắp xếp"><button data-act="gsort" data-k="group" aria-pressed="${sortK==='group'}">Nhóm T${S.m}</button><button data-act="gsort" data-k="name" aria-pressed="${sortK==='name'}">Tên A–Z</button><button data-act="gsort" data-k="ma" aria-pressed="${sortK==='ma'}">Mã</button></div>
       <div class="zoom"><button data-act="zout" aria-label="Thu nhỏ">−</button><button data-act="zin" aria-label="Phóng to">+</button></div></div></div>
-  <div class="row wrapr"><div class="legend grow"><span class="pill paid">Đủ ${moneyK(fee())}</span><span class="pill paidOther">Mức phí riêng</span><span class="pill khoa">Đóng khoá</span><span class="pill pkg">Gói ưu đãi</span><span class="pill partial">Đóng thiếu</span><span class="pill due">Chưa đóng</span><span class="pill new">Võ sinh mới</span><span class="pill free">Miễn</span><span class="pill off">Nghỉ</span><span class="pill ret">● Học lại</span></div>
+  <div class="row wrapr"><div class="legend grow"><span class="pill paid">Đủ ${moneyK(fee())}</span><span class="pill paidOther">Mức phí riêng</span><span class="pill khoa">Đóng khóa</span><span class="pill pkg">Gói ưu đãi</span><span class="pill partial">Đóng thiếu</span><span class="pill due">Chưa đóng</span><span class="pill new">Võ sinh mới</span><span class="pill free">Miễn</span><span class="pill off">Nghỉ</span><span class="pill ret">● Học lại</span></div>
     ${groups.length > 1 ? `<button class="linkbtn" data-act="gall" data-v="${allShut ? 'open' : 'close'}">${allShut ? 'Mở tất cả nhóm' : 'Thu gọn tất cả'}</button>` : ''}
     <button class="btn sm" data-act="export" data-f="xlsx">${ic('download',15)} Excel</button><button class="btn sm" data-act="export" data-f="pdf">${ic('download',15)} PDF</button></div>
   ${S.loading ? '<div class="card list">' + Array(6).fill('<div class="skel"></div>').join('') + '</div>' : `<div class="tbl-wrap"><table class="yr num">
@@ -3343,13 +3474,7 @@ async function exportGrid(btn){
   const f = btn.dataset.f, b = busyBtn(btn, 'Đang xuất…');
   try {
     const d = await call('exportGrid', {base:S.base, y:S.y, format:f, sort:S.gridSort, m:S.m});
-    const bin = atob(d.data), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    const url = URL.createObjectURL(new Blob([arr], {type:d.mime}));
-    const a = document.createElement('a'); a.href = url; a.download = d.name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    await b.done('Đã tải'); b.fail();
-    if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => { if (/^https:[/][/](drive|docs)[.]google[.]com[/]/.test(String(d.url))) window.open(d.url, '_blank', 'noopener'); });
-    else toast(`Đã tải file ${d.name}.`);
+    await b.done('Đã tải'); b.fail(); exportB64(d);
   } catch(e){ b.fail(); toast(e.message, null, null, true); }
 }
 
@@ -3374,13 +3499,20 @@ Học phí tháng ${S.m}: ${money(fee())}/võ sinh, đóng từ ngày ${b.from} 
 
 💳 ${bk.name} – ${bk.acc} – ${bk.holder}
 📝 Nội dung chuyển khoản: HỌ TÊN BÉ (không dấu) HP VO T${S.m}
-   Ví dụ: NGUYEN VAN AN T${S.m}
+   Ví dụ: NGUYEN VAN AN HP VO T${S.m}
 
 Phụ huynh sẽ nhận tin riêng kèm mã QR đã điền sẵn số tiền và nội dung, chỉ cần quét là xong.
 Trân trọng cảm ơn!
 Ban huấn luyện CLB Taekwondo ${b.name}`;
 }
-function xung(x){ const p = String(x.phu_huynh || '').trim().split(/\s+/); return p.length > 1 ? {to: p[0].toLowerCase() + ' ' + p[p.length - 1], self: p[0].toLowerCase()} : {to:'anh/chị', self:'anh/chị'}; }
+/* Cách xưng hô trong tin nhắn: ô Phụ huynh ghi "Chị Lan" → "chị Lan"; ghi họ tên đầy đủ "Nguyễn Thị Lan" → "anh/chị Lan" */
+function xung(x){
+  const p = String(x.phu_huynh || '').trim().split(/\s+/).filter(Boolean), t = (p[0] || '').toLowerCase(), last = p[p.length - 1] || '';
+  if (!p.length || /(^|\s)(bé|cháu|con|của)(\s|$)/i.test(p.join(' ')) || /\d/.test(last)) return {to:'anh/chị', self:'anh/chị'};
+  const title = ['anh', 'chị', 'cô', 'chú', 'bác', 'ông', 'bà', 'dì', 'cậu', 'dượng', 'thím', 'mợ', 'thầy', 'ba', 'bố', 'mẹ', 'má'].includes(t);
+  if (title) return p.length > 1 ? {to:t + ' ' + last, self:t} : {to:'anh/chị', self:'anh/chị'};
+  return {to:'anh/chị ' + last, self:'anh/chị'};
+}
 function personalMsg(x){
   const ow = KP.owed(S.idx, x.ma, S.y, S.m, fee()), total = ow.reduce((a, o) => a + o.remain, 0), xx = xung(x);
   const lines = ow.length > 1 ? ow.map(o => `- Tháng ${o.m}/${o.y}: ${money(o.remain)}`).join('\n') + '\n' : '';
@@ -3390,7 +3522,7 @@ ${qrUrl(x, ow, total)}
 Nếu ${xx.self} đã đóng rồi, vui lòng bỏ qua tin này. Cảm ơn ${xx.self}!`;
 }
 function remindedAt(ma, kenh){
-  const r = S.reminders.filter(x => x.ma === ma && x.co_so === S.base && +x.nam === S.y && +x.thang === S.m && (!kenh || x.kenh === kenh));
+  const r = S.reminders.filter(x => x.ma === ma && x.co_so === S.base && +x.nam === S.y && +x.thang === S.m && (kenh ? x.kenh === kenh : !/_LOI$/.test(x.kenh)));
   return r.length ? tsShort(r[r.length - 1].luc) : '';
 }
 const remindCount = (ma, kenh) => S.reminders.filter(x => x.ma === ma && x.co_so === S.base && +x.nam === S.y && +x.thang === S.m && x.kenh === kenh).length;
@@ -3401,7 +3533,7 @@ let NT = null;
 function noticeCtx(n){
   const b = S.cfg.bases[n.base], bk = bankOf(n.base), exam = n.exam ? examById(n.exam) : null;
   return {place:b.place || 'Kiên Lương', date:n.date || `${n.y}-${pad(n.m)}-${pad(b.from)}`, y:n.y, m:n.m, fee:n.fee || fee(), from:b.from, to:b.to,
-    bank:{acc:bk.acc, name:bk.name, holder:bk.holder}, exam, signer:S.cfg.signer || 'Phan Huy Khánh', sign:S.brand.sign || ''};
+    bank:{acc:bk.acc, name:bk.name, holder:bk.holder}, exam, examDays:S.cfg.examDays, signer:S.cfg.signer || 'Phan Huy Khánh', sign:S.brand.sign || ''};
 }
 function noticeCss(){ if (!$('#ntCss')) { const st = document.createElement('style'); st.id = 'ntCss'; st.textContent = KP.NOTICE_CSS; document.head.appendChild(st); } }
 function openNotice(base, y, m){
@@ -3423,15 +3555,15 @@ function noticeSheetHtml(){
     ${S.user.bases.length > 1 ? `<div class="seg light" role="tablist">${S.user.bases.map(c => `<button data-act="ntbase" data-k="${c}" aria-pressed="${c === n.base}">${esc(S.cfg.bases[c].name)}</button>`).join('')}</div>` : ''}
     ${admin ? `<section class="icard ntedit"><h4>${I.edit} Chỉnh trước khi duyệt</h4>
       <div class="grid2"><div class="field"><label for="nt-date">Ngày ký thông báo</label><div class="ifield">${I.cal}<input class="inp" id="nt-date" type="date" value="${esc(n.date)}"></div><div class="fhint" id="ntDateTxt">${ntDateText()}</div></div>
-        <div class="field"><label for="nt-fee">Học phí tháng (đ)</label><div class="ifield">${I.coin}<input class="inp num" id="nt-fee" inputmode="numeric" value="${n.fee}"></div></div></div>
+        <div class="field"><label for="nt-fee">Học phí tháng (đ)</label><div class="ifield">${I.coin}<input class="inp num" id="nt-fee" inputmode="numeric" value="${n.fee}"></div><div class="fhint bad" id="ntFeeTxt" role="status"></div></div></div>
       <div class="field"><label for="nt-exam">Kỳ thi thăng cấp đai</label><div class="ifield">${I.medal}<select class="inp" id="nt-exam"><option value="">Không kèm kỳ thi (chỉ thu học phí)</option>${exams.map(e => `<option value="${esc(e.id)}" ${e.id === n.exam ? 'selected' : ''}>${esc(e.ten)} · ${dmy(e.ngay)}</option>`).join('')}</select></div>
         <div class="fhint">${KP.pickExam(S.exams, n.base, n.y, n.m) ? 'Tháng này có kỳ thi sắp tới nên app tự kèm phần thông báo thi.' : 'Tháng thường chỉ thông báo học phí. Khi có kỳ thi trong tháng này hoặc tháng sau, app tự kèm phần thi.'}</div></div>
       <div class="small muted">Hạn đóng ${b.from}–${b.to} hằng tháng · Tài khoản: <b>${esc(bk.name)} ${esc(bk.acc)}</b> · ${esc(bk.holder)} · đổi trong Cài đặt.</div></section>` : ''}
     <div class="ntwrap" id="ntWrap"><div class="ntscale" id="ntScale">${KP.noticeBody(model)}</div></div>
     ${admin ? `<button class="btn primary lg block" data-act="ntgo" id="ntGo">${I.check} ${last ? 'Duyệt lại &amp; xuất PDF mới' : 'Duyệt &amp; xuất PDF'}</button>
-      ${last && last.url ? `<a class="btn block" href="${esc(last.url)}" target="_blank" rel="noopener">${I.ext} Mở bản PDF đã duyệt</a>` : ''}
+      ${last && gUrl(last.url) ? `<a class="btn block" href="${esc(gUrl(last.url))}" target="_blank" rel="noopener">${I.ext} Mở bản PDF đã duyệt</a>` : ''}
       <div class="small muted" style="text-align:center">PDF khổ A4, có chữ ký, lưu trong Google Drive (thư mục Thông báo › ${esc(b.name)} › ${n.y}). Gửi file vào nhóm Zalo phụ huynh.</div>`
-      : last && last.url ? `<a class="btn primary lg block" href="${esc(last.url)}" target="_blank" rel="noopener">${ic('download', 16)} Tải PDF thông báo đã duyệt</a>` : `<div class="note info">${I.info}<div>Bản nháp đang chờ duyệt. Duyệt xong, thư ký tải PDF ở đây để gửi nhóm Zalo.</div></div>`}
+      : last && gUrl(last.url) ? `<a class="btn primary lg block" href="${esc(gUrl(last.url))}" target="_blank" rel="noopener">${ic('download', 16)} Tải PDF thông báo đã duyệt</a>` : `<div class="note info">${I.info}<div>Bản nháp đang chờ duyệt. Duyệt xong, thư ký tải PDF ở đây để gửi nhóm Zalo.</div></div>`}
   </div>`;
 }
 function refreshNoticePreview(){ const sc = $('#ntScale'); if (sc) { sc.innerHTML = noticePreview(); fitNotice(); } const h = $('#ntDateTxt'); if (h) h.innerHTML = ntDateText(); }
@@ -3448,6 +3580,7 @@ function ntSetDate(v){
   } else refreshNoticePreview();
 }
 async function approveNotice(btn){
+  if (!(NT && NT.fee >= 10000)) { const i = $('#nt-fee'); if (i) i.focus(); return toast('Học phí tháng trên thông báo phải từ 10.000 đ.', null, null, true); }
   const n = NT, b = busyBtn(btn, 'Đang tạo PDF…');
   try {
     const d = await call('noticePdf', {base:n.base, y:n.y, m:n.m, date:n.date, fee:n.fee, exam:n.exam || ''});
@@ -3502,7 +3635,7 @@ async function znsSend(btn, payload, label){
   try { const d = await call('znsSend', Object.assign({base:S.base, y:S.y, m:S.m}, payload)); merge(d); saveCache();
     (d.reminders || []).forEach(r => { delete ZE[r.ma]; }); (d.failed || []).forEach(f => { ZE[f.ma] = f.error; });
     await b.done(d.sent ? 'Đã gửi' : 'Xong'); render(true);
-    const why = [d.noPhone ? `${d.noPhone} bé thiếu SĐT` : '', d.failed && d.failed.length ? `${d.failed.length} tin lỗi` : '', d.skipped ? `${d.skipped} bé đã nhận trước đó` : ''].filter(Boolean).join(', ');
+    const why = [d.noPhone ? `${d.noPhone} bé thiếu SĐT` : '', d.failed && d.failed.length ? `${d.failed.length} tin lỗi` : '', d.skipped ? `${d.skipped} bé đã nhận trước đó` : '', d.recent ? `${d.recent} bé vừa được gửi trong 10 phút qua` : ''].filter(Boolean).join(', ');
     toast(d.stopped ? `Đã dừng: ${d.stopped}. Gửi được ${d.sent} tin.` : d.sent ? `Đã gửi ${d.sent} tin Zalo${label ? ' ' + label : ''}.${why ? ' ' + why + '.' : ''}` : `Chưa gửi được tin nào${why ? ': ' + why : ''}.`, null, null, !d.sent || !!d.stopped); }
   catch(err){ b.fail(); toast(err.message, null, null, true); }
 }
@@ -3576,7 +3709,7 @@ function mailSectionHtml(due){
 async function sendMails(btn, payload, label){
   const b = busyBtn(btn, 'Đang gửi…');
   try { const d = await call('sendReminderEmails', Object.assign({base:S.base, y:S.y, m:S.m}, payload)); merge(d); saveCache(); await b.done('Đã gửi'); render(true);
-    const why = [d.noEmail ? `${d.noEmail} bé chưa có email` : '', d.quota ? 'hết hạn mức email hôm nay' : '', d.failed ? `${d.failed} thư lỗi` : ''].filter(Boolean).join(', ');
+    const why = [d.noEmail ? `${d.noEmail} bé chưa có email` : '', d.quota ? 'hết hạn mức email hôm nay' : '', d.failed ? `${d.failed} thư lỗi` : '', d.recent ? `${d.recent} bé vừa được gửi trong 10 phút qua` : ''].filter(Boolean).join(', ');
     toast(d.sent ? `Đã gửi ${d.sent} email nhắc phí${label ? ' ' + label : ''}.${why ? ' Bỏ qua: ' + why + '.' : ''}` : `Không gửi được thư nào${why ? ': ' + why : ' (bé đã đóng hoặc đã gửi trước đó)'}.`, null, null, !d.sent); }
   catch(err){ b.fail(); toast(err.message, null, null, true); }
 }
@@ -3594,7 +3727,7 @@ function viewNhac(){
     <div class="msg">${esc(groupMsg())}</div>
     <div class="row wrapr">
       <button class="btn primary" data-act="copygroup">${I.copy} Sao chép thông báo</button>
-      ${b.group ? `<a class="btn zalo" href="${esc(b.group)}" target="_blank" rel="noopener">${I.ext} Mở nhóm Zalo ${esc(b.name)}</a>` : `<span class="small muted">Chưa có link nhóm Zalo. ${perms().settings ? 'Thêm trong Tài khoản → Cài đặt.' : ''}</span>`}
+      ${zaloUrl(b.group) ? `<a class="btn zalo" href="${esc(zaloUrl(b.group))}" target="_blank" rel="noopener">${I.ext} Mở nhóm Zalo ${esc(b.name)}</a>` : `<span class="small muted">Chưa có link nhóm Zalo. ${perms().settings ? 'Thêm trong Tài khoản → Cài đặt.' : ''}</span>`}
     </div>
   </section>
   <section class="card list">
@@ -3607,7 +3740,7 @@ function viewNhac(){
           <div class="sub">${hvTag(x)}${x.phu_huynh ? `<span>${esc(x.phu_huynh)}</span>` : ''}${x.sdt ? `<span class="num" style="user-select:text">${phoneFmt(x.sdt)}</span>` : '<span style="color:var(--late-ink)">Chưa có SĐT</span>'}
           <span class="num" style="color:var(--late-ink);font-weight:600">${money(tot)}${ow.length > 1 ? ' · ' + ow.length + ' tháng' : ''}</span></div></div>
         <div class="row" style="gap:6px">${done ? `<span class="pill ok">Đã nhắc ${done}</span>` : ''}
-          ${x.sdt ? `<a class="btn zalo sm" href="${IS_GAS || WEB ? ZALO + '/' + esc(x.sdt) : ZALO}" target="_blank" rel="noopener" data-act="dm" data-ma="${x.ma}">${I.copy} Chép &amp; mở Zalo</a>`
+          ${telOf(x.sdt) ? `<a class="btn zalo sm" href="${IS_GAS || WEB ? ZALO + '/' + telOf(x.sdt) : ZALO}" target="_blank" rel="noopener" data-act="dm" data-ma="${x.ma}">${I.copy} Chép &amp; mở Zalo</a>`
             : `<button class="btn sm" data-act="editvs" data-ma="${x.ma}">Thêm SĐT</button><button class="btn sm" data-act="copydm" data-ma="${x.ma}">${I.copy} Chép tin</button>`}</div></div>`; }).join('') : `<div class="empty">${chibiSvg()}<span>Không còn ai chưa đóng tháng này.</span></div>`}
   </section>
   ${mailSectionHtml(due)}`;
@@ -3760,7 +3893,7 @@ function viewVs(){
     <label class="sortsel">${I.trend}<select id="vssort" aria-label="Sắp xếp">${[['name','Tên A–Z'],['ma','Thứ tự vào CLB'],['belt','Cấp đai'],['age','Tuổi']].map(([k, l]) => `<option value="${k}" ${(S.vsSort || 'name') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
   </div>
   <div class="chips vschips" role="toolbar" aria-label="Lọc theo tình trạng">${chips.map(([k, l, c]) => `<button class="chip" data-act="vsf" data-k="${k}" aria-pressed="${S.vsFilter === k}">${c ? `<i class="cdot ${c}"></i>` : ''}${l} <b class="num">${groups[k].length}</b></button>`).join('')}</div>
-  ${q ? `<div class="small muted vsres">Tìm thấy <b class="num">${rows.length}</b> bé trong mục “${chips.find(c => c[0] === S.vsFilter)[1]}”</div>` : ''}
+  <div class="small muted vsres" role="status" ${q ? '' : 'hidden'}>${q ? `Tìm thấy <b class="num">${rows.length}</b> bé trong mục “${chips.find(c => c[0] === S.vsFilter)[1]}”` : ''}</div>
   <section class="card list">${body}</section>`;
 }
 
@@ -3850,7 +3983,7 @@ function profileHtml(){
   const startTxt = F.first ? (F.first.loai === 'MOI' ? `Đăng ký T${F.first.thang}/${F.first.nam} · học từ T${KP.fromYm(F.startK).m}/${KP.fromYm(F.startK).y}` : `Vào học T${F.first.thang}/${F.first.nam}`) : '—';
   const muted = s => `<span class="muted">${s}</span>`;
   const copyBtn = (text, label) => `<button class="ibtn" data-act="copy" data-text="${esc(text)}" aria-label="${label}">${I.copy}</button>`;
-  const tel = x.sdt ? `tel:${x.sdt}` : '', zl = x.sdt ? `${ZALO}/${x.sdt}` : '';
+  const ph = telOf(x.sdt), tel = ph ? `tel:${ph}` : '', zl = ph ? `${ZALO}/${ph}` : '';
   let tabHtml = '';
   if (PF.tab === 'info') tabHtml = `
     <section class="icard"><h4>${I.idcard} Thông tin võ sinh</h4>
@@ -3916,7 +4049,7 @@ function profileHtml(){
   </div>
   <div class="pfacts">
     <button class="pfa" data-act="pfpay" data-ma="${ma}"><span class="iic red">${I.thu}</span><span>Thu phí</span></button>
-    ${x.sdt ? `<a class="pfa" href="${tel}"><span class="iic green">${I.call}</span><span>Gọi</span></a>
+    ${ph ? `<a class="pfa" href="${tel}"><span class="iic green">${I.call}</span><span>Gọi</span></a>
     <a class="pfa" href="${zl}" target="_blank" rel="noopener"><span class="iic zl">${I.chat}</span><span>Zalo</span></a>
     <button class="pfa" data-act="dm" data-ma="${ma}" ${F.ow.length ? '' : 'disabled'}><span class="iic gold">${I.bell}</span><span>Nhắc phí</span></button>`
     : `<button class="pfa" data-act="editvs" data-ma="${ma}"><span class="iic warn">${I.phone}</span><span>Thêm SĐT</span></button>`}
@@ -4302,7 +4435,7 @@ function schedHtml(){
     <div class="small muted">Bấm vào một ngày để báo nghỉ, xếp bù hoặc thêm buổi tập.</div>
     ${ch.length ? `<h2 class="sec">Thay đổi trong tháng (${ch.length})</h2><div class="card schlist">${ch.map(chRow).join('')}</div>` : ''}
     <button class="btn block" data-act="attmonth">${I.users} Điểm danh tháng ${SC.m}: ${M.days.filter(c => c.on && c.iso <= t && attRow(b, c.iso)).length}/${M.days.filter(c => c.on && c.iso <= t).length} buổi</button>
-    <div class="row2b"><button class="btn" data-act="schcopy" data-k="month">${I.copy} Chép lịch tháng gửi Zalo</button>${(S.cfg.bases[b] || {}).group ? `<a class="btn" href="${esc(S.cfg.bases[b].group)}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
+    <div class="row2b"><button class="btn" data-act="schcopy" data-k="month">${I.copy} Chép lịch tháng gửi Zalo</button>${zaloUrl((S.cfg.bases[b] || {}).group) ? `<a class="btn" href="${esc(zaloUrl(S.cfg.bases[b].group))}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
   </div>`;
 }
 function schedDayHtml(){
@@ -4310,7 +4443,7 @@ function schedDayHtml(){
   const head = `<div class="grab"></div><div class="sh-head"><button class="x" data-act="schback" aria-label="Quay lại" style="margin-left:0">${I.back}</button><div class="grow"><h3>${esc(dayLong(iso))}</h3><div class="sub">Lịch dạy ${esc(name)} · tháng ${M.m}: ${M.total} buổi${M.short ? ` · thiếu ${M.short}` : ''}</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>`;
   if (SC.msg) return `${head}<div class="sh-body"><div class="note ok">${I.check}<div>Đã lưu thay đổi lịch. Tháng ${M.m}: <b>${M.total}/${M.target} buổi</b>${M.short ? ` · <b style="color:var(--late-ink)">thiếu ${M.short}</b>` : ' · đủ buổi'}.</div></div>
     <h2 class="sec">Tin nhắn gửi nhóm Zalo phụ huynh</h2><pre class="schmsg">${esc(SC.msg)}</pre>
-    <div class="row2b"><button class="btn primary" data-act="schcopy" data-k="msg">${I.copy} Chép tin nhắn</button>${(S.cfg.bases[b] || {}).group ? `<a class="btn" href="${esc(S.cfg.bases[b].group)}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
+    <div class="row2b"><button class="btn primary" data-act="schcopy" data-k="msg">${I.copy} Chép tin nhắn</button>${zaloUrl((S.cfg.bases[b] || {}).group) ? `<a class="btn" href="${esc(zaloUrl(S.cfg.bases[b].group))}" target="_blank" rel="noopener">Mở nhóm Zalo</a>` : ''}</div>
     <button class="btn block" data-act="schback">Xem lịch tháng</button></div>`;
   let body = '';
   const st = !c ? 'Không có lịch dạy' : c.off === 'tet' ? 'Nghỉ Tết (không dạy bù)' : c.off === 'le' ? 'Nghỉ lễ' : c.off ? 'Đã báo nghỉ · ' + esc(c.reason) : c.extra === 'bu' ? `Buổi dạy bù${c.buFor ? ' cho ' + dayLbl(c.buFor) : ''}${c.auto ? ' (app tự xếp)' : ''}` : c.extra === 'them' ? 'Buổi tập thêm' : `Buổi dạy chính · buổi ${c.n}/${M.total}`;
@@ -4358,7 +4491,7 @@ async function schedDo(btn, op, p, msgFn){
 const attLate = () => (S.cfg && S.cfg.attLate != null ? Number(S.cfg.attLate) : 2);
 const attRow = (b, iso) => (S.att || []).find(r => r.co_so === b && r.ngay === iso) || null;
 const attMap = r => { const o = {}; if (!r) return o; [['co_mat', 'C'], ['vang', 'V'], ['phep', 'P']].forEach(([f, v]) => String(r[f] || '').split(',').filter(Boolean).forEach(c => { o[c] = v; })); return o; };
-const attKid = (ma, y, m) => { const x = stu(ma), pre = `${y}-${pad(m)}-`, o = {C:0, V:0, P:0, tot:0}; if (!x) return o; (S.att || []).forEach(r => { if (r.co_so !== x.co_so || !String(r.ngay).startsWith(pre)) return; const v = attMap(r)[ma]; if (v) { o[v]++; o.tot++; } }); return o; };
+const attKid = (ma, y, m) => { const x = stu(ma), pre = `${y}-${pad(m)}-`, o = {C:0, V:0, P:0, tot:0}; if (!x) return o; const bs = KP.baseAt(x, y, m); (S.att || []).forEach(r => { if (r.co_so !== bs || !String(r.ngay).startsWith(pre)) return; const v = attMap(r)[ma]; if (v) { o[v]++; o.tot++; } }); return o; };
 const attCan = iso => { const t = isoToday(); if (!iso || iso > t) return false; return perms().admin || iso >= KP.addDays(t, -attLate()); };
 const givenOf = x => String(x.ho_ten || '').trim().split(/\s+/).pop();
 const restOf = x => String(x.ho_ten || '').trim().split(/\s+/).slice(0, -1).join(' ');
@@ -4431,8 +4564,8 @@ function attMonthHtml(){
 }
 /* Hàng chờ điểm danh lúc mất sóng */
 const atqKey = () => 'kp_attq_' + (S.user ? S.user.username : '');
-function atqLoad(){ try { return JSON.parse(LS.get(atqKey()) || '[]') || []; } catch(e){ return []; } }
-function atqSave(q){ if (q.length) LS.set(atqKey(), JSON.stringify(q)); else LS.del(atqKey()); }
+function atqLoad(){ try { return (JSON.parse(LS.get(atqKey()) || '[]') || []).map((o, i) => o.id ? o : Object.assign({id:'cu' + i + o.base + o.date}, o)); } catch(e){ return []; } }
+function atqSave(q){ if (q.length) return LS.set(atqKey(), JSON.stringify(q)); LS.del(atqKey()); return true; }
 function attLocal(p){
   const base = attMap(attRow(p.base, p.date)); p.roster.forEach(c => { if (!base[c]) base[c] = 'C'; }); Object.assign(base, p.marks);
   const L = {C:[], V:[], P:[]}; Object.keys(base).sort().forEach(c => L[base[c]].push(c));
@@ -4441,13 +4574,20 @@ function attLocal(p){
 let ATQ_BUSY = false;
 async function atqFlush(){
   if (ATQ_BUSY || !S.user || navigator.onLine === false) return;
-  let q = atqLoad(); if (!q.length) return;
-  ATQ_BUSY = true; let sent = 0;
+  const key = atqKey(), mine = () => !!S.user && atqKey() === key, tried = new Set(); let sent = 0;
+  if (!atqLoad().length) return;
+  ATQ_BUSY = true;
   try {
-    while (q.length) {
-      try { const d = await call('attSave', q[0], true, {tries:2, noWait:true}); merge(d); sent++; }
-      catch(e){ if (e.net || e.code === 'AUTH' || e.code === 'KICKED') break; toast(`Điểm danh ${dayLbl(q[0].date)} lúc mất sóng không lưu được: ${e.message}`, null, null, true); }
-      q.shift(); atqSave(q);
+    while (mine()) {
+      /* Đọc lại hàng chờ mỗi vòng: trong lúc gửi, người dùng có thể vừa lưu thêm buổi khác */
+      const it = atqLoad().find(o => !tried.has(o.id)); if (!it) break;
+      tried.add(it.id);
+      try { const d = await call('attSave', {base:it.base, date:it.date, roster:it.roster, marks:it.marks}, true, {tries:2, noWait:true}); if (!mine()) break; merge(d); sent++; }
+      catch(e){
+        if (isTemp(e)) { if (e.net || e.code === 'AUTH' || e.code === 'KICKED') break; continue; }
+        toast(`Điểm danh ${dayLbl(it.date)} lúc mất sóng không lưu được: ${e.message}`, null, null, true); S.ver = null; setTimeout(() => refresh(true), 0);
+      }
+      if (mine()) atqSave(atqLoad().filter(o => o.id !== it.id));
     }
   } finally { ATQ_BUSY = false; }
   if (sent) { saveCache(); render(true); if (AT) refreshAtt(); toast(`Đã gửi ${sent} buổi điểm danh lúc mất sóng lên máy chủ.`); }
@@ -4462,7 +4602,10 @@ async function attSave(btn){
     const mp = attMap(attRow(AT.b, AT.iso)), v = Object.values(mp).filter(z => z === 'V').length, pp = Object.values(mp).filter(z => z === 'P').length;
     toast(`Đã lưu điểm danh ${dayLbl(AT.iso)}: có mặt ${Object.values(mp).filter(z => z === 'C').length}, vắng ${v}${pp ? ', có phép ' + pp : ''}.`);
   } catch(e){
-    if (e.net) { const q = atqLoad(); q.push(p); atqSave(q); attLocal(p); AT.marks = {}; bz.fail(); saveCache(); render(true); refreshAtt(); toast('Mất sóng: đã lưu điểm danh trên máy, có mạng app tự gửi lên.'); return; }
+    if (isTemp(e) && S.user && AT) {
+      const q = atqLoad(); q.push(Object.assign({id:rid()}, p));
+      if (atqSave(q)) { attLocal(p); AT.marks = {}; bz.fail(); saveCache(); render(true); refreshAtt(); toast(e.net ? 'Mất sóng: đã lưu điểm danh trên máy, có mạng app tự gửi lên.' : 'Máy chủ đang bận: đã lưu điểm danh trên máy, app tự gửi lại.'); return; }
+    }
     bz.fail(); toast(e.message, null, null, true);
   }
 }
@@ -4609,9 +4752,9 @@ function examHtml(){
     const lvSel = c => open && exCanCancel(e) ? `<button class="lvfix" data-act="exbelt" data-ma="${esc(c.ma)}" title="Sửa cấp đai hiện tại của bé">${ic('edit', 12)} Sửa cấp</button>` : '';
     const paidRow = c => { const x = stu(c.ma);
       return `<div class="item expaid" data-n="${nkey(x)}">${avatar(x)}<div class="grow"><div class="nm">${esc(x.ho_ten)}</div>
-        <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
+        <div class="sub">${hvTag(x)}${baseTag(x)}<span class="num">${KP.truthy(c.da_dong) ? `${c.hinh_thuc === 'CK' ? 'CK' : 'Tiền mặt'} · ${esc(shortName(c.nguoi_thu))} · ${tsShort(c.luc_dong).slice(0, 5)}` : `ĐK bởi ${esc(shortName(c.nguoi_dk))} · ${tsShort(c.luc_dk).slice(0, 5)}`}</span>${c.ket_qua ? `<span class="pill ${c.ket_qua === 'DAU' ? 'ok' : 'late'}">${KQ_LABEL[c.ket_qua]}</span>` : ''}</div>
         <div class="exlv">${jump(c.cap_hien_tai, c.cap_du_thi)}${lvSel(c)}</div></div>
-        <div class="exside"><span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && canCx ? `<button class="btn sm${EX.cx === c.id ? ' on' : ''}" data-act="excx" data-id="${esc(c.id)}" aria-expanded="${EX.cx === c.id}">Hủy</button>` : ''}</div></div>${EX.cx === c.id ? cxPanel(c, x) : ''}`; };
+        <div class="exside">${KP.truthy(c.da_dong) ? `<span class="pill paid num">${ic('check')} ${moneyK(c.le_phi)}</span>` : '<span class="pill late">Chưa đóng</span>'}${shortOf(c) ? `<span class="pill late num">Thiếu ${moneyK(shortOf(c))}</span>${open ? `<button class="btn sm primary" data-act="extopup" data-id="${esc(c.id)}">Thu đủ</button>` : ''}` : ''}${open && canCx ? `<button class="btn sm${EX.cx === c.id ? ' on' : ''}" data-act="excx" data-id="${esc(c.id)}" aria-expanded="${EX.cx === c.id}">Hủy</button>` : ''}</div></div>${EX.cx === c.id ? cxPanel(c, x) : ''}`; };
     const cxPanel = (c, x) => `<div class="excx" role="group" aria-label="Hủy đăng ký thi của ${esc(x.ho_ten)}">
       <div class="excx-h">${I.warn}<div><b>Hủy đăng ký thi của bé ${esc(x.ho_ten)}?</b><small>Bé đã đóng ${money(c.le_phi)} lệ phí (${c.hinh_thuc === 'CK' ? 'chuyển khoản' : 'tiền mặt'}).</small></div></div>
       <div class="excx-b"><button class="btn danger" data-act="excxgo" data-id="${esc(c.id)}">${I.check} Xác nhận hủy</button><button class="btn ghost" data-act="excx" data-id="${esc(c.id)}">Thôi</button></div></div>`;
@@ -4720,13 +4863,18 @@ async function exPayMany(btn){
   const d = await exDo(btn, 'Đang ghi lệ phí…', 'examPay', {ky:e.id, ids, amount:amt, method:EX.method}, () => { EX.psel = new Set(); EX.pass = null; });
   if (d) toastX({msg:`Đã thu lệ phí ${ids.length} bé · ${money(amt * ids.length)}`, ms:UNDO_MS, undo:() => exUndo(e.id, ids, 'unpay', 'Đã hủy phần lệ phí vừa thu.')});
 }
+/* Lưu file Excel/PDF máy chủ vừa tạo về máy. Báo cáo có tên và học phí các bé nên không còn link công khai:
+   máy không tự tải được thì dùng bảng Chia sẻ của điện thoại; quản trị viên có thêm nút mở file trong Drive. */
 function exportB64(d){
   const bin = atob(d.data), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   const url = URL.createObjectURL(new Blob([arr], {type:d.mime}));
   const a = document.createElement('a'); a.href = url; a.download = d.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  if (d.url) toast(`Đã xuất ${d.name}. Nếu máy không tự tải, bấm Mở file.`, 'Mở file', () => { if (/^https:[/][/](drive|docs)[.]google[.]com[/]/.test(String(d.url))) window.open(d.url, '_blank', 'noopener'); });
-  else toast(`Đã tải file ${d.name}.`);
+  const acts = []; let file = null;
+  try { file = new File([arr], d.name, {type:d.mime}); if (!(navigator.canShare && navigator.canShare({files:[file]}))) file = null; } catch(e){ file = null; }
+  if (file && (IOS || ANDROID)) acts.push({label:'Chia sẻ / Lưu', fn:() => navigator.share({files:[file], title:d.name}).catch(() => {})});
+  if (gUrl(d.url)) acts.push({label:'Mở file', fn:() => window.open(gUrl(d.url), '_blank', 'noopener')});
+  toastX({msg:acts.length ? `Đã xuất ${d.name}. Nếu máy không tự tải, bấm nút bên cạnh.` : `Đã tải file ${d.name}.`, ms:acts.length ? 12000 : 3000, actions:acts});
 }
 
 /* Báo cáo kỳ thi trong tab Báo cáo */
@@ -4903,14 +5051,14 @@ function openAccount(){
     <div class="field"><span class="flabel">ĐĂNG NHẬP NHANH</span>
       ${S.cfg && S.cfg.oneDevice ? `<div class="note info">${I.shield}<div>Mỗi tài khoản dùng cùng lúc <b>1 điện thoại + 1 máy tính</b>. Đăng nhập trên máy khác cùng loại thì máy cũ tự đăng xuất.</div></div>` : ''}
       <div class="note ${S.dev ? 'ok' : 'warn'}">${S.dev ? I.check : I.info}<div>${S.dev ? `Máy này đã được ghi nhớ (${esc(S.dev.name || devName())}). Mở từ biểu tượng trên màn hình chính là vào thẳng, không cần mật khẩu.` : 'Máy này chưa được ghi nhớ. Đăng xuất rồi đăng nhập lại, nhớ tích ô "Ghi nhớ trên máy này".'}</div></div>
-      <button class="btn block" data-act="install">${I.home} Hướng dẫn thêm app ra màn hình chính</button>
+      <button class="btn block" data-act="install">${I.addhome} Hướng dẫn thêm app ra màn hình chính</button>
       <div id="devBox" class="devs"><div class="small muted row" style="gap:8px">${tgMini(14)} Đang tải danh sách thiết bị…</div></div></div>
     ${mRange() ? `<div class="note info">${I.lock}<div>Tài khoản được sửa <b>${rangeText()}</b>. Các tháng khác chỉ xem.</div></div>` : ''}
     ${perms().settings ? `<div class="grid2"><button class="btn" data-act="settings">Cài đặt học phí, logo</button><button class="btn" data-act="accounts">Tài khoản &amp; phân quyền</button></div>
       <button class="btn block" data-act="znsopen">${I.chat} Tin Zalo ZNS ${zns().ready ? '· đã kết nối' : '· chưa kết nối'}</button>` : ''}
     <form class="stack" id="pwForm"><span class="flabel">ĐỔI MẬT KHẨU</span>
       <input class="inp" id="pw-old" type="password" placeholder="Mật khẩu hiện tại" autocomplete="current-password">
-      <input class="inp" id="pw-new" type="password" placeholder="Mật khẩu mới (ít nhất 6 ký tự)" autocomplete="new-password">
+      <input class="inp" id="pw-new" type="password" placeholder="Mật khẩu mới (ít nhất ${MIN_PW} ký tự)" autocomplete="new-password">
       <button class="btn" type="submit" id="pwBtn">Đổi mật khẩu</button></form>
     <button class="btn danger block" data-act="logout">Đăng xuất trên máy này</button>
     <div class="small muted">Phiên bản ${VERSION}${S.srvVer ? ` · máy chủ ${esc(S.srvVer)}` : ''}${IS_GAS ? ' · chạy trên Google' : WEB ? ' · chạy trên GitHub, máy chủ Google' : ' · chế độ demo, dữ liệu giả, tải lại trang sẽ tạo lại từ đầu'}.</div>
@@ -4947,7 +5095,8 @@ function backupLine(){
   return `<span class="flabel" style="margin-top:8px">SAO LƯU DỮ LIỆU</span><div class="jobline ${k && !k.ok && !k.off ? 'bad' : ''}">${k && k.ok ? I.check : I.info}<div>${txt}</div><button class="ibtn" data-act="jobcheck" aria-label="Làm mới">${I.refresh}</button></div>`;
 }
 /* Hướng dẫn cài app: link của biểu tượng màn hình chính chứa chìa khóa ghi nhớ đăng nhập */
-function installLink(){ const base = WEB ? location.origin + location.pathname : S.appUrl; return base && S.dev && S.dev.key ? base + '?k=' + S.dev.key : ''; }
+function installLink(){ const base = WEB ? location.origin + location.pathname : S.appUrl; return base && S.dev && S.dev.key ? base + (WEB ? '#k=' : '?k=') + S.dev.key : ''; }
+const keyMark = () => WEB ? '#k=…' : '?k=…';
 function openInstall(auto){
   const link = installLink(), stand = isStandalone();
   const shareIc = `<span class="kbd">${I.share} Chia sẻ</span>`;
@@ -4959,20 +5108,21 @@ function openInstall(auto){
       <li><div>Mở <b>Safari</b>, dán link vào ô địa chỉ rồi mở (app sẽ vào thẳng, không hỏi mật khẩu).</div></li>
       <li><div>Bấm ${shareIc} → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</div></li>
       <li><div>Nhấn giữ biểu tượng cũ trên màn hình chính → <b>Xóa ứng dụng</b>.</div></li></ol>`;
-  else if (IOS) steps = `<ol class="steps"><li><div>Ở thanh dưới của Safari, bấm ${shareIc} (ô vuông có mũi tên lên).</div></li>
+  else if (IOS) steps = `<ol class="steps"><li><div>Giữ khung hướng dẫn này đang mở. Ở thanh dưới của Safari, bấm ${shareIc} (ô vuông có mũi tên lên).</div></li>
       <li><div>Kéo xuống, chọn <b>Thêm vào MH chính</b> rồi bấm <b>Thêm</b>.</div></li>
       <li><div>Nếu đã có biểu tượng cũ: nhấn giữ nó → <b>Xóa ứng dụng</b>. Từ nay mở bằng biểu tượng mới là vào thẳng.</div></li></ol>`;
   else if (ANDROID) steps = `<ol class="steps"><li><div>Trong Chrome, bấm nút <span class="kbd">⋮</span> ở góc trên bên phải.</div></li>
       <li><div>Chọn <b>Thêm vào màn hình chính</b> → <b>Thêm</b>.</div></li>
       <li><div>Nếu đã có biểu tượng cũ, xóa đi và dùng biểu tượng mới.</div></li></ol>`;
-  else steps = `<ol class="steps"><li><div>Lưu trang này vào dấu trang (Ctrl + D) ngay bây giờ, khi trên thanh địa chỉ đã có đoạn <b>?k=…</b>.</div></li>
+  else steps = `<ol class="steps"><li><div>Lưu trang này vào dấu trang (Ctrl + D) ngay bây giờ, trong lúc khung này đang mở (trên thanh địa chỉ có đoạn <b>${keyMark()}</b>).</div></li>
       <li><div>Lần sau mở từ dấu trang là vào thẳng.</div></li></ol>`;
   openSheet(`<div class="grab"></div><div class="sh-head"><div class="grow"><h3>${auto ? 'Đã ghi nhớ máy này' : 'Thêm app ra màn hình chính'}</h3><div class="sub">Mở bằng biểu tượng là vào thẳng, không cần gõ mật khẩu</div></div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>
   <div class="sh-body">${steps}
     ${link ? `<button class="btn ${IOS && stand ? 'primary lg' : ''} block" data-act="copylink">${I.copy} Chép link cài đặt</button>` : ''}
-    <div class="note info">${I.lock}<div>Link có đoạn <b>?k=…</b> là chìa khóa đăng nhập riêng của ${esc(shortName(S.user ? S.user.name : ''))}, đừng gửi cho người khác. Gửi thư ký thì dùng link gốc. Mất máy: vào Tài khoản → Gỡ thiết bị.</div></div>
+    <div class="note info">${I.lock}<div>Link có đoạn <b>${keyMark()}</b> là chìa khóa đăng nhập riêng của ${esc(shortName(S.user ? S.user.name : ''))}, đừng gửi cho người khác. Gửi thư ký thì dùng link gốc. Mất máy: vào Tài khoản → Gỡ thiết bị.${WEB && IOS ? ' Nếu mở bằng biểu tượng mà vẫn hỏi mật khẩu: đăng nhập một lần ngay trong đó, từ lần sau là vào thẳng.' : ''}</div></div>
     <button class="btn block" data-act="close">Đã hiểu</button>
   </div>`);
+  if (WEB && link && !stand) keyUrl(true);
 }
 function openSettings(){
   const chibiImg = S.brand.chibi ? `<img src="${S.brand.chibi}" alt="">` : chibiSvg();
@@ -5050,11 +5200,11 @@ function openAccounts(){
   <div class="sh-body">
     <div class="list card">${S.accounts.map(x => `<button class="item" data-act="accedit" data-u="${esc(x.ten_dang_nhap)}"><div class="av">${esc(ini(x.ho_ten))}</div><div class="grow"><div class="nm">${esc(x.ho_ten)}</div><div class="sub"><span class="tag">${esc(x.ten_dang_nhap)}</span><span>${x.vai_tro === 'ADMIN' ? 'Quản trị' : 'Thư ký ' + esc((S.cfg.bases[x.co_so] || {}).name || x.co_so)}</span>${x.vai_tro !== 'ADMIN' ? `<span class="rtag">${ic('lock', 11)} ${esc((RANGES.find(r => r[0] === rangeKey(x.pham_vi_thang)) || [0, 0, 'Tháng ' + x.pham_vi_thang])[2])}</span>` : ''}${x.dang_nhap_cuoi ? `<span>vào lần cuối ${tsShort(x.dang_nhap_cuoi)}</span>` : ''}</div></div>${x.trang_thai === 'HOAT_DONG' ? '<span class="pill ok">Hoạt động</span>' : '<span class="pill off">Đã khóa</span>'}</button>`).join('')}</div>
     <form class="stack" id="accForm"><span class="flabel">${a ? 'SỬA TÀI KHOẢN ' + esc(a.ten_dang_nhap) : 'THÊM TÀI KHOẢN'}</span>
-      <div class="grid2"><input class="inp" id="a-u" placeholder="Tên đăng nhập, ví dụ thuky.binhan" value="${esc(a ? a.ten_dang_nhap : '')}" ${a ? 'readonly' : ''} autocapitalize="none">
+      <div class="grid2"><input class="inp" id="a-u" placeholder="Tên đăng nhập, ví dụ thuky.coso1" value="${esc(a ? a.ten_dang_nhap : '')}" ${a ? 'readonly' : ''} autocapitalize="none">
         <input class="inp" id="a-n" placeholder="Họ tên" value="${esc(a ? a.ho_ten : '')}"></div>
       <div class="grid2"><select class="inp" id="a-r"><option value="THU_KY" ${a && a.vai_tro === 'THU_KY' ? 'selected' : ''}>Thư ký</option><option value="ADMIN" ${a && a.vai_tro === 'ADMIN' ? 'selected' : ''}>Quản trị</option></select>
         <select class="inp" id="a-b">${Object.values(S.cfg.bases).map(b => `<option value="${b.code}" ${a && a.co_so === b.code ? 'selected' : ''}>Cơ sở ${esc(b.name)}</option>`).join('')}</select></div>
-      <div class="grid2"><input class="inp" id="a-p" type="password" placeholder="${a ? 'Mật khẩu mới (để trống nếu giữ)' : 'Mật khẩu (ít nhất 6 ký tự)'}" autocomplete="new-password">
+      <div class="grid2"><input class="inp" id="a-p" type="password" placeholder="${a ? 'Mật khẩu mới (để trống nếu giữ)' : `Mật khẩu (ít nhất ${MIN_PW} ký tự)`}" autocomplete="new-password">
         <select class="inp" id="a-s"><option value="HOAT_DONG">Hoạt động</option><option value="KHOA" ${a && a.trang_thai === 'KHOA' ? 'selected' : ''}>Khóa (không cho vào)</option></select></div>
       <div class="field"><label for="a-m">${ic('cal', 13)} Phạm vi tháng được sửa (các tháng khác chỉ xem)</label>
         <select class="inp" id="a-m" ${a && a.vai_tro === 'ADMIN' ? 'disabled' : ''}>${RANGES.map(([k, l]) => `<option value="${k}" ${rangeKey(a ? a.pham_vi_thang : '1,1') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -5080,6 +5230,7 @@ function rangeHint(){
 let lastFocus = null;
 let shT = 0;
 function openSheet(html, full){
+  if (KEY_ON) keyUrl(false);
   lastFocus = document.activeElement; clearTimeout(shT);
   const sh = $('#sheet'), sc = $('#scrim'), wasOpen = !sh.hidden && sh.classList.contains('on');
   sh.style.transform = '';
@@ -5089,6 +5240,7 @@ function openSheet(html, full){
   requestAnimationFrame(() => { sh.classList.add('on'); sc.classList.add('on'); const f = sh.querySelector('.x'); f && f.focus({preventScroll:true}); });
 }
 function closeSheet(instant){
+  if (KEY_ON) keyUrl(false);
   const sh = $('#sheet'), sc = $('#scrim'); delAsk = false;
   sh.style.transform = ''; sh.classList.remove('on'); sc.classList.remove('on');
   const wasQuick = !!Q; Q = null; clearInterval(qTick);
@@ -5225,6 +5377,10 @@ document.addEventListener('click', async e => {
     case 'export': exportGrid(el); break;
     case 'pay': openPay(ma, el.dataset.y, el.dataset.m); break;
     case 'gopay': openPay(P.ma, el.dataset.y, el.dataset.m); break;
+    case 'bootretry': location.reload(); break;
+    case 'outbox': openOutbox(); break;
+    case 'obgo': obRetry(k); break;
+    case 'obdel': if (!el.dataset.ok) { el.dataset.ok = '1'; el.textContent = 'Bấm lần nữa để bỏ'; break; } obRemove(obKey(), k); toast('Đã bỏ khoản thu này, không ghi lên máy chủ.'); openOutbox(); break;
     case 'close': closeSheet(); break;
     case 'amt': P.amt = Number(el.dataset.v); P.custom = ''; refreshPay(); break;
     case 'nmon': P.n = Number(el.dataset.v); refreshPay(); break;
@@ -5445,7 +5601,7 @@ function softList(){
   const nl = tpl.content.querySelector('section.card.list'), ol = $('#view section.card.list');
   if (!nl || !ol) return render(true);
   ol.innerHTML = nl.innerHTML;
-  if (S.tab === 'vs') { const a = tpl.content.querySelector('.vstool + .row'), b = $('#view .vstool + .row'); if (a && b) b.innerHTML = a.innerHTML; }
+  if (S.tab === 'vs') { const a = tpl.content.querySelector('.vsres'), b = $('#view .vsres'); if (a && b) { b.innerHTML = a.innerHTML; b.hidden = a.hidden; } }
 }
 document.addEventListener('input', e => {
   const t = e.target;
@@ -5474,7 +5630,7 @@ document.addEventListener('input', e => {
   if (t.id === 'exAmt' && EX) { EX.amount = t.value.replace(/\D/g, ''); t.value = EX.amount; const e2 = examById(EX.id), btn = $('#exPayBtn'), b2 = $('#exPayBtn2'); if (btn) btn.innerHTML = `${I.check} Đã đóng · ${money(exFee(e2) * EX.sel.size)}`; if (b2) b2.innerHTML = `${I.check} Thu lệ phí · ${money(exFee(e2) * EX.psel.size)}`; }
   if (t.id === 'exq' && EX) { EX.q = t.value; exFilter(); }
   if (t.id === 'ex-ten' && EXF) EXF.auto = false;
-  if (t.id === 'nt-fee' && NT) { const v = t.value.replace(/\D/g, ''); t.value = v; if (Number(v) >= 10000) { NT.fee = Number(v); refreshNoticePreview(); } }
+  if (t.id === 'nt-fee' && NT) { const v = t.value.replace(/\D/g, ''); t.value = v; NT.fee = Number(v) || 0; const bad = NT.fee < 10000, h = $('#ntFeeTxt'); t.setAttribute('aria-invalid', String(bad)); if (h) h.textContent = bad ? 'Nhập số tiền từ 10.000 đ.' : ''; if (!bad) refreshNoticePreview(); }
   if (t.id === 'f-dob') { if (t.selectionStart === t.value.length) t.value = maskDob(t.value); dobHint(); }
   if (t.id === 'f-phone') { if (t.selectionStart === t.value.length) t.value = phoneMask(t.value); const h = $('#phoneHint'), d = t.value.replace(/\D/g, ''); h.className = 'fhint' + (d.length === 10 && d[0] === '0' ? ' ok' : d.length >= 10 ? ' bad' : ''); h.textContent = d.length === 10 && d[0] === '0' ? 'Số hợp lệ.' : d.length > 10 || (d.length === 10 && d[0] !== '0') ? 'Số điện thoại cần 10 số, bắt đầu bằng 0.' : 'Dùng để nhắc phí và gửi mã QR qua Zalo.'; }
   if (t.id === 'f-name') dupHint();
@@ -5512,13 +5668,18 @@ document.addEventListener('submit', async e => {
     catch(er){ b.fail(); err.hidden = false; err.textContent = er.message; }
   }
   if (f.id === 'accForm') {
-    const err = $('#accErr'), b = busyBtn($('#accBtn'), 'Đang lưu…');
+    const err = $('#accErr'), ap = $('#a-p').value;
+    if (ap && ap.length < MIN_PW) { err.hidden = false; err.textContent = `Mật khẩu cần ít nhất ${MIN_PW} ký tự.`; $('#a-p').focus(); return; }
+    const b = busyBtn($('#accBtn'), 'Đang lưu…');
     try {
       const d = await call('saveAccount', {ten_dang_nhap:$('#a-u').value, ho_ten:$('#a-n').value, vai_tro:$('#a-r').value, co_so:$('#a-b').value, password:$('#a-p').value, trang_thai:$('#a-s').value, pham_vi_thang:$('#a-m').value});
       merge(d); await b.done('Đã lưu'); accEdit = null; openAccounts(); toast('Đã lưu tài khoản.');
     } catch(er){ b.fail(); err.hidden = false; err.textContent = er.message; }
   }
   if (f.id === 'pwForm') {
+    const np = $('#pw-new').value;
+    if (!$('#pw-old').value) { $('#pw-old').focus(); return toast('Nhập mật khẩu hiện tại.', null, null, true); }
+    if (np.length < MIN_PW) { $('#pw-new').focus(); return toast(`Mật khẩu mới cần ít nhất ${MIN_PW} ký tự.`, null, null, true); }
     const b = busyBtn($('#pwBtn'), 'Đang đổi…');
     try { const d = await call('changePassword', {old:$('#pw-old').value, new:$('#pw-new').value, device:S.dev ? S.dev.id : ''}); S.token = d.token; if (LS.get('kp_token')) LS.set('kp_token', d.token); await b.done('Đã đổi'); closeSheet(); toast('Đã đổi mật khẩu. Máy này vẫn được ghi nhớ, các máy khác phải đăng nhập lại.'); }
     catch(er){ b.fail(); toast(er.message, null, null, true); }
